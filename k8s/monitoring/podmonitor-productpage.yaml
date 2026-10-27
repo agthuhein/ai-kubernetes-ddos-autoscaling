@@ -1,16 +1,15 @@
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
-  name: productpage
+  name: proxy
   namespace: bookinfo
   labels:
     release: kps
 spec:
-  fallbackScrapeProtocol: PrometheusText0.0.4
   selector:
     matchLabels:
       app: productpage
   podMetricsEndpoints:
-    - port: http
+    - port: proxy-metrics
       path: /metrics
       interval: 5s

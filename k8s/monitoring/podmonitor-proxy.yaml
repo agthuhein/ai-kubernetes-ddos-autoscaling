@@ -1,0 +1,17 @@
+# Scrape the detector proxy sidecar's /metrics (port 9000) for
+# proxy_requests_total{verdict="legit"|"attack"}.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: proxy
+  namespace: bookinfo
+  labels:
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: productpage
+  podMetricsEndpoints:
+    - port: proxy-metrics
+      path: /metrics
+      interval: 5s

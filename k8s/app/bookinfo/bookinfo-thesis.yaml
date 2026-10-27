@@ -50,7 +50,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits:   { cpu: 300m, memory: 128Mi }
+            limits: { cpu: 1000m, memory: 128Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             periodSeconds: 5
@@ -102,7 +102,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits:   { cpu: 300m, memory: 128Mi }
+            limits: { cpu: 300m, memory: 128Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             periodSeconds: 5
@@ -158,7 +158,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits:   { cpu: 800m, memory: 512Mi }
+            limits: { cpu: 800m, memory: 512Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             initialDelaySeconds: 10
@@ -198,7 +198,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits:   { cpu: 800m, memory: 512Mi }
+            limits: { cpu: 800m, memory: 512Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             initialDelaySeconds: 10
@@ -238,7 +238,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits:   { cpu: 800m, memory: 512Mi }
+            limits: { cpu: 800m, memory: 512Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             initialDelaySeconds: 10
@@ -293,21 +293,73 @@ spec:
         - name: productpage
           image: registry.istio.io/release/examples-bookinfo-productpage-v1:1.20.3
           imagePullPolicy: IfNotPresent
-          # 2 gevent workers (image default of 8 exceeds the memory limit).
-          args: ["gunicorn", "-b", "[::]:9080", "productpage:app",
-                 "-w", "1", "--keep-alive", "2", "-k", "gevent"]
+          # 1 gevent worker: more workers = separate counters = phantom metric.
+          args:
+            [
+              'gunicorn',
+              '-b',
+              '[::]:9080',
+              'productpage:app',
+              '-w',
+              '1',
+              '--keep-alive',
+              '2',
+              '-k',
+              'gevent',
+            ]
           ports:
             - containerPort: 9080
-              name: http          # named so the PodMonitor can scrape /metrics
+              name: http # named so the PodMonitor can scrape /metrics
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits:   { cpu: 500m, memory: 512Mi }
+            limits: { cpu: 1000m, memory: 512Mi } # 500m throttled under flood
+          # TCP readiness (not /health): under a flood /health times out and the
+          # pod would be removed from the Service.
           readinessProbe:
-            httpGet: { path: /health, port: 9080 }
+            tcpSocket: { port: 9080 }
             initialDelaySeconds: 5
             periodSeconds: 5
-            timeoutSeconds: 3
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
       volumes:
         - { name: tmp, emptyDir: {} }
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: productpage-v1
+#   namespace: bookinfo
+#   labels: { app: productpage, version: v1 }
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels: { app: productpage, version: v1 }
+#   template:
+#     metadata:
+#       labels: { app: productpage, version: v1 }
+#     spec:
+#       serviceAccountName: bookinfo-productpage
+#       nodeSelector:
+#         testbed/role: app
+#       containers:
+#         - name: productpage
+#           image: registry.istio.io/release/examples-bookinfo-productpage-v1:1.20.3
+#           imagePullPolicy: IfNotPresent
+#           # 2 gevent workers (image default of 8 exceeds the memory limit).
+#           args: ["gunicorn", "-b", "[::]:9080", "productpage:app",
+#                  "-w", "1", "--keep-alive", "2", "-k", "gevent"]
+#           ports:
+#             - containerPort: 9080
+#               name: http          # named so the PodMonitor can scrape /metrics
+#           resources:
+#             requests: { cpu: 200m, memory: 256Mi }
+#             limits:   { cpu: 500m, memory: 512Mi }
+#           readinessProbe:
+#             #httpGet: { path: /health, port: 9080 }
+#             tcpSocket: { port: 9080 }
+#             initialDelaySeconds: 5
+#             periodSeconds: 5
+#             #timeoutSeconds: 3
+#           volumeMounts:
+#             - { name: tmp, mountPath: /tmp }
+#       volumes:
+#         - { name: tmp, emptyDir: {} }

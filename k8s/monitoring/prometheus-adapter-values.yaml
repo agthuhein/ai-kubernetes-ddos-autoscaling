@@ -1,3 +1,10 @@
+# Helm values for prometheus-community/prometheus-adapter (release "adapter").
+# Exposes custom metrics for the HPA:
+#   http_requests_per_second   - naive: ALL requests (from productpage counter)   [Step 3]
+#   legit_requests_per_second  - legitimate only (from proxy, oracle verdict)      [Step 4]
+#   attack_requests_per_second - attack only (from proxy) - for graphs/analysis
+# After editing, run: helm upgrade adapter ... && kubectl -n monitoring rollout
+# restart deploy/adapter-prometheus-adapter  (adapter loads rules only at start).
 nodeSelector:
   testbed/role: monitoring
 
@@ -8,12 +15,49 @@ prometheus:
 rules:
   default: false
   custom:
+    # --- naive total request rate (Step 3): productpage's own counter ---
     - seriesQuery: 'request_result_total{namespace!="",pod!="",destination_app="details"}'
       resources:
         overrides:
-          namespace: { resource: 'namespace' }
-          pod: { resource: 'pod' }
+          namespace: { resource: "namespace" }
+          pod: { resource: "pod" }
       name:
-        matches: '^request_result_total$'
-        as: 'http_requests_per_second'
-      metricsQuery: 'sum(rate(request_result_total{destination_app="details",<<.LabelMatchers>>}[1m])) by (<<.GroupBy>>)'
+        matches: "^request_result_total$"
+        as: "http_requests_per_second"
+      metricsQuery: 'sum(rate(request_result_total{destination_app="details",<<.LabelMatchers>>}[30s])) by (<<.GroupBy>>)'
+
+    # --- legitimate-only request rate (Step 4): proxy counter, verdict=legit ---
+    - seriesQuery: 'proxy_requests_total{namespace!="",pod!="",verdict="legit"}'
+      resources:
+        overrides:
+          namespace: { resource: "namespace" }
+          pod: { resource: "pod" }
+      name:
+        matches: "^proxy_requests_total$"
+        as: "legit_requests_per_second"
+      metricsQuery: 'sum(rate(proxy_requests_total{verdict="legit",<<.LabelMatchers>>}[30s])) by (<<.GroupBy>>)'
+
+    # --- attack-only request rate (for analysis/graphs) ---
+    - seriesQuery: 'proxy_requests_total{namespace!="",pod!="",verdict="attack"}'
+      resources:
+        overrides:
+          namespace: { resource: "namespace" }
+          pod: { resource: "pod" }
+      name:
+        matches: "^proxy_requests_total$"
+        as: "attack_requests_per_second"
+      metricsQuery: 'sum(rate(proxy_requests_total{verdict="attack",<<.LabelMatchers>>}[30s])) by (<<.GroupBy>>)'
+
+    # --- naive TOTAL request rate from the proxy (Exp 2): legit + attack ---
+    # Same sensor as Exp 3/4/5 (the proxy), but ignores the verdict. The proxy
+    # is a separate Go process, so it keeps reporting even when the app is
+    # overloaded (the app's own /metrics times out under a flood).
+    - seriesQuery: 'proxy_requests_total{namespace!="",pod!=""}'
+      resources:
+        overrides:
+          namespace: { resource: "namespace" }
+          pod: { resource: "pod" }
+      name:
+        matches: "^proxy_requests_total$"
+        as: "total_requests_per_second"
+      metricsQuery: 'sum(rate(proxy_requests_total{<<.LabelMatchers>>}[30s])) by (<<.GroupBy>>)'

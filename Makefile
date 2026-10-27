@@ -3,7 +3,8 @@ export KUBECONFIG ?= $(HOME)/.kube/config
 
 .PHONY: help cluster verify teardown grafana prometheus app status \
         normal flashcrowd attack calibrate loadgen-clean \
-        hpa-cpu hpa-rps hpa-off hpa-watch metric-check
+        hpa-cpu hpa-rps hpa-naive hpa-legit hpa-off hpa-watch metric-check \
+        proxy-build sidecar-on sidecar-off
 
 help:
 	@echo "Step 1 - testbed"
@@ -21,12 +22,21 @@ help:
 	@echo "  make calibrate   - ramp to find one pod's capacity (legit-load node)"
 	@echo "  make loadgen-clean - delete finished k6 jobs"
 	@echo "Step 3 - autoscaling (apply ONE HPA at a time)"
-	@echo "  make hpa-rps     - scale productpage on request rate (primary)"
-	@echo "  make hpa-cpu     - scale productpage on CPU (baseline)"
+	@echo "  make hpa-rps     - scale on TOTAL request rate (naive)"
+	@echo "  make hpa-cpu     - scale on CPU (baseline)"
+	@echo "  make hpa-naive   - scale on TOTAL rate seen by the proxy (Exp 2, needs sidecar-on)"
+	@echo "  make hpa-legit   - scale on LEGITIMATE request rate (needs sidecar-on)"
 	@echo "  make hpa-off     - remove the HPA (back to fixed 1 replica)"
 	@echo "  make hpa-watch   - live view of the HPA + productpage pods"
 	@echo "  make metric-check - check the RPS custom metric is available"
+	@echo "Step 4 - detector proxy sidecar (oracle)"
+	@echo "  make proxy-build - build the proxy image and load it into kind"
+	@echo "  make sidecar-on  - route productpage through the proxy + load adapter rules"
+	@echo "  make sidecar-off - back to plain productpage"
 
+# Step 2 traffic shortcuts. Override k6 env vars through ARGS, e.g.
+#   make normal ARGS="RATE=50 DURATION=3m"
+#   make attack ARGS="RATE=1000 DURATION=5m"
 ARGS ?=
 normal:
 	./loadgen/run-k6.sh users-normal.js      legit-load  $(ARGS)
@@ -41,17 +51,32 @@ loadgen-clean:
 
 # Step 3 autoscaling. Only one HPA may target productpage at a time, so each
 # target removes the other first.
+# Only one HPA may target productpage at a time, so each removes the others.
 hpa-rps:
-	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-cpu.yaml --ignore-not-found
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-cpu.yaml -f k8s/autoscaling/hpa-legit-rps.yaml -f k8s/autoscaling/hpa-naive.yaml --ignore-not-found
 	kubectl -n bookinfo apply  -f k8s/autoscaling/hpa-rps.yaml
 hpa-cpu:
-	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml --ignore-not-found
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml -f k8s/autoscaling/hpa-legit-rps.yaml -f k8s/autoscaling/hpa-naive.yaml --ignore-not-found
 	kubectl -n bookinfo apply  -f k8s/autoscaling/hpa-cpu.yaml
+hpa-naive:
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml -f k8s/autoscaling/hpa-cpu.yaml -f k8s/autoscaling/hpa-legit-rps.yaml --ignore-not-found
+	kubectl -n bookinfo apply  -f k8s/autoscaling/hpa-naive.yaml
+hpa-legit:
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml -f k8s/autoscaling/hpa-cpu.yaml -f k8s/autoscaling/hpa-naive.yaml --ignore-not-found
+	kubectl -n bookinfo apply  -f k8s/autoscaling/hpa-legit-rps.yaml
 hpa-off:
-	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml --ignore-not-found
-	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-cpu.yaml --ignore-not-found
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml -f k8s/autoscaling/hpa-cpu.yaml -f k8s/autoscaling/hpa-legit-rps.yaml -f k8s/autoscaling/hpa-naive.yaml --ignore-not-found
 hpa-watch:
 	watch -n2 'kubectl -n bookinfo get hpa,pods -l app=productpage'
+
+# Step 4 - detector proxy sidecar
+proxy-build:
+	docker build -t ddos-proxy:v1 sidecar/proxy
+	kind load docker-image ddos-proxy:v1 --name $(CLUSTER)
+sidecar-on:
+	./k8s/sidecar/sidecar.sh on
+sidecar-off:
+	./k8s/sidecar/sidecar.sh off
 metric-check:
 	@echo "Custom metric (should list http_requests_per_second):"
 	@kubectl get --raw "/apis/custom.metrics.k8s.io/v1beta1/namespaces/bookinfo/pods/*/http_requests_per_second" | head -c 800; echo
