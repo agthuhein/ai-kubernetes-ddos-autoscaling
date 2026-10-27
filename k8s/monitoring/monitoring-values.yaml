@@ -1,5 +1,3 @@
-# Helm values for prometheus-community/kube-prometheus-stack (release "kps").
-# Everything runs on the monitoring node so it does not compete with the app.
 fullnameOverride: kps
 
 alertmanager:

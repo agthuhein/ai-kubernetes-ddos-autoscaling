@@ -1,17 +1,11 @@
-# Make Prometheus scrape each productpage pod's /metrics endpoint.
-# productpage exposes the counter request_result{destination_app,response_code};
-# destination_app="details" increments exactly once per page view, so its rate
-# per pod is a clean per-pod request-rate signal for the RPS HPA.
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
   name: productpage
   namespace: bookinfo
   labels:
-    release: kps          # picked up by the kps Prometheus
+    release: kps
 spec:
-  # productpage serves /metrics as text/html; tell Prometheus 3.x to parse it
-  # as classic Prometheus text instead of rejecting it. (Spec-level field.)
   fallbackScrapeProtocol: PrometheusText0.0.4
   selector:
     matchLabels:

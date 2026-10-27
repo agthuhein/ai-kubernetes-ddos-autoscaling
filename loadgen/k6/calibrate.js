@@ -1,16 +1,3 @@
-// Calibration: find out how much traffic one productpage pod can serve before
-// it saturates. Run this ONCE, against a fixed single replica (HPA disabled),
-// to choose sensible RATE values for the other scripts and the HPA target.
-//
-// It slowly ramps the request rate and records latency/error rate at each step.
-// Watch `kubectl top pod` and the k6 summary: the knee where p95 latency climbs
-// and CPU approaches the pod's limit is roughly one pod's capacity.
-//
-//   START_RATE  req/s to begin   (default 10)
-//   STEP        req/s per stage  (default 20)
-//   STEPS       number of stages (default 10)
-//   STEP_TIME   time per stage   (default 45s)
-
 import { sleep } from 'k6';
 import { viewProductPage } from './lib/common.js';
 

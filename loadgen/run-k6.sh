@@ -21,15 +21,10 @@ NAME="k6-$(echo "$SCRIPT" | sed 's/\.js$//' | tr '._' '-')-$STAMP"
 
 EARGS=""
 for kv in "$@"; do EARGS="$EARGS, \"-e\", \"$kv\""; done
-# Pretty-print the env for the run log
 ENV_DESC="$*"
 
 kubectl get ns "$NS" >/dev/null 2>&1 || kubectl create ns "$NS" >/dev/null
 
-# Scripts live in two ConfigMaps so the ./lib/common.js import resolves:
-#   /k6            <- top-level scripts
-#   /k6/lib        <- shared library
-# (--from-file on a directory does not recurse, so lib/ is excluded here.)
 kubectl -n "$NS" create configmap k6-scripts \
   --from-file=loadgen/k6/ --dry-run=client -o yaml \
   | kubectl apply -f - >/dev/null

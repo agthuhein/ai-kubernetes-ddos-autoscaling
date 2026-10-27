@@ -295,7 +295,7 @@ spec:
           imagePullPolicy: IfNotPresent
           # 2 gevent workers (image default of 8 exceeds the memory limit).
           args: ["gunicorn", "-b", "[::]:9080", "productpage:app",
-                 "-w", "2", "--keep-alive", "2", "-k", "gevent"]
+                 "-w", "1", "--keep-alive", "2", "-k", "gevent"]
           ports:
             - containerPort: 9080
               name: http          # named so the PodMonitor can scrape /metrics

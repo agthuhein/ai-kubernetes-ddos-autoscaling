@@ -27,9 +27,6 @@ help:
 	@echo "  make hpa-watch   - live view of the HPA + productpage pods"
 	@echo "  make metric-check - check the RPS custom metric is available"
 
-# Step 2 traffic shortcuts. Override k6 env vars through ARGS, e.g.
-#   make normal ARGS="RATE=50 DURATION=3m"
-#   make attack ARGS="RATE=1000 DURATION=5m"
 ARGS ?=
 normal:
 	./loadgen/run-k6.sh users-normal.js      legit-load  $(ARGS)
