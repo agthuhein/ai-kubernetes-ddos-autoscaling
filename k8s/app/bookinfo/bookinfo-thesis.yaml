@@ -1,15 +1,3 @@
-# Bookinfo for the thesis experiments (plain Kubernetes, no Istio).
-# Full topology like the canonical Bookinfo:
-#   productpage -> details
-#   productpage -> reviews (v1|v2|v3, one Service, round-robin)
-#   reviews v2/v3 -> ratings     (v1 does not call ratings)
-#
-# Thesis adaptations:
-#   - namespace "bookinfo"; every pod pinned to the app node
-#   - CPU/memory requests+limits on every container (needed for the CPU HPA)
-#   - all services 1 replica EXCEPT productpage, which the HPA scales (Step 3)
-#   - readiness probes so a pod gets traffic only when it can serve
-#   - productpage runs 2 gunicorn workers (image default 8 => OOMKilled)
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -62,7 +50,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits: { cpu: 300m, memory: 128Mi }
+            limits:   { cpu: 300m, memory: 128Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             periodSeconds: 5
@@ -114,7 +102,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 50m, memory: 64Mi }
-            limits: { cpu: 300m, memory: 128Mi }
+            limits:   { cpu: 300m, memory: 128Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             periodSeconds: 5
@@ -170,7 +158,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits: { cpu: 800m, memory: 512Mi }
+            limits:   { cpu: 800m, memory: 512Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             initialDelaySeconds: 10
@@ -210,7 +198,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits: { cpu: 800m, memory: 512Mi }
+            limits:   { cpu: 800m, memory: 512Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             initialDelaySeconds: 10
@@ -250,7 +238,7 @@ spec:
             - containerPort: 9080
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits: { cpu: 800m, memory: 512Mi }
+            limits:   { cpu: 800m, memory: 512Mi }
           readinessProbe:
             tcpSocket: { port: 9080 }
             initialDelaySeconds: 10
@@ -306,24 +294,14 @@ spec:
           image: registry.istio.io/release/examples-bookinfo-productpage-v1:1.20.3
           imagePullPolicy: IfNotPresent
           # 2 gevent workers (image default of 8 exceeds the memory limit).
-          args:
-            [
-              'gunicorn',
-              '-b',
-              '[::]:9080',
-              'productpage:app',
-              '-w',
-              '2',
-              '--keep-alive',
-              '2',
-              '-k',
-              'gevent',
-            ]
+          args: ["gunicorn", "-b", "[::]:9080", "productpage:app",
+                 "-w", "2", "--keep-alive", "2", "-k", "gevent"]
           ports:
             - containerPort: 9080
+              name: http          # named so the PodMonitor can scrape /metrics
           resources:
             requests: { cpu: 200m, memory: 256Mi }
-            limits: { cpu: 500m, memory: 512Mi }
+            limits:   { cpu: 500m, memory: 512Mi }
           readinessProbe:
             httpGet: { path: /health, port: 9080 }
             initialDelaySeconds: 5

@@ -70,9 +70,24 @@ helm upgrade --install kps prometheus-community/kube-prometheus-stack \
 # --- 5. Bookinfo ------------------------------------------------------------
 log "Deploying Bookinfo"
 kubectl apply -f k8s/app/bookinfo/bookinfo-thesis.yaml
-for d in details-v1 reviews-v1 productpage-v1; do
+for d in details-v1 ratings-v1 reviews-v1 reviews-v2 reviews-v3 productpage-v1; do
   kubectl -n bookinfo rollout status deployment/"$d" --timeout=5m
 done
+
+# --- 5b. autoscaling plumbing (Step 3) --------------------------------------
+# PodMonitor: Prometheus scrapes productpage /metrics (request-rate source).
+log "Applying productpage PodMonitor"
+kubectl apply -f k8s/monitoring/podmonitor-productpage.yaml
+
+# Prometheus Adapter: exposes http_requests_per_second as a custom HPA metric.
+log "Installing prometheus-adapter"
+helm upgrade --install adapter prometheus-community/prometheus-adapter \
+  --version 5.3.0 \
+  --namespace monitoring \
+  -f k8s/monitoring/prometheus-adapter-values.yaml \
+  --wait --timeout 5m
+# NOTE: HPAs are NOT applied here. Choose one per experiment:
+#   make hpa-cpu | make hpa-rps | make hpa-off
 
 # --- 6. record IP ranges and versions ---------------------------------------
 log "Recording pod IP ranges per role -> cluster/testbed-ips.env"

@@ -1,0 +1,335 @@
+# Bookinfo for the thesis experiments (plain Kubernetes, no Istio).
+# Full topology like the canonical Bookinfo:
+#   productpage -> details
+#   productpage -> reviews (v1|v2|v3, one Service, round-robin)
+#   reviews v2/v3 -> ratings     (v1 does not call ratings)
+#
+# Thesis adaptations:
+#   - namespace "bookinfo"; every pod pinned to the app node
+#   - CPU/memory requests+limits on every container (needed for the CPU HPA)
+#   - all services 1 replica EXCEPT productpage, which the HPA scales (Step 3)
+#   - readiness probes so a pod gets traffic only when it can serve
+#   - productpage runs 2 gunicorn workers (image default 8 => OOMKilled)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bookinfo
+---
+##################################################################################################
+# Details service (Ruby)
+##################################################################################################
+apiVersion: v1
+kind: Service
+metadata:
+  name: details
+  namespace: bookinfo
+  labels: { app: details, service: details }
+spec:
+  ports:
+    - port: 9080
+      name: http
+  selector:
+    app: details
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bookinfo-details
+  namespace: bookinfo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: details-v1
+  namespace: bookinfo
+  labels: { app: details, version: v1 }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: details, version: v1 }
+  template:
+    metadata:
+      labels: { app: details, version: v1 }
+    spec:
+      serviceAccountName: bookinfo-details
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: details
+          image: registry.istio.io/release/examples-bookinfo-details-v1:1.20.3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9080
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 300m, memory: 128Mi }
+          readinessProbe:
+            tcpSocket: { port: 9080 }
+            periodSeconds: 5
+---
+##################################################################################################
+# Ratings service (Node.js) -- called by reviews v2 and v3
+##################################################################################################
+apiVersion: v1
+kind: Service
+metadata:
+  name: ratings
+  namespace: bookinfo
+  labels: { app: ratings, service: ratings }
+spec:
+  ports:
+    - port: 9080
+      name: http
+  selector:
+    app: ratings
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bookinfo-ratings
+  namespace: bookinfo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ratings-v1
+  namespace: bookinfo
+  labels: { app: ratings, version: v1 }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: ratings, version: v1 }
+  template:
+    metadata:
+      labels: { app: ratings, version: v1 }
+    spec:
+      serviceAccountName: bookinfo-ratings
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: ratings
+          image: registry.istio.io/release/examples-bookinfo-ratings-v1:1.20.3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9080
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 300m, memory: 128Mi }
+          readinessProbe:
+            tcpSocket: { port: 9080 }
+            periodSeconds: 5
+---
+##################################################################################################
+# Reviews service (Java / Open Liberty) -- three versions behind one Service
+#   v1: no ratings   v2: ratings (black stars)   v3: ratings (red stars)
+##################################################################################################
+apiVersion: v1
+kind: Service
+metadata:
+  name: reviews
+  namespace: bookinfo
+  labels: { app: reviews, service: reviews }
+spec:
+  ports:
+    - port: 9080
+      name: http
+  selector:
+    app: reviews
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bookinfo-reviews
+  namespace: bookinfo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviews-v1
+  namespace: bookinfo
+  labels: { app: reviews, version: v1 }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: reviews, version: v1 }
+  template:
+    metadata:
+      labels: { app: reviews, version: v1 }
+    spec:
+      serviceAccountName: bookinfo-reviews
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: reviews
+          image: registry.istio.io/release/examples-bookinfo-reviews-v1:1.20.3
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: LOG_DIR
+              value: '/tmp/logs'
+          ports:
+            - containerPort: 9080
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits: { cpu: 800m, memory: 512Mi }
+          readinessProbe:
+            tcpSocket: { port: 9080 }
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: wlp-output, mountPath: /opt/ibm/wlp/output }
+      volumes:
+        - { name: wlp-output, emptyDir: {} }
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviews-v2
+  namespace: bookinfo
+  labels: { app: reviews, version: v2 }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: reviews, version: v2 }
+  template:
+    metadata:
+      labels: { app: reviews, version: v2 }
+    spec:
+      serviceAccountName: bookinfo-reviews
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: reviews
+          image: registry.istio.io/release/examples-bookinfo-reviews-v2:1.20.3
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: LOG_DIR
+              value: '/tmp/logs'
+          ports:
+            - containerPort: 9080
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits: { cpu: 800m, memory: 512Mi }
+          readinessProbe:
+            tcpSocket: { port: 9080 }
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: wlp-output, mountPath: /opt/ibm/wlp/output }
+      volumes:
+        - { name: wlp-output, emptyDir: {} }
+        - { name: tmp, emptyDir: {} }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviews-v3
+  namespace: bookinfo
+  labels: { app: reviews, version: v3 }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: reviews, version: v3 }
+  template:
+    metadata:
+      labels: { app: reviews, version: v3 }
+    spec:
+      serviceAccountName: bookinfo-reviews
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: reviews
+          image: registry.istio.io/release/examples-bookinfo-reviews-v3:1.20.3
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: LOG_DIR
+              value: '/tmp/logs'
+          ports:
+            - containerPort: 9080
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits: { cpu: 800m, memory: 512Mi }
+          readinessProbe:
+            tcpSocket: { port: 9080 }
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: wlp-output, mountPath: /opt/ibm/wlp/output }
+      volumes:
+        - { name: wlp-output, emptyDir: {} }
+        - { name: tmp, emptyDir: {} }
+---
+##################################################################################################
+# Productpage service (Python) -- entry point, autoscaled + protected
+##################################################################################################
+apiVersion: v1
+kind: Service
+metadata:
+  name: productpage
+  namespace: bookinfo
+  labels: { app: productpage, service: productpage }
+spec:
+  ports:
+    - port: 9080
+      name: http
+  selector:
+    app: productpage
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bookinfo-productpage
+  namespace: bookinfo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: productpage-v1
+  namespace: bookinfo
+  labels: { app: productpage, version: v1 }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: productpage, version: v1 }
+  template:
+    metadata:
+      labels: { app: productpage, version: v1 }
+    spec:
+      serviceAccountName: bookinfo-productpage
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: productpage
+          image: registry.istio.io/release/examples-bookinfo-productpage-v1:1.20.3
+          imagePullPolicy: IfNotPresent
+          # 2 gevent workers (image default of 8 exceeds the memory limit).
+          args:
+            [
+              'gunicorn',
+              '-b',
+              '[::]:9080',
+              'productpage:app',
+              '-w',
+              '2',
+              '--keep-alive',
+              '2',
+              '-k',
+              'gevent',
+            ]
+          ports:
+            - containerPort: 9080
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits: { cpu: 500m, memory: 512Mi }
+          readinessProbe:
+            httpGet: { path: /health, port: 9080 }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }

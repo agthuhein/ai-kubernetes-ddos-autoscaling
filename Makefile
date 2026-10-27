@@ -2,7 +2,8 @@ CLUSTER := ai-ddos-lab
 export KUBECONFIG ?= $(HOME)/.kube/config
 
 .PHONY: help cluster verify teardown grafana prometheus app status \
-        normal flashcrowd attack calibrate loadgen-clean
+        normal flashcrowd attack calibrate loadgen-clean \
+        hpa-cpu hpa-rps hpa-off hpa-watch metric-check
 
 help:
 	@echo "Step 1 - testbed"
@@ -19,6 +20,44 @@ help:
 	@echo "  make attack      - HTTP flood, lab only        (attack-load node)"
 	@echo "  make calibrate   - ramp to find one pod's capacity (legit-load node)"
 	@echo "  make loadgen-clean - delete finished k6 jobs"
+	@echo "Step 3 - autoscaling (apply ONE HPA at a time)"
+	@echo "  make hpa-rps     - scale productpage on request rate (primary)"
+	@echo "  make hpa-cpu     - scale productpage on CPU (baseline)"
+	@echo "  make hpa-off     - remove the HPA (back to fixed 1 replica)"
+	@echo "  make hpa-watch   - live view of the HPA + productpage pods"
+	@echo "  make metric-check - check the RPS custom metric is available"
+
+# Step 2 traffic shortcuts. Override k6 env vars through ARGS, e.g.
+#   make normal ARGS="RATE=50 DURATION=3m"
+#   make attack ARGS="RATE=1000 DURATION=5m"
+ARGS ?=
+normal:
+	./loadgen/run-k6.sh users-normal.js      legit-load  $(ARGS)
+flashcrowd:
+	./loadgen/run-k6.sh users-flashcrowd.js  legit-load  $(ARGS)
+attack:
+	./loadgen/run-k6.sh attack-http-flood.js attack-load $(ARGS)
+calibrate:
+	./loadgen/run-k6.sh calibrate.js         legit-load  $(ARGS)
+loadgen-clean:
+	kubectl -n loadgen delete jobs -l app=k6 --ignore-not-found
+
+# Step 3 autoscaling. Only one HPA may target productpage at a time, so each
+# target removes the other first.
+hpa-rps:
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-cpu.yaml --ignore-not-found
+	kubectl -n bookinfo apply  -f k8s/autoscaling/hpa-rps.yaml
+hpa-cpu:
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml --ignore-not-found
+	kubectl -n bookinfo apply  -f k8s/autoscaling/hpa-cpu.yaml
+hpa-off:
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-rps.yaml --ignore-not-found
+	kubectl -n bookinfo delete -f k8s/autoscaling/hpa-cpu.yaml --ignore-not-found
+hpa-watch:
+	watch -n2 'kubectl -n bookinfo get hpa,pods -l app=productpage'
+metric-check:
+	@echo "Custom metric (should list http_requests_per_second):"
+	@kubectl get --raw "/apis/custom.metrics.k8s.io/v1beta1/namespaces/bookinfo/pods/*/http_requests_per_second" | head -c 800; echo
 
 cluster:
 	./cluster/setup.sh
@@ -42,18 +81,3 @@ app:
 
 teardown:
 	./cluster/teardown.sh
-
-# Step 2 traffic shortcuts. Override k6 env vars through ARGS, e.g.
-#   make normal ARGS="RATE=50 DURATION=3m"
-#   make attack ARGS="RATE=1000 DURATION=5m"
-ARGS ?=
-normal:
-	./loadgen/run-k6.sh users-normal.js      legit-load  $(ARGS)
-flashcrowd:
-	./loadgen/run-k6.sh users-flashcrowd.js  legit-load  $(ARGS)
-attack:
-	./loadgen/run-k6.sh attack-http-flood.js attack-load $(ARGS)
-calibrate:
-	./loadgen/run-k6.sh calibrate.js         legit-load  $(ARGS)
-loadgen-clean:
-	kubectl -n loadgen delete jobs -l app=k6 --ignore-not-found

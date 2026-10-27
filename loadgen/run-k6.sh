@@ -1,21 +1,3 @@
-#!/usr/bin/env bash
-# Run a k6 script inside the cluster as a Job, on the right node so its traffic
-# comes from the expected IP range, and stream its metrics to Prometheus.
-#
-# Usage:
-#   loadgen/run-k6.sh <script> <role> [KEY=VALUE ...]
-#     <script>  file under loadgen/k6/ (e.g. users-normal.js)
-#     <role>    legit-load | attack-load   (which node to run on)
-#     KEY=VALUE k6 env vars passed with -e (e.g. RATE=50 DURATION=3m)
-#
-# Examples:
-#   loadgen/run-k6.sh users-normal.js      legit-load  RATE=30 DURATION=3m
-#   loadgen/run-k6.sh users-flashcrowd.js  legit-load  PEAK_RATE=300
-#   loadgen/run-k6.sh attack-http-flood.js attack-load RATE=800 DURATION=5m
-#
-# The Job name encodes the profile and timestamp. Logs stream to the terminal;
-# per-request metrics also go to Prometheus (labels traffic/profile/endpoint),
-# so Grafana shows legit vs attack traffic separately.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,9 +13,14 @@ PROM_RW="http://kps-prometheus.monitoring.svc.cluster.local:9090/api/v1/write"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 NAME="k6-$(echo "$SCRIPT" | sed 's/\.js$//' | tr '._' '-')-$STAMP"
 
-# -e flags from the remaining KEY=VALUE args
-EFLAGS=()
-for kv in "$@"; do EFLAGS+=("-e" "$kv"); done
+# # -e flags from the remaining KEY=VALUE args
+# EFLAGS=()
+# for kv in "$@"; do EFLAGS+=("-e" "$kv"); done
+# # Pretty-print the env for the run log
+# ENV_DESC="$*"
+
+EARGS=""
+for kv in "$@"; do EARGS="$EARGS, \"-e\", \"$kv\""; done
 # Pretty-print the env for the run log
 ENV_DESC="$*"
 
@@ -72,7 +59,7 @@ spec:
       containers:
         - name: k6
           image: $K6_IMAGE
-          args: ["run", "-o", "experimental-prometheus-rw", "/k6/$SCRIPT"]
+          args: ["run", "-o", "experimental-prometheus-rw"$EARGS, "/k6/$SCRIPT"]
           env:
             - { name: K6_PROMETHEUS_RW_SERVER_URL, value: "$PROM_RW" }
             - { name: K6_PROMETHEUS_RW_TREND_STATS, value: "p(95),p(99),avg,max" }

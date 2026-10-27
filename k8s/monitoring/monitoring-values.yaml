@@ -35,6 +35,7 @@ prometheus:
     scrapeInterval: 5s
     evaluationInterval: 5s
     retention: 7d
+    # Let k6 push its per-request metrics in via Prometheus remote write.
     enableRemoteWriteReceiver: true
     # Pick up every ServiceMonitor / PodMonitor we add later (Step 4).
     serviceMonitorSelectorNilUsesHelmValues: false
