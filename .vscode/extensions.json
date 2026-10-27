@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-kubernetes-tools.vscode-kubernetes-tools",
+    "redhat.vscode-yaml",
+    "ms-azuretools.vscode-docker",
+    "ms-python.python",
+    "ms-toolsai.jupyter",
+    "timonwong.shellcheck"
+  ]
+}

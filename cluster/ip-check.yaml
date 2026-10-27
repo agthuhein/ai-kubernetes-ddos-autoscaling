@@ -1,0 +1,110 @@
+# Step 1 check: does the application see the REAL client IP?
+# A "whoami" echo server runs on the app node. One test job runs on the
+# legit-load node and one on the attack-load node. Each job reports:
+#   SELF        its own pod IP
+#   WHOAMI      the client IP the server saw (must equal SELF)
+#   PRODUCTPAGE HTTP status of Bookinfo's /productpage (must be 200)
+# cluster/verify.sh applies this file and checks the results.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: testbed
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whoami
+  namespace: testbed
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: whoami
+  template:
+    metadata:
+      labels:
+        app: whoami
+    spec:
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.10.3
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: whoami
+  namespace: testbed
+spec:
+  selector:
+    app: whoami
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ipcheck-legit
+  namespace: testbed
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        testbed/role: legit-load
+      containers:
+        - name: check
+          image: curlimages/curl:8.10.1
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              SEEN=$(curl -s --retry 10 --retry-connrefused --retry-delay 2 http://whoami.testbed.svc.cluster.local/ | grep RemoteAddr | awk '{print $2}' | cut -d: -f1)
+              CODE=$(curl -s -o /dev/null -w '%{http_code}' --retry 10 --retry-delay 2 http://productpage.bookinfo.svc.cluster.local:9080/productpage)
+              echo "SELF=${POD_IP}"
+              echo "WHOAMI=${SEEN}"
+              echo "PRODUCTPAGE=${CODE}"
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ipcheck-attack
+  namespace: testbed
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        testbed/role: attack-load
+      containers:
+        - name: check
+          image: curlimages/curl:8.10.1
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              SEEN=$(curl -s --retry 10 --retry-connrefused --retry-delay 2 http://whoami.testbed.svc.cluster.local/ | grep RemoteAddr | awk '{print $2}' | cut -d: -f1)
+              CODE=$(curl -s -o /dev/null -w '%{http_code}' --retry 10 --retry-delay 2 http://productpage.bookinfo.svc.cluster.local:9080/productpage)
+              echo "SELF=${POD_IP}"
+              echo "WHOAMI=${SEEN}"
+              echo "PRODUCTPAGE=${CODE}"

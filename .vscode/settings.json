@@ -1,0 +1,21 @@
+{
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.tabSize": 2,
+  "[python]": { "editor.tabSize": 4 },
+  "[makefile]": { "editor.insertSpaces": false },
+  "yaml.validate": true,
+  "yaml.schemas": {
+    "kubernetes": [
+      "k8s/app/**/*.yaml",
+      "k8s/autoscaling/*.yaml",
+      "k8s/sidecar/*.yaml",
+      "k8s/loadgen/*.yaml",
+      "k8s/defenses/*.yaml",
+      "cluster/ip-check.yaml"
+    ]
+  },
+  "files.exclude": {
+    "**/.gitkeep": true
+  }
+}

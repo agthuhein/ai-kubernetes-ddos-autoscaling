@@ -1,0 +1,20 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: ai-ddos-lab
+networking:
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: "10.96.0.0/12"
+nodes:
+  - role: control-plane
+  - role: worker
+    labels:
+      testbed/role: app
+  - role: worker
+    labels:
+      testbed/role: legit-load
+  - role: worker
+    labels:
+      testbed/role: attack-load
+  - role: worker
+    labels:
+      testbed/role: monitoring

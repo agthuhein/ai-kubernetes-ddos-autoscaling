@@ -1,0 +1,53 @@
+# Helm values for prometheus-community/kube-prometheus-stack (release "kps").
+# Everything runs on the monitoring node so it does not compete with the app.
+fullnameOverride: kps
+
+alertmanager:
+  enabled: false
+
+# These control-plane components are not reachable for scraping in kind.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheusOperator:
+  nodeSelector:
+    testbed/role: monitoring
+  admissionWebhooks:
+    patch:
+      nodeSelector:
+        testbed/role: monitoring
+
+kube-state-metrics:
+  nodeSelector:
+    testbed/role: monitoring
+
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      testbed/role: monitoring
+    # Fine-grained scraping so short scaling events are visible in the graphs.
+    scrapeInterval: 5s
+    evaluationInterval: 5s
+    retention: 7d
+    # Pick up every ServiceMonitor / PodMonitor we add later (Step 4).
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        memory: 2Gi
+
+grafana:
+  adminPassword: admin   # local lab only
+  nodeSelector:
+    testbed/role: monitoring
+  defaultDashboardsTimezone: browser
