@@ -4,9 +4,20 @@ export KUBECONFIG ?= $(HOME)/.kube/config
 .PHONY: help cluster verify teardown grafana prometheus app status \
         normal flashcrowd attack calibrate loadgen-clean \
         hpa-cpu hpa-rps hpa-naive hpa-legit hpa-off hpa-watch metric-check \
-        proxy-build sidecar-on sidecar-off
+        proxy-build sidecar-on sidecar-off \
+        lab watch exp1 exp2 exp3 exp4 exp4-all results
 
 help:
+	@echo "QUICK START (one command each)"
+	@echo "  make lab         - create cluster + build proxy + sidecar on (once)"
+	@echo "  make watch       - live view of HPA + pods (2nd terminal)"
+	@echo "  make exp1        - Exp 1 baseline (legit only)            ~12 min"
+	@echo "  make exp2        - Exp 2 naive HPA under attack           ~22 min"
+	@echo "  make exp3        - Exp 3 perfect detector                 ~22 min"
+	@echo "  make exp4 NOISE=0.10 - Exp 4 imperfect detector (one error rate)"
+	@echo "  make exp4-all    - Exp 4 at 5, 10 and 20 percent errors"
+	@echo "  make results     - list finished runs"
+	@echo ""
 	@echo "Step 1 - testbed"
 	@echo "  make cluster     - create kind cluster, monitoring, Bookinfo, then verify"
 	@echo "  make verify      - re-run client-IP and HTTP checks"
@@ -103,3 +114,28 @@ app:
 
 teardown:
 	./cluster/teardown.sh
+
+# ---------------------------------------------------------------------------
+# One-command experiments (experiments/run-experiment.sh)
+# ---------------------------------------------------------------------------
+NOISE ?= 0.10
+lab:
+	./cluster/setup.sh
+	$(MAKE) proxy-build
+	./k8s/sidecar/sidecar.sh on
+watch:
+	watch -n2 'kubectl -n bookinfo get hpa productpage; echo; kubectl -n bookinfo get pods -l app=productpage; echo; kubectl top pods -n bookinfo 2>/dev/null'
+exp1:
+	./experiments/run-experiment.sh exp1
+exp2:
+	./experiments/run-experiment.sh exp2
+exp3:
+	./experiments/run-experiment.sh exp3
+exp4:
+	NOISE=$(NOISE) ./experiments/run-experiment.sh exp4
+exp4-all:
+	NOISE=0.05 ./experiments/run-experiment.sh exp4
+	NOISE=0.10 ./experiments/run-experiment.sh exp4
+	NOISE=0.20 ./experiments/run-experiment.sh exp4
+results:
+	@ls -1t experiments/results/ 2>/dev/null || echo "no results yet"

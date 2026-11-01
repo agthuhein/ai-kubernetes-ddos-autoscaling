@@ -35,7 +35,8 @@ const stages =
     : [{ target: RATE, duration: DURATION }];
 
 export const options = {
-  noVUConnectionReuse: true, 
+  summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+  noVUConnectionReuse: true,
   discardResponseBodies: true,
   scenarios: {
     http_flood: {

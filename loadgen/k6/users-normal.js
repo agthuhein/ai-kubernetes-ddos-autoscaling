@@ -7,7 +7,8 @@ const PREALLOC = parseInt(__ENV.PREALLOC || '50', 10);
 const MAXVU = parseInt(__ENV.MAXVU || '200', 10);
 
 export const options = {
-  noVUConnectionReuse: true, 
+  summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+  noVUConnectionReuse: true,
   scenarios: {
     normal_users: {
       executor: 'constant-arrival-rate',

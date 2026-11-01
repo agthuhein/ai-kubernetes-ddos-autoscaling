@@ -13,18 +13,20 @@ PROM_RW="http://kps-prometheus.monitoring.svc.cluster.local:9090/api/v1/write"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 NAME="k6-$(echo "$SCRIPT" | sed 's/\.js$//' | tr '._' '-')-$STAMP"
 
-# # -e flags from the remaining KEY=VALUE args
-# EFLAGS=()
-# for kv in "$@"; do EFLAGS+=("-e" "$kv"); done
-# # Pretty-print the env for the run log
-# ENV_DESC="$*"
-
+# Build k6 -e flags from the remaining KEY=VALUE args, as JSON fragments that
+# are spliced into the Job container's args below (this is what makes
+# ARGS="RATE=400 DURATION=5m" actually reach the script).
 EARGS=""
 for kv in "$@"; do EARGS="$EARGS, \"-e\", \"$kv\""; done
+# Pretty-print the env for the run log
 ENV_DESC="$*"
 
 kubectl get ns "$NS" >/dev/null 2>&1 || kubectl create ns "$NS" >/dev/null
 
+# Scripts live in two ConfigMaps so the ./lib/common.js import resolves:
+#   /k6            <- top-level scripts
+#   /k6/lib        <- shared library
+# (--from-file on a directory does not recurse, so lib/ is excluded here.)
 kubectl -n "$NS" create configmap k6-scripts \
   --from-file=loadgen/k6/ --dry-run=client -o yaml \
   | kubectl apply -f - >/dev/null
@@ -57,7 +59,7 @@ spec:
           args: ["run", "-o", "experimental-prometheus-rw"$EARGS, "/k6/$SCRIPT"]
           env:
             - { name: K6_PROMETHEUS_RW_SERVER_URL, value: "$PROM_RW" }
-            - { name: K6_PROMETHEUS_RW_TREND_STATS, value: "p(95),p(99),avg,max" }
+            - { name: K6_PROMETHEUS_RW_TREND_STATS, value: "p(50),p(90),p(95),p(99),avg,max" }
           resources:
             requests: { cpu: "500m", memory: "256Mi" }
             limits:   { cpu: "2",    memory: "1Gi" }
@@ -70,6 +72,13 @@ spec:
         - name: lib
           configMap: { name: k6-lib }
 YAML
+
+# Detached mode (used by experiments/run-experiment.sh): write the Job name to
+# the file given in K6_DETACH and return immediately instead of following logs.
+if [ -n "${K6_DETACH:-}" ]; then
+  echo "$NAME" > "$K6_DETACH"
+  exit 0
+fi
 
 echo "Waiting for the pod to start..."
 kubectl -n "$NS" wait --for=condition=ready pod -l job-name="$NAME" --timeout=120s >/dev/null 2>&1 || true
