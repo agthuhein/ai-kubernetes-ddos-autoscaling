@@ -21,3 +21,37 @@ spring:
 
 server:
   port: 8080
+
+# ---------------------------------------------------------------------------
+# Health + metrics on a SEPARATE port (9090) with its own threads,
+# so they stay reachable when the API port (8080) is overloaded.
+# ---------------------------------------------------------------------------
+management:
+  server:
+    port: 9090
+
+  endpoints:
+    web:
+      base-path: /                     # /health instead of /actuator/health
+      exposure:
+        include: health, prometheus    # only what we need (nothing else is exposed)
+      path-mapping:
+        prometheus: metrics            # GET :9090/metrics
+
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        live:                          # GET :9090/health/live  -> Kubernetes liveness
+          include: livenessState
+        ready:                         # GET :9090/health/ready -> Kubernetes readiness
+          include: readinessState, db
+          show-details: always         # shows "db: UP/DOWN" (internal port only)
+
+  metrics:
+    tags:
+      application: ${spring.application.name}    # label every metric with "event-service"
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true     # latency buckets -> P50/P95/P99 per endpoint in Prometheus
