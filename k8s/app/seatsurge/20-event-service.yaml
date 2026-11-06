@@ -1,0 +1,65 @@
+# event-service
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-service
+  namespace: seatsurge
+spec:
+  selector:
+    app: event-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-service
+  namespace: seatsurge
+spec:
+  replicas: 1                      # the HPA will manage this later
+  selector:
+    matchLabels:
+      app: event-service
+  template:
+    metadata:
+      labels:
+        app: event-service
+    spec:
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: event-service
+          image: seatsurge/event-service:v1
+          imagePullPolicy: IfNotPresent   # use the image loaded with "kind load"
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 9090
+          env:
+            - name: DB_HOST
+              value: mysql                # Kubernetes DNS name of the MySQL Service
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_NAME
+              value: events
+            - name: DB_USER
+              value: events_svc
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: mysql-credentials, key: events-password }
+          resources:
+            requests: { cpu: 250m, memory: 384Mi }
+            limits:   { cpu: "1",  memory: 768Mi }
+          startupProbe:                   # give the JVM time to start
+            httpGet: { path: /health/live, port: management }
+            periodSeconds: 5
+            failureThreshold: 24          # up to 2 minutes
+          livenessProbe:                  # restart if the process hangs
+            httpGet: { path: /health/live, port: management }
+            periodSeconds: 10
+          readinessProbe:                 # send traffic only when the DB is reachable
+            httpGet: { path: /health/ready, port: management }
+            periodSeconds: 5
