@@ -1,24 +1,3 @@
-// ddos-proxy: a tiny reverse proxy that sits in front of the application in the
-// same pod, labels every request by a detector verdict, counts requests per
-// verdict, and exposes those counts as Prometheus metrics.
-//
-// In Step 4 the detector is the ORACLE: a request is "attack" if its client IP
-// is inside ATTACK_CIDR, otherwise "legit". Later steps (noisy oracle, LUCID)
-// keep this same proxy and only change how the verdict is produced.
-//
-// It forwards ALL traffic to the app (it does not drop attack traffic) unless
-// BLOCK_ATTACK=true. The point of the experiment is the SCALING signal: the HPA
-// scales on legit_requests_per_second derived from proxy_requests_total.
-//
-// Dependencies: Go standard library only (builds offline, tiny image, ~no added
-// latency, and ONE counter per pod — avoids the multi-worker metric problem).
-//
-// Env:
-//   LISTEN_ADDR     where app traffic comes in         (default :8080)
-//   METRICS_ADDR    where Prometheus scrapes           (default :9000)
-//   UPSTREAM        the app in this pod                (default http://127.0.0.1:9080)
-//   ATTACK_CIDR     comma-separated attacker ranges    (e.g. 10.244.1.0/24)
-//   BLOCK_ATTACK    "true" to drop attack traffic      (default false)
 package main
 
 import (
@@ -47,10 +26,7 @@ var (
 	attackCount atomic.Int64
 	attackNets  []*net.IPNet
 	blockAttack bool
-	// Noisy-oracle knobs: probability of mislabelling (Experiment 4).
-	//   noiseFP: a legit request wrongly tagged attack (false positive)
-	//   noiseFN: an attack request wrongly tagged legit (false negative)
-	// Both 0 => pure oracle (Experiment 3).
+	trustXFF bool
 	noiseFP float64
 	noiseFN float64
 )
@@ -78,13 +54,13 @@ func applyNoise(v string) string {
 	return v
 }
 
-// clientIP extracts the real client IP: X-Forwarded-For first hop if present,
-// else the TCP remote address.
 func clientIP(r *http.Request) net.IP {
-	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
-		first := strings.TrimSpace(strings.Split(xff, ",")[0])
-		if ip := net.ParseIP(first); ip != nil {
-			return ip
+	if trustXFF {
+		if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+			first := strings.TrimSpace(strings.Split(xff, ",")[0])
+			if ip := net.ParseIP(first); ip != nil {
+				return ip
+			}
 		}
 	}
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
@@ -111,6 +87,7 @@ func main() {
 	metricsAddr := env("METRICS_ADDR", ":9000")
 	upstream := env("UPSTREAM", "http://127.0.0.1:9080")
 	blockAttack = strings.EqualFold(env("BLOCK_ATTACK", "false"), "true")
+	trustXFF = strings.EqualFold(env("TRUST_XFF", "false"), "true")
 	noiseFP = envFloat("NOISE_FP")
 	noiseFN = envFloat("NOISE_FN")
 
@@ -161,6 +138,9 @@ func main() {
 			}
 		} else {
 			legitCount.Add(1)
+		}
+		if !trustXFF {
+			r.Header.Del("X-Forwarded-For")
 		}
 		rp.ServeHTTP(w, r)
 	})

@@ -1,0 +1,100 @@
+# =============================================================================
+# Gateway = detector proxy (edge) + Nginx (routing), in one pod.
+#   Service :80 -> proxy :8080 -> Nginx :8081 (localhost) -> services
+#   proxy metrics :9000 (Prometheus)
+# ConfigMap "gateway-nginx" is created from app/gateway/default.conf (kubectl).
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: seatsurge
+spec:
+  selector:
+    app: gateway
+  ports:
+    - name: http
+      port: 80
+      targetPort: proxy-in
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: seatsurge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      nodeSelector:
+        testbed/role: app
+      containers:
+        # ---- 1. detector proxy: sees the real client IP, labels/blocks, counts
+        - name: proxy
+          image: ddos-proxy:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: LISTEN_ADDR
+              value: ":8080"
+            - name: UPSTREAM
+              value: "http://127.0.0.1:8081"      # Nginx in the same pod
+            - name: METRICS_ADDR
+              value: ":9000"
+            - name: ATTACK_CIDR
+              value: "0.0.0.0/32"                 # placeholder; set with kubectl (see guide)
+            - name: BLOCK_ATTACK
+              value: "false"                      # count only (experiments switch this)
+          ports:
+            - name: proxy-in
+              containerPort: 8080
+            - name: proxy-metrics
+              containerPort: 9000
+          resources:
+            requests: { cpu: 50m,  memory: 32Mi }
+            limits:   { cpu: "1",  memory: 128Mi }
+          readinessProbe:
+            httpGet: { path: /healthz, port: proxy-metrics }
+            periodSeconds: 5
+
+        # ---- 2. Nginx: routes /api/... to the services
+        - name: nginx
+          image: nginx:1.30-alpine
+          ports:
+            - name: nginx
+              containerPort: 8081
+          resources:
+            requests: { cpu: 50m,  memory: 32Mi }
+            limits:   { cpu: "1",  memory: 128Mi }
+          readinessProbe:
+            httpGet: { path: /healthz, port: nginx }
+            periodSeconds: 5
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d       # replaces the default site
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: gateway-nginx
+---
+# Prometheus scrapes the proxy's counters (legit / attack) every 5 s.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: gateway-proxy
+  namespace: seatsurge
+  labels:
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: gateway
+  podMetricsEndpoints:
+    - port: proxy-metrics
+      path: /metrics
+      interval: 5s
