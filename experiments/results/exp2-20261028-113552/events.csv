@@ -1,0 +1,6 @@
+epoch,event
+1793183846,legit traffic start (RATE=30 DURATION=12m)
+1793183906,attack start (RATE=600 DURATION=5m RAMP=180)
+1793184578,legit traffic finished
+1793184578,attack finished
+1793184699,run end

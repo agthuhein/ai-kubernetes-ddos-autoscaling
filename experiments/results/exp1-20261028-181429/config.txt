@@ -1,0 +1,5 @@
+experiment: Exp 1 - Baseline (legit traffic only)
+hpa: naive   block_attack: false   noise_fp: 0   noise_fn: 0
+legit:  RATE=400 DURATION=5m MAXVU=1000 PREALLOC=400
+attack: none (starts 60s after legit)
+started: Wed Oct 28 18:14:29 CET 2026

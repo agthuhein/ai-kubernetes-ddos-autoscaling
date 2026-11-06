@@ -1,0 +1,4 @@
+epoch,event
+1793207767,legit traffic start (RATE=400 DURATION=5m MAXVU=1000 PREALLOC=400)
+1793208081,legit traffic finished
+1793208323,run end

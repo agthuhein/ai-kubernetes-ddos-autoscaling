@@ -47,7 +47,6 @@ prometheus:
         memory: 2Gi
 
 grafana:
-  adminPassword: admin   # local lab only
   nodeSelector:
     testbed/role: monitoring
   defaultDashboardsTimezone: browser

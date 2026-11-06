@@ -1,0 +1,41 @@
+  █ THRESHOLDS 
+
+    http_req_duration{endpoint:productpage}
+    ✗ 'p(95)<800' p(95)=5.22s
+
+    http_req_failed{endpoint:productpage}
+    ✓ 'rate<0.01' rate=0.01%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 21144  29.261701/s
+    checks_succeeded...: 99.98% 21141 out of 21144
+    checks_failed......: 0.01%  3 out of 21144
+
+    ✗ status is 200
+      ↳  99% — ✓ 21141 / ✗ 3
+
+    HTTP
+    http_req_duration..............: avg=1.71s min=2.34ms med=32.49ms p(90)=4.42s p(95)=5.22s p(99)=6.84s max=10.71s
+      { endpoint:productpage }.....: avg=1.71s min=2.34ms med=32.49ms p(90)=4.42s p(95)=5.22s p(99)=6.84s max=10.71s
+      { expected_response:true }...: avg=1.71s min=2.34ms med=32.3ms  p(90)=4.42s p(95)=5.22s p(99)=6.84s max=10.71s
+    http_req_failed................: 0.01%  3 out of 21144
+      { endpoint:productpage }.....: 0.01%  3 out of 21144
+    http_reqs......................: 21144  29.261701/s
+
+    EXECUTION
+    dropped_iterations.............: 457    0.632454/s
+    iteration_duration.............: avg=3.71s min=1s     med=2.83s   p(90)=6.59s p(95)=7.31s p(99)=9.04s max=12.9s 
+    iterations.....................: 21144  29.261701/s
+    vus............................: 9      min=9          max=200
+    vus_max........................: 200    min=50         max=200
+
+    NETWORK
+    data_received..................: 269 MB 372 kB/s
+    data_sent......................: 2.3 MB 3.2 kB/s
+
+
+
+
+normal_users ✓ [ 100% ] 000/200 VUs  12m0s  30.00 iters/s
