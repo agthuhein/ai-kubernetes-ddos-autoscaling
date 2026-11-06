@@ -1,0 +1,86 @@
+# user-service (Node.js)
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: seatsurge
+spec:
+  selector:
+    app: user-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  namespace: seatsurge
+spec:
+  replicas: 1 # the HPA will manage this later
+  selector:
+    matchLabels:
+      app: user-service
+  template:
+    metadata:
+      labels:
+        app: user-service
+    spec:
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: user-service
+          image: seatsurge/user-service:v1
+          imagePullPolicy: IfNotPresent # use the image loaded with "kind load"
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 9090
+          env:
+            - name: DB_HOST
+              value: mysql
+            - name: DB_PORT
+              value: '3306'
+            - name: DB_NAME
+              value: users
+            - name: DB_USER
+              value: users_svc
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: mysql-credentials, key: users-password }
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef: { name: jwt-secret, key: secret }
+          resources:
+            requests: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: '1', memory: 256Mi }
+          livenessProbe: # restart if the process hangs
+            httpGet: { path: /health/live, port: management }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe: # send traffic only when the DB is reachable
+            httpGet: { path: /health/ready, port: management }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+---
+# Prometheus scrapes user-service metrics (:9090/metrics) every 5 s.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: user-service
+  namespace: seatsurge
+  labels:
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: user-service
+  podMetricsEndpoints:
+    - port: management
+      path: /metrics
+      interval: 5s
