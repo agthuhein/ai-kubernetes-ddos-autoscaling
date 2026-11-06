@@ -1,4 +1,4 @@
-# TicketRush — Architecture & API Specification (v0.1, 6 Nov 2026)
+# SeatSurge — Architecture & API Specification (v0.1, 6 Nov 2026)
 
 Own microservice application used as the **second target system** in the thesis. Rerunning the key experiments on it shows the results are not specific to Bookinfo.
 
@@ -25,7 +25,7 @@ Event ticket sales have a natural **legit flash crowd** (fans at sale opening) a
  Legit users (k6) / Attacker (k6) / Browser
                     │
                     ▼  :80
- ┌──────────── gateway pod (ns ticketrush) ────────────┐
+ ┌──────────── gateway pod (ns seatsurge) ────────────┐
  │ detector proxy (Go, :8080)  ──►  Nginx (:8081)      │  edge: detect / block / count (sees real client IP)
  │   sets X-Forwarded-For         • routes /api/*       │  Nginx limit_req = Exp 6 variant
  │                                • serves React (/)    │
@@ -183,8 +183,8 @@ All JSON. Errors: `{"error": "<code>", "message": "<text>"}`. Pagination: `?page
 
 ## 7. Kubernetes layout
 
-- Namespace `ticketrush`. Files in `k8s/app/ticketrush/`: `mysql.yaml` (StatefulSet, PVC, Secret, init/seed ConfigMap), one file per service (Deployment + Service), `gateway.yaml` (Nginx + proxy sidecar, Nginx ConfigMap), HPAs in `k8s/autoscaling/ticketrush/`.
-- Every Deployment: `resources.requests/limits`, liveness + readiness probes, `nodeSelector testbed/role: app`, image `ticketrush/<service>:v1` loaded with `kind load docker-image`.
+- Namespace `seatsurge`. Files in `k8s/app/seatsurge/`: `mysql.yaml` (StatefulSet, PVC, Secret, init/seed ConfigMap), one file per service (Deployment + Service), `gateway.yaml` (Nginx + proxy sidecar, Nginx ConfigMap), HPAs in `k8s/autoscaling/seatsurge/`.
+- Every Deployment: `resources.requests/limits`, liveness + readiness probes, `nodeSelector testbed/role: app`, image `seatsurge/<service>:v1` loaded with `kind load docker-image`.
 - PodMonitors for each service's `/metrics`.
 
 ## 8. Repository layout
@@ -198,9 +198,9 @@ app/
     user-service/           Node.js
   gateway/                  nginx.conf + Dockerfile (copies frontend build)
   db/                       schema + seed SQL
-k8s/app/ticketrush/         manifests
-k8s/autoscaling/ticketrush/ HPAs
-loadgen/k6/ticketrush/      browse, flashcrowd, http-flood, search-flood, login-flood
+k8s/app/seatsurge/         manifests
+k8s/autoscaling/seatsurge/ HPAs
+loadgen/k6/seatsurge/      browse, flashcrowd, http-flood, search-flood, login-flood
 ```
 
 ## 9. Build order (milestones)

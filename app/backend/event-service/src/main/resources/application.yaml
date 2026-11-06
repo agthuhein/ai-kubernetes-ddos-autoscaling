@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: event-service
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/${DB_NAME:events}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:events_svc}
+    password: ${DB_PASSWORD:events_dev_pw}
+    hikari:
+      maximum-pool-size: 10        # max DB connections per pod
+      connection-timeout: 3000     # fail fast (3 s) instead of hanging
+
+  jpa:
+    open-in-view: false            # no DB access while writing the HTTP response
+    hibernate:
+      ddl-auto: validate               # tables come from app/db/events-db.sql, not from Hibernate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8080
