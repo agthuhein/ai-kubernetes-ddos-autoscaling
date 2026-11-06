@@ -1,4 +1,3 @@
-// What the API returns for a user. Never includes the password hash.
 export function toUserResponse(row) {
   return {
     id: row.id,

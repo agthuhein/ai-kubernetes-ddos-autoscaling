@@ -1,6 +1,3 @@
-// Our own error types. Services throw them; the error handler (middleware)
-// turns them into JSON: {"error": code, "message": ...} with the right status.
-
 export class AppError extends Error {
   constructor(status, code, message) {
     super(message);
