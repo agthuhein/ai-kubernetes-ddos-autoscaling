@@ -5,7 +5,8 @@ export KUBECONFIG ?= $(HOME)/.kube/config
         normal flashcrowd attack calibrate loadgen-clean \
         hpa-cpu hpa-rps hpa-naive hpa-legit hpa-off hpa-watch metric-check \
         proxy-build sidecar-on sidecar-off \
-        lab watch exp1 exp2 exp3 exp4 exp4-all results
+        lab watch exp1 exp2 exp3 exp4 exp4-all results \
+        up ss-up ss-build ss-deploy ss-test ss-status ss-forward ss-down
 
 help:
 	@echo "QUICK START (one command each)"
@@ -17,6 +18,14 @@ help:
 	@echo "  make exp4 NOISE=0.10 - Exp 4 imperfect detector (one error rate)"
 	@echo "  make exp4-all    - Exp 4 at 5, 10 and 20 percent errors"
 	@echo "  make results     - list finished runs"
+	@echo ""
+	@echo "SEATSURGE (own microservice app)"
+	@echo "  make up          - EVERYTHING from zero: cluster + monitoring + Bookinfo + SeatSurge"
+	@echo "  make ss-up       - SeatSurge only: build images + deploy + test (cluster must exist)"
+	@echo "  make ss-test     - end-to-end test through the gateway"
+	@echo "  make ss-status   - show SeatSurge pods"
+	@echo "  make ss-forward  - gateway -> http://localhost:18080 (Postman: SeatSurge - k8s)"
+	@echo "  make ss-build / make ss-deploy / make ss-down"
 	@echo ""
 	@echo "Step 1 - testbed"
 	@echo "  make cluster     - create kind cluster, monitoring, Bookinfo, then verify"
@@ -139,3 +148,24 @@ exp4-all:
 	NOISE=0.20 ./experiments/run-experiment.sh exp4
 results:
 	@ls -1t experiments/results/ 2>/dev/null || echo "no results yet"
+
+# ---------------------------------------------------------------------------
+# SeatSurge (own microservice app) - app/scripts/seatsurge.sh
+# ---------------------------------------------------------------------------
+up:
+	$(MAKE) lab
+	$(MAKE) ss-up
+ss-up:
+	./app/scripts/seatsurge.sh up
+ss-build:
+	./app/scripts/seatsurge.sh build
+ss-deploy:
+	./app/scripts/seatsurge.sh deploy
+ss-test:
+	./app/scripts/seatsurge.sh test
+ss-status:
+	./app/scripts/seatsurge.sh status
+ss-forward:
+	./app/scripts/seatsurge.sh forward
+ss-down:
+	./app/scripts/seatsurge.sh down
