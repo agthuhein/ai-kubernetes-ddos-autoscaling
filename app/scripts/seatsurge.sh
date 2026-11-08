@@ -139,6 +139,7 @@ deploy() {
   kubectl apply -f $K8S/40-user-service.yaml >/dev/null
   kubectl apply -f $K8S/50-booking-service.yaml >/dev/null
   kubectl apply -f $K8S/90-podmonitor-event-service.yaml >/dev/null
+  kubectl apply -f $K8S/25-headless-services.yaml >/dev/null
   for svc in $SERVICES; do
     kubectl -n $NS rollout restart deploy/"$svc" >/dev/null     # pick up freshly built images
   done
@@ -156,6 +157,7 @@ deploy() {
   sed "s#0.0.0.0/32#$attack_cidr#" $K8S/30-gateway.yaml | kubectl apply -f - >/dev/null
   kubectl -n $NS rollout restart deploy/gateway >/dev/null
   kubectl -n $NS rollout status deploy/gateway --timeout=180s
+  sleep 10
 
   status
 }
