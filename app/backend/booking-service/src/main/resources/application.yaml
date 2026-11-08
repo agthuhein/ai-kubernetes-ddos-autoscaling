@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: booking-service
+
+  # MySQL (local default = Docker MySQL on port 3307; Kubernetes sets DB_* variables)
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/${DB_NAME:bookings}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:bookings_svc}
+    password: ${DB_PASSWORD:bookings_dev_pw}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 3000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # check the entity matches the table at startup
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+# Locally booking-service uses 8082 / 9092, because event-service (which it calls)
+# already uses 8080 / 9090 on your Mac. In Kubernetes both are set back to 8080 / 9090.
+server:
+  port: ${SERVER_PORT:8082}
+
+# Settings for our own code (used in steps 4 and 5)
+seatsurge:
+  jwt:
+    # Must be the SAME secret user-service signs tokens with (Kubernetes: Secret "jwt-secret").
+    secret: ${JWT_SECRET:dev-only-jwt-secret-change-me-0123456789}
+  event-service:
+    base-url: ${EVENT_SERVICE_URL:http://localhost:8080}
+    timeout: 2s # never wait longer than 2 s for event-service
+
+# Health + metrics on their own port (same as event-service)
+management:
+  server:
+    port: ${MANAGEMENT_PORT:9092}
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health, prometheus
+      path-mapping:
+        prometheus: metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        live:
+          include: livenessState
+        ready:
+          include: readinessState, db
+          show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

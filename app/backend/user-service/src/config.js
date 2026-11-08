@@ -12,7 +12,8 @@ export const config = {
   },
 
   jwt: {
-    secret: process.env.JWT_SECRET ?? 'dev-only-secret-change-me',
+    secret:
+      process.env.JWT_SECRET ?? 'dev-only-jwt-secret-change-me-0123456789',
     expiresInSeconds: 30 * 60, // 30 minutes
   },
 

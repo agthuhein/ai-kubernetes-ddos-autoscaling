@@ -21,7 +21,7 @@ cd "$ROOT"
 CLUSTER="${CLUSTER:-ai-ddos-lab}"
 NS=seatsurge
 K8S=k8s/app/seatsurge
-SERVICES="event-service user-service"     # booking-service is added in M4
+SERVICES="event-service user-service booking-service"
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 ok()   { printf '\033[1;32m    %s\033[0m\n' "$*"; }
@@ -44,22 +44,26 @@ build() {
 
 # ---------------------------------------------------------------------------
 create_secrets() {
-  # Random passwords, created only once (kept on later runs).
+  # Random passwords, created once and kept on later runs.
+  # Missing keys (e.g. a service added later) are added to the existing Secret.
   if ! kubectl -n $NS get secret mysql-credentials >/dev/null 2>&1; then
     kubectl -n $NS create secret generic mysql-credentials \
-      --from-literal=root-password="$(openssl rand -hex 16)" \
-      --from-literal=events-password="$(openssl rand -hex 16)" \
-      --from-literal=users-password="$(openssl rand -hex 16)"
+      --from-literal=root-password="$(openssl rand -hex 16)" >/dev/null
     ok "secret mysql-credentials created"
-  else
-    ok "secret mysql-credentials exists (kept)"
   fi
+  local key
+  for key in events-password users-password bookings-password; do
+    if [ -z "$(kubectl -n $NS get secret mysql-credentials -o jsonpath="{.data.$key}")" ]; then
+      kubectl -n $NS patch secret mysql-credentials \
+        -p "{\"stringData\":{\"$key\":\"$(openssl rand -hex 16)\"}}" >/dev/null
+      ok "added $key to mysql-credentials"
+    fi
+  done
   if ! kubectl -n $NS get secret jwt-secret >/dev/null 2>&1; then
-    kubectl -n $NS create secret generic jwt-secret --from-literal=secret="$(openssl rand -hex 32)"
+    kubectl -n $NS create secret generic jwt-secret --from-literal=secret="$(openssl rand -hex 32)" >/dev/null
     ok "secret jwt-secret created"
-  else
-    ok "secret jwt-secret exists (kept)"
   fi
+  ok "secrets ready"
 }
 
 # Run SQL as root inside the MySQL pod (over TCP = the real server, not the
@@ -68,25 +72,45 @@ mysql_root() {
   kubectl -n $NS exec -i mysql-0 -- sh -c 'mysql -h127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD" --silent "$@"' -- "$@"
 }
 
-wait_for_databases() {
-  step "Wait until MySQL has finished loading the seed data"
+wait_for_mysql() {
+  step "Wait until MySQL accepts connections"
   for _ in $(seq 1 60); do
-    if mysql_root -e "SELECT 1 FROM events.event LIMIT 1; SELECT 1 FROM users.user_account LIMIT 1;" >/dev/null 2>&1; then
-      ok "events and users databases ready"
+    if mysql_root -e "SELECT 1" >/dev/null 2>&1; then
+      ok "MySQL is up"
       return
     fi
     sleep 5
   done
-  fail "databases not ready after 5 minutes (kubectl -n $NS logs mysql-0)"
+  fail "MySQL not ready after 5 minutes (kubectl -n $NS logs mysql-0)"
+}
+
+# ensure_database <db> <table> <sql-file>
+# On a brand-new MySQL the init scripts create every database on first start.
+# On an OLDER MySQL (created before a service existed) we run the script now.
+ensure_database() {
+  local db=$1 table=$2 file=$3
+  for _ in $(seq 1 24); do      # first start may still be loading the seed data
+    if mysql_root -e "SELECT 1 FROM $db.$table LIMIT 1" >/dev/null 2>&1; then
+      ok "database $db ready"
+      return
+    fi
+    sleep 5
+  done
+  ok "database $db missing -> running $file"
+  kubectl -n $NS exec -i mysql-0 -- sh -c 'mysql -h127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD"' < "$file"
+  mysql_root -e "SELECT 1 FROM $db.$table LIMIT 1" >/dev/null 2>&1 || fail "could not create database $db"
+  ok "database $db created"
 }
 
 set_service_passwords() {
   # The service users must have the passwords stored in the Secret.
-  local events_pw users_pw
-  events_pw=$(kubectl -n $NS get secret mysql-credentials -o jsonpath='{.data.events-password}' | base64 --decode)
-  users_pw=$(kubectl -n $NS get secret mysql-credentials -o jsonpath='{.data.users-password}' | base64 --decode)
-  mysql_root -e "ALTER USER 'events_svc'@'%' IDENTIFIED BY '$events_pw';
-                 ALTER USER 'users_svc'@'%'  IDENTIFIED BY '$users_pw';"
+  local svc_user key pw sql=""
+  for pair in events_svc:events-password users_svc:users-password bookings_svc:bookings-password; do
+    svc_user=${pair%%:*}; key=${pair#*:}
+    pw=$(kubectl -n $NS get secret mysql-credentials -o jsonpath="{.data.$key}" | base64 --decode)
+    sql="$sql ALTER USER '$svc_user'@'%' IDENTIFIED BY '$pw';"
+  done
+  mysql_root -e "$sql"
   ok "service users use the passwords from the Secret"
 }
 
@@ -99,16 +123,21 @@ deploy() {
 
   step "MySQL (first start runs app/db/*.sql once)"
   kubectl -n $NS create configmap mysql-init \
-    --from-file=app/db/events-db.sql --from-file=app/db/users-db.sql \
+    --from-file=app/db/events-db.sql --from-file=app/db/users-db.sql --from-file=app/db/bookings-db.sql \
     --dry-run=client -o yaml | kubectl apply -f - >/dev/null
   kubectl apply -f $K8S/10-mysql.yaml >/dev/null
   kubectl -n $NS rollout status statefulset/mysql --timeout=300s
-  wait_for_databases
+  wait_for_mysql
+  step "Databases (seed data)"
+  ensure_database events   event        app/db/events-db.sql
+  ensure_database users    user_account app/db/users-db.sql
+  ensure_database bookings booking      app/db/bookings-db.sql
   set_service_passwords
 
   step "Services"
   kubectl apply -f $K8S/20-event-service.yaml >/dev/null
   kubectl apply -f $K8S/40-user-service.yaml >/dev/null
+  kubectl apply -f $K8S/50-booking-service.yaml >/dev/null
   kubectl apply -f $K8S/90-podmonitor-event-service.yaml >/dev/null
   for svc in $SERVICES; do
     kubectl -n $NS rollout restart deploy/"$svc" >/dev/null     # pick up freshly built images
@@ -158,6 +187,15 @@ test_api() {
 
       code=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $token" "$G/api/users/me")
       check "my profile (token)" "$code" 200
+      body=$(curl -s -w "\n%{http_code}" -X POST "$G/api/bookings" -H "Authorization: Bearer $token" \
+             -H "Content-Type: application/json" -d "{\"eventId\":42,\"quantity\":2}")
+      code=$(echo "$body" | tail -n1)
+      booking_id=$(echo "$body" | sed -n "s/.*\"id\":\([0-9]*\).*/\1/p" | head -n1)
+      check "create booking" "$code" 201
+      code=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $token" "$G/api/bookings")
+      check "my bookings" "$code" 200
+      code=$(curl -s -o /dev/null -w "%{http_code}" -X DELETE -H "Authorization: Bearer $token" "$G/api/bookings/$booking_id")
+      check "cancel booking" "$code" 204
       code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$G/internal/events/1/reserve")
       check "internal API hidden" "$code" 404
 

@@ -1,0 +1,95 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking-service
+  namespace: seatsurge
+spec:
+  selector:
+    app: booking-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking-service
+  namespace: seatsurge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: booking-service
+  template:
+    metadata:
+      labels:
+        app: booking-service
+    spec:
+      nodeSelector:
+        testbed/role: app
+      containers:
+        - name: booking-service
+          image: seatsurge/booking-service:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 9090
+          env:
+            # same ports as every other service inside the cluster
+            - name: SERVER_PORT
+              value: '8080'
+            - name: MANAGEMENT_PORT
+              value: '9090'
+            # database
+            - name: DB_HOST
+              value: mysql
+            - name: DB_PORT
+              value: '3306'
+            - name: DB_NAME
+              value: bookings
+            - name: DB_USER
+              value: bookings_svc
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  { name: mysql-credentials, key: bookings-password }
+            # JWT: the SAME secret user-service signs with
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef: { name: jwt-secret, key: secret }
+            # event-service inside the cluster (Kubernetes DNS name)
+            - name: EVENT_SERVICE_URL
+              value: http://event-service:8080
+          resources:
+            requests: { cpu: 250m, memory: 384Mi }
+            limits: { cpu: '1', memory: 768Mi }
+          startupProbe:
+            httpGet: { path: /health/live, port: management }
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet: { path: /health/live, port: management }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /health/ready, port: management }
+            periodSeconds: 5
+---
+# Prometheus scrapes booking-service metrics (:9090/metrics) every 5 s.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: booking-service
+  namespace: seatsurge
+  labels:
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: booking-service
+  podMetricsEndpoints:
+    - port: management
+      path: /metrics
+      interval: 5s
