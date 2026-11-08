@@ -18,7 +18,7 @@ metadata:
   name: event-service
   namespace: seatsurge
 spec:
-  replicas: 1                      # the HPA will manage this later
+  replicas: 1 # the HPA will manage this later
   selector:
     matchLabels:
       app: event-service
@@ -32,7 +32,7 @@ spec:
       containers:
         - name: event-service
           image: seatsurge/event-service:v1
-          imagePullPolicy: IfNotPresent   # use the image loaded with "kind load"
+          imagePullPolicy: IfNotPresent # use the image loaded with "kind load"
           ports:
             - name: http
               containerPort: 8080
@@ -40,9 +40,9 @@ spec:
               containerPort: 9090
           env:
             - name: DB_HOST
-              value: mysql                # Kubernetes DNS name of the MySQL Service
+              value: mysql # Kubernetes DNS name of the MySQL Service
             - name: DB_PORT
-              value: "3306"
+              value: '3306'
             - name: DB_NAME
               value: events
             - name: DB_USER
@@ -52,14 +52,16 @@ spec:
                 secretKeyRef: { name: mysql-credentials, key: events-password }
           resources:
             requests: { cpu: 250m, memory: 384Mi }
-            limits:   { cpu: "1",  memory: 768Mi }
-          startupProbe:                   # give the JVM time to start
+            limits: { cpu: '1', memory: 768Mi }
+          startupProbe: # give the JVM time to start
             httpGet: { path: /health/live, port: management }
             periodSeconds: 5
-            failureThreshold: 24          # up to 2 minutes
-          livenessProbe:                  # restart if the process hangs
+            failureThreshold: 24 # up to 2 minutes
+          livenessProbe: # restart if the process hangs
             httpGet: { path: /health/live, port: management }
             periodSeconds: 10
-          readinessProbe:                 # send traffic only when the DB is reachable
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe: # send traffic only when the DB is reachable
             httpGet: { path: /health/ready, port: management }
             periodSeconds: 5

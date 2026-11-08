@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Step 1: create the thesis testbed on kind.
+# Create the thesis testbed on kind (SeatSurge is deployed afterwards by
+# app/scripts/seatsurge.sh, see "make up").
 #   1. kind cluster (1 control-plane + 4 role workers)
 #   2. metrics-server (needed by the CPU-based HPA)
 #   3. kube-prometheus-stack (Prometheus + Grafana) on the monitoring node
-#   4. Bookinfo on the app node
+#   4. prometheus-adapter (req/s metrics for the HPA)
 #   5. record pod IP ranges and tool versions, then run verify.sh
 # Safe to re-run: existing pieces are upgraded in place.
 set -euo pipefail
@@ -109,26 +110,14 @@ helm upgrade --install kps "$KPS_CHART" \
   -f k8s/monitoring/monitoring-values.yaml \
   --wait --timeout 10m
 
-# --- 5. Bookinfo ------------------------------------------------------------
-log "Deploying Bookinfo"
-kubectl apply -f k8s/app/bookinfo/bookinfo-thesis.yaml
-for d in details-v1 ratings-v1 reviews-v1 reviews-v2 reviews-v3 productpage-v1; do
-  kubectl -n bookinfo rollout status deployment/"$d" --timeout=5m
-done
-
-# --- 5b. autoscaling plumbing (Step 3) --------------------------------------
-# PodMonitor: Prometheus scrapes productpage /metrics (request-rate source).
-log "Applying productpage PodMonitor"
-kubectl apply -f k8s/monitoring/podmonitor-productpage.yaml
-
-# Prometheus Adapter: exposes http_requests_per_second as a custom HPA metric.
+# --- 5. prometheus-adapter --------------------------------------------------
+# Turns Prometheus counters (e.g. the detector proxy's proxy_requests_total)
+# into req/s metrics the HPA can read. HPAs are NOT applied here.
 log "Installing prometheus-adapter"
 helm upgrade --install adapter "$ADAPTER_CHART" \
   --namespace monitoring \
   -f k8s/monitoring/prometheus-adapter-values.yaml \
   --wait --timeout 5m
-# NOTE: HPAs are NOT applied here. Choose one per experiment:
-#   make hpa-cpu | make hpa-rps | make hpa-off
 
 # --- 6. record IP ranges and versions ---------------------------------------
 log "Recording pod IP ranges per role -> cluster/testbed-ips.env"

@@ -1,0 +1,3149 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /k6/ss-calibrate.js
+        output: Prometheus remote write (http://kps-prometheus.monitoring.svc.cluster.local:9090/api/v1/write)
+
+     scenarios: (100.00%) 7 scenarios, 2000 max VUs, 5m5s max duration (incl. graceful stop):
+              * warmup: 100.00 iterations/s for 30s (maxVUs: 10-100, gracefulStop: 30s)
+              * l100: 100.00 iterations/s for 45s (maxVUs: 10-300, startTime: 30s, gracefulStop: 5s)
+              * l200: 200.00 iterations/s for 45s (maxVUs: 10-600, startTime: 1m15s, gracefulStop: 5s)
+              * l300: 300.00 iterations/s for 45s (maxVUs: 10-900, startTime: 2m0s, gracefulStop: 5s)
+              * l400: 400.00 iterations/s for 45s (maxVUs: 10-1000, startTime: 2m45s, gracefulStop: 5s)
+              * l500: 500.00 iterations/s for 45s (maxVUs: 10-1000, startTime: 3m30s, gracefulStop: 5s)
+              * l600: 600.00 iterations/s for 45s (maxVUs: 10-1000, startTime: 4m15s, gracefulStop: 5s)
+
+
+running (0m00.9s), 0028/0038 VUs, 35 complete and 0 interrupted iterations
+warmup   [   3% ] 028/028 VUs  00.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      29.1s     
+l200   • [   0% ] waiting      1m14.1s   
+l300   • [   0% ] waiting      1m59.1s   
+l400   • [   0% ] waiting      2m44.1s   
+l500   • [   0% ] waiting      3m29.1s   
+l600   • [   0% ] waiting      4m14.0s   
+
+running (0m01.9s), 0010/0047 VUs, 111 complete and 0 interrupted iterations
+warmup   [   6% ] 011/037 VUs  01.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      28.1s     
+l200   • [   0% ] waiting      1m13.1s   
+l300   • [   0% ] waiting      1m58.1s   
+l400   • [   0% ] waiting      2m43.1s   
+l500   • [   0% ] waiting      3m28.1s   
+l600   • [   0% ] waiting      4m13.1s   
+
+running (0m02.9s), 0001/0047 VUs, 221 complete and 0 interrupted iterations
+warmup   [  10% ] 001/037 VUs  02.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      27.1s     
+l200   • [   0% ] waiting      1m12.1s   
+l300   • [   0% ] waiting      1m57.1s   
+l400   • [   0% ] waiting      2m42.1s   
+l500   • [   0% ] waiting      3m27.1s   
+l600   • [   0% ] waiting      4m12.1s   
+
+running (0m03.9s), 0001/0047 VUs, 320 complete and 0 interrupted iterations
+warmup   [  13% ] 001/037 VUs  03.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      26.1s     
+l200   • [   0% ] waiting      1m11.1s   
+l300   • [   0% ] waiting      1m56.1s   
+l400   • [   0% ] waiting      2m41.1s   
+l500   • [   0% ] waiting      3m26.1s   
+l600   • [   0% ] waiting      4m11.1s   
+
+running (0m04.9s), 0000/0047 VUs, 421 complete and 0 interrupted iterations
+warmup   [  16% ] 001/037 VUs  04.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      25.1s     
+l200   • [   0% ] waiting      1m10.1s   
+l300   • [   0% ] waiting      1m55.1s   
+l400   • [   0% ] waiting      2m40.1s   
+l500   • [   0% ] waiting      3m25.1s   
+l600   • [   0% ] waiting      4m10.1s   
+
+running (0m05.9s), 0001/0047 VUs, 521 complete and 0 interrupted iterations
+warmup   [  20% ] 001/037 VUs  05.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      24.1s     
+l200   • [   0% ] waiting      1m09.1s   
+l300   • [   0% ] waiting      1m54.1s   
+l400   • [   0% ] waiting      2m39.1s   
+l500   • [   0% ] waiting      3m24.1s   
+l600   • [   0% ] waiting      4m09.1s   
+
+running (0m06.9s), 0000/0047 VUs, 621 complete and 0 interrupted iterations
+warmup   [  23% ] 000/037 VUs  06.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      23.1s     
+l200   • [   0% ] waiting      1m08.1s   
+l300   • [   0% ] waiting      1m53.1s   
+l400   • [   0% ] waiting      2m38.1s   
+l500   • [   0% ] waiting      3m23.1s   
+l600   • [   0% ] waiting      4m08.1s   
+
+running (0m07.9s), 0001/0047 VUs, 721 complete and 0 interrupted iterations
+warmup   [  26% ] 001/037 VUs  07.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      22.1s     
+l200   • [   0% ] waiting      1m07.1s   
+l300   • [   0% ] waiting      1m52.1s   
+l400   • [   0% ] waiting      2m37.1s   
+l500   • [   0% ] waiting      3m22.1s   
+l600   • [   0% ] waiting      4m07.1s   
+
+running (0m08.9s), 0001/0047 VUs, 821 complete and 0 interrupted iterations
+warmup   [  30% ] 001/037 VUs  08.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      21.1s     
+l200   • [   0% ] waiting      1m06.1s   
+l300   • [   0% ] waiting      1m51.1s   
+l400   • [   0% ] waiting      2m36.1s   
+l500   • [   0% ] waiting      3m21.1s   
+l600   • [   0% ] waiting      4m06.1s   
+
+running (0m09.9s), 0001/0047 VUs, 921 complete and 0 interrupted iterations
+warmup   [  33% ] 001/037 VUs  09.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      20.1s     
+l200   • [   0% ] waiting      1m05.1s   
+l300   • [   0% ] waiting      1m50.1s   
+l400   • [   0% ] waiting      2m35.1s   
+l500   • [   0% ] waiting      3m20.1s   
+l600   • [   0% ] waiting      4m05.1s   
+
+running (0m10.9s), 0000/0047 VUs, 1021 complete and 0 interrupted iterations
+warmup   [  36% ] 000/037 VUs  10.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      19.1s     
+l200   • [   0% ] waiting      1m04.1s   
+l300   • [   0% ] waiting      1m49.1s   
+l400   • [   0% ] waiting      2m34.1s   
+l500   • [   0% ] waiting      3m19.1s   
+l600   • [   0% ] waiting      4m04.1s   
+
+running (0m11.9s), 0000/0047 VUs, 1121 complete and 0 interrupted iterations
+warmup   [  40% ] 000/037 VUs  11.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      18.1s     
+l200   • [   0% ] waiting      1m03.1s   
+l300   • [   0% ] waiting      1m48.1s   
+l400   • [   0% ] waiting      2m33.1s   
+l500   • [   0% ] waiting      3m18.1s   
+l600   • [   0% ] waiting      4m03.1s   
+
+running (0m12.9s), 0001/0047 VUs, 1221 complete and 0 interrupted iterations
+warmup   [  43% ] 001/037 VUs  12.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      17.1s     
+l200   • [   0% ] waiting      1m02.1s   
+l300   • [   0% ] waiting      1m47.1s   
+l400   • [   0% ] waiting      2m32.1s   
+l500   • [   0% ] waiting      3m17.1s   
+l600   • [   0% ] waiting      4m02.1s   
+
+running (0m13.9s), 0001/0047 VUs, 1321 complete and 0 interrupted iterations
+warmup   [  46% ] 001/037 VUs  13.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      16.1s     
+l200   • [   0% ] waiting      1m01.1s   
+l300   • [   0% ] waiting      1m46.1s   
+l400   • [   0% ] waiting      2m31.1s   
+l500   • [   0% ] waiting      3m16.1s   
+l600   • [   0% ] waiting      4m01.1s   
+
+running (0m14.9s), 0004/0047 VUs, 1418 complete and 0 interrupted iterations
+warmup   [  50% ] 004/037 VUs  14.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      15.1s     
+l200   • [   0% ] waiting      1m00.1s   
+l300   • [   0% ] waiting      1m45.1s   
+l400   • [   0% ] waiting      2m30.1s   
+l500   • [   0% ] waiting      3m15.1s   
+l600   • [   0% ] waiting      4m00.1s   
+
+running (0m15.9s), 0001/0047 VUs, 1521 complete and 0 interrupted iterations
+warmup   [  53% ] 001/037 VUs  15.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      14.1s     
+l200   • [   0% ] waiting      0m59.1s   
+l300   • [   0% ] waiting      1m44.1s   
+l400   • [   0% ] waiting      2m29.1s   
+l500   • [   0% ] waiting      3m14.1s   
+l600   • [   0% ] waiting      3m59.1s   
+
+running (0m16.9s), 0000/0047 VUs, 1621 complete and 0 interrupted iterations
+warmup   [  56% ] 000/037 VUs  16.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      13.1s     
+l200   • [   0% ] waiting      0m58.1s   
+l300   • [   0% ] waiting      1m43.1s   
+l400   • [   0% ] waiting      2m28.1s   
+l500   • [   0% ] waiting      3m13.1s   
+l600   • [   0% ] waiting      3m58.1s   
+
+running (0m17.9s), 0000/0047 VUs, 1721 complete and 0 interrupted iterations
+warmup   [  60% ] 001/037 VUs  17.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      12.1s     
+l200   • [   0% ] waiting      0m57.1s   
+l300   • [   0% ] waiting      1m42.1s   
+l400   • [   0% ] waiting      2m27.1s   
+l500   • [   0% ] waiting      3m12.1s   
+l600   • [   0% ] waiting      3m57.1s   
+
+running (0m18.9s), 0000/0047 VUs, 1821 complete and 0 interrupted iterations
+warmup   [  63% ] 001/037 VUs  18.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      11.1s     
+l200   • [   0% ] waiting      0m56.1s   
+l300   • [   0% ] waiting      1m41.1s   
+l400   • [   0% ] waiting      2m26.1s   
+l500   • [   0% ] waiting      3m11.1s   
+l600   • [   0% ] waiting      3m56.1s   
+
+running (0m19.9s), 0001/0047 VUs, 1921 complete and 0 interrupted iterations
+warmup   [  66% ] 001/037 VUs  19.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      10.1s     
+l200   • [   0% ] waiting      0m55.1s   
+l300   • [   0% ] waiting      1m40.1s   
+l400   • [   0% ] waiting      2m25.1s   
+l500   • [   0% ] waiting      3m10.1s   
+l600   • [   0% ] waiting      3m55.1s   
+
+running (0m20.9s), 0000/0047 VUs, 2021 complete and 0 interrupted iterations
+warmup   [  70% ] 000/037 VUs  20.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      09.1s     
+l200   • [   0% ] waiting      0m54.1s   
+l300   • [   0% ] waiting      1m39.1s   
+l400   • [   0% ] waiting      2m24.1s   
+l500   • [   0% ] waiting      3m09.1s   
+l600   • [   0% ] waiting      3m54.1s   
+
+running (0m21.9s), 0001/0047 VUs, 2121 complete and 0 interrupted iterations
+warmup   [  73% ] 001/037 VUs  21.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      08.1s     
+l200   • [   0% ] waiting      0m53.1s   
+l300   • [   0% ] waiting      1m38.1s   
+l400   • [   0% ] waiting      2m23.1s   
+l500   • [   0% ] waiting      3m08.1s   
+l600   • [   0% ] waiting      3m53.1s   
+
+running (0m22.9s), 0000/0047 VUs, 2221 complete and 0 interrupted iterations
+warmup   [  76% ] 000/037 VUs  22.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      07.1s     
+l200   • [   0% ] waiting      0m52.1s   
+l300   • [   0% ] waiting      1m37.1s   
+l400   • [   0% ] waiting      2m22.1s   
+l500   • [   0% ] waiting      3m07.1s   
+l600   • [   0% ] waiting      3m52.1s   
+
+running (0m23.9s), 0001/0047 VUs, 2321 complete and 0 interrupted iterations
+warmup   [  80% ] 001/037 VUs  23.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      06.1s     
+l200   • [   0% ] waiting      0m51.1s   
+l300   • [   0% ] waiting      1m36.1s   
+l400   • [   0% ] waiting      2m21.1s   
+l500   • [   0% ] waiting      3m06.1s   
+l600   • [   0% ] waiting      3m51.1s   
+
+running (0m24.9s), 0001/0047 VUs, 2421 complete and 0 interrupted iterations
+warmup   [  83% ] 001/037 VUs  24.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      05.1s     
+l200   • [   0% ] waiting      0m50.1s   
+l300   • [   0% ] waiting      1m35.1s   
+l400   • [   0% ] waiting      2m20.1s   
+l500   • [   0% ] waiting      3m05.1s   
+l600   • [   0% ] waiting      3m50.1s   
+
+running (0m25.9s), 0000/0047 VUs, 2521 complete and 0 interrupted iterations
+warmup   [  86% ] 000/037 VUs  25.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      04.1s     
+l200   • [   0% ] waiting      0m49.1s   
+l300   • [   0% ] waiting      1m34.1s   
+l400   • [   0% ] waiting      2m19.1s   
+l500   • [   0% ] waiting      3m04.1s   
+l600   • [   0% ] waiting      3m49.1s   
+
+running (0m26.9s), 0001/0047 VUs, 2621 complete and 0 interrupted iterations
+warmup   [  90% ] 001/037 VUs  26.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      03.1s     
+l200   • [   0% ] waiting      0m48.1s   
+l300   • [   0% ] waiting      1m33.1s   
+l400   • [   0% ] waiting      2m18.1s   
+l500   • [   0% ] waiting      3m03.1s   
+l600   • [   0% ] waiting      3m48.1s   
+
+running (0m27.9s), 0000/0047 VUs, 2721 complete and 0 interrupted iterations
+warmup   [  93% ] 001/037 VUs  27.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      02.1s     
+l200   • [   0% ] waiting      0m47.1s   
+l300   • [   0% ] waiting      1m32.1s   
+l400   • [   0% ] waiting      2m17.1s   
+l500   • [   0% ] waiting      3m02.1s   
+l600   • [   0% ] waiting      3m47.1s   
+
+running (0m28.9s), 0001/0047 VUs, 2821 complete and 0 interrupted iterations
+warmup   [  96% ] 001/037 VUs  28.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      01.1s     
+l200   • [   0% ] waiting      0m46.1s   
+l300   • [   0% ] waiting      1m31.1s   
+l400   • [   0% ] waiting      2m16.1s   
+l500   • [   0% ] waiting      3m01.1s   
+l600   • [   0% ] waiting      3m46.1s   
+
+running (0m29.9s), 0000/0047 VUs, 2921 complete and 0 interrupted iterations
+warmup   [ 100% ] 000/037 VUs  29.9s/30s  100.00 iters/s
+l100   • [   0% ] waiting      00.1s     
+l200   • [   0% ] waiting      0m45.1s   
+l300   • [   0% ] waiting      1m30.1s   
+l400   • [   0% ] waiting      2m15.1s   
+l500   • [   0% ] waiting      3m00.1s   
+l600   • [   0% ] waiting      3m45.1s   
+
+running (0m30.9s), 0000/0047 VUs, 3022 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [   2% ] 000/010 VUs  00.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m44.1s   
+l300   • [   0% ] waiting      1m29.1s   
+l400   • [   0% ] waiting      2m14.1s   
+l500   • [   0% ] waiting      2m59.1s   
+l600   • [   0% ] waiting      3m44.1s   
+
+running (0m31.9s), 0000/0047 VUs, 3122 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [   4% ] 000/010 VUs  01.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m43.1s   
+l300   • [   0% ] waiting      1m28.1s   
+l400   • [   0% ] waiting      2m13.1s   
+l500   • [   0% ] waiting      2m58.1s   
+l600   • [   0% ] waiting      3m43.1s   
+
+running (0m32.9s), 0000/0047 VUs, 3222 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [   6% ] 000/010 VUs  02.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m42.1s   
+l300   • [   0% ] waiting      1m27.1s   
+l400   • [   0% ] waiting      2m12.1s   
+l500   • [   0% ] waiting      2m57.1s   
+l600   • [   0% ] waiting      3m42.1s   
+
+running (0m33.9s), 0000/0047 VUs, 3322 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [   9% ] 000/010 VUs  03.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m41.1s   
+l300   • [   0% ] waiting      1m26.1s   
+l400   • [   0% ] waiting      2m11.1s   
+l500   • [   0% ] waiting      2m56.1s   
+l600   • [   0% ] waiting      3m41.1s   
+
+running (0m34.9s), 0002/0047 VUs, 3420 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  11% ] 001/010 VUs  04.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m40.1s   
+l300   • [   0% ] waiting      1m25.1s   
+l400   • [   0% ] waiting      2m10.1s   
+l500   • [   0% ] waiting      2m55.1s   
+l600   • [   0% ] waiting      3m40.1s   
+
+running (0m35.9s), 0000/0047 VUs, 3522 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  13% ] 000/010 VUs  05.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m39.1s   
+l300   • [   0% ] waiting      1m24.1s   
+l400   • [   0% ] waiting      2m09.1s   
+l500   • [   0% ] waiting      2m54.1s   
+l600   • [   0% ] waiting      3m39.1s   
+
+running (0m36.9s), 0000/0047 VUs, 3622 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  15% ] 000/010 VUs  06.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m38.1s   
+l300   • [   0% ] waiting      1m23.1s   
+l400   • [   0% ] waiting      2m08.1s   
+l500   • [   0% ] waiting      2m53.1s   
+l600   • [   0% ] waiting      3m38.1s   
+
+running (0m37.9s), 0000/0047 VUs, 3722 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  18% ] 000/010 VUs  07.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m37.1s   
+l300   • [   0% ] waiting      1m22.1s   
+l400   • [   0% ] waiting      2m07.1s   
+l500   • [   0% ] waiting      2m52.1s   
+l600   • [   0% ] waiting      3m37.1s   
+
+running (0m38.9s), 0000/0047 VUs, 3822 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  20% ] 000/010 VUs  08.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m36.1s   
+l300   • [   0% ] waiting      1m21.1s   
+l400   • [   0% ] waiting      2m06.1s   
+l500   • [   0% ] waiting      2m51.1s   
+l600   • [   0% ] waiting      3m36.1s   
+
+running (0m39.9s), 0000/0047 VUs, 3922 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  22% ] 000/010 VUs  09.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m35.1s   
+l300   • [   0% ] waiting      1m20.1s   
+l400   • [   0% ] waiting      2m05.1s   
+l500   • [   0% ] waiting      2m50.1s   
+l600   • [   0% ] waiting      3m35.1s   
+
+running (0m40.9s), 0000/0047 VUs, 4022 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  24% ] 000/010 VUs  10.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m34.1s   
+l300   • [   0% ] waiting      1m19.1s   
+l400   • [   0% ] waiting      2m04.1s   
+l500   • [   0% ] waiting      2m49.1s   
+l600   • [   0% ] waiting      3m34.1s   
+
+running (0m41.9s), 0000/0047 VUs, 4122 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  26% ] 000/010 VUs  11.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m33.1s   
+l300   • [   0% ] waiting      1m18.1s   
+l400   • [   0% ] waiting      2m03.1s   
+l500   • [   0% ] waiting      2m48.1s   
+l600   • [   0% ] waiting      3m33.1s   
+
+running (0m42.9s), 0000/0047 VUs, 4222 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  29% ] 000/010 VUs  12.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m32.1s   
+l300   • [   0% ] waiting      1m17.1s   
+l400   • [   0% ] waiting      2m02.1s   
+l500   • [   0% ] waiting      2m47.1s   
+l600   • [   0% ] waiting      3m32.1s   
+
+running (0m43.9s), 0000/0047 VUs, 4322 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  31% ] 000/010 VUs  13.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m31.1s   
+l300   • [   0% ] waiting      1m16.1s   
+l400   • [   0% ] waiting      2m01.1s   
+l500   • [   0% ] waiting      2m46.1s   
+l600   • [   0% ] waiting      3m31.1s   
+
+running (0m44.9s), 0000/0047 VUs, 4422 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  33% ] 000/010 VUs  14.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m30.1s   
+l300   • [   0% ] waiting      1m15.1s   
+l400   • [   0% ] waiting      2m00.1s   
+l500   • [   0% ] waiting      2m45.1s   
+l600   • [   0% ] waiting      3m30.1s   
+
+running (0m45.9s), 0000/0047 VUs, 4522 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  35% ] 000/010 VUs  15.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m29.1s   
+l300   • [   0% ] waiting      1m14.1s   
+l400   • [   0% ] waiting      1m59.1s   
+l500   • [   0% ] waiting      2m44.1s   
+l600   • [   0% ] waiting      3m29.1s   
+
+running (0m46.9s), 0000/0047 VUs, 4622 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  38% ] 000/010 VUs  16.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m28.1s   
+l300   • [   0% ] waiting      1m13.1s   
+l400   • [   0% ] waiting      1m58.1s   
+l500   • [   0% ] waiting      2m43.1s   
+l600   • [   0% ] waiting      3m28.1s   
+
+running (0m47.9s), 0000/0047 VUs, 4722 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  40% ] 000/010 VUs  17.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m27.1s   
+l300   • [   0% ] waiting      1m12.1s   
+l400   • [   0% ] waiting      1m57.1s   
+l500   • [   0% ] waiting      2m42.1s   
+l600   • [   0% ] waiting      3m27.1s   
+
+running (0m48.9s), 0000/0047 VUs, 4822 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  42% ] 000/010 VUs  18.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m26.1s   
+l300   • [   0% ] waiting      1m11.1s   
+l400   • [   0% ] waiting      1m56.1s   
+l500   • [   0% ] waiting      2m41.1s   
+l600   • [   0% ] waiting      3m26.1s   
+
+running (0m49.9s), 0000/0047 VUs, 4922 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  44% ] 000/010 VUs  19.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m25.1s   
+l300   • [   0% ] waiting      1m10.1s   
+l400   • [   0% ] waiting      1m55.1s   
+l500   • [   0% ] waiting      2m40.1s   
+l600   • [   0% ] waiting      3m25.1s   
+
+running (0m50.9s), 0001/0047 VUs, 5021 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  46% ] 001/010 VUs  20.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m24.1s   
+l300   • [   0% ] waiting      1m09.1s   
+l400   • [   0% ] waiting      1m54.1s   
+l500   • [   0% ] waiting      2m39.1s   
+l600   • [   0% ] waiting      3m24.1s   
+
+running (0m51.9s), 0000/0047 VUs, 5122 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  49% ] 000/010 VUs  21.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m23.1s   
+l300   • [   0% ] waiting      1m08.1s   
+l400   • [   0% ] waiting      1m53.1s   
+l500   • [   0% ] waiting      2m38.1s   
+l600   • [   0% ] waiting      3m23.1s   
+
+running (0m52.9s), 0000/0047 VUs, 5222 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  51% ] 000/010 VUs  22.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m22.1s   
+l300   • [   0% ] waiting      1m07.1s   
+l400   • [   0% ] waiting      1m52.1s   
+l500   • [   0% ] waiting      2m37.1s   
+l600   • [   0% ] waiting      3m22.1s   
+
+running (0m53.9s), 0000/0047 VUs, 5322 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  53% ] 000/010 VUs  23.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m21.1s   
+l300   • [   0% ] waiting      1m06.1s   
+l400   • [   0% ] waiting      1m51.1s   
+l500   • [   0% ] waiting      2m36.1s   
+l600   • [   0% ] waiting      3m21.1s   
+
+running (0m54.9s), 0000/0047 VUs, 5422 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  55% ] 000/010 VUs  24.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m20.1s   
+l300   • [   0% ] waiting      1m05.1s   
+l400   • [   0% ] waiting      1m50.1s   
+l500   • [   0% ] waiting      2m35.1s   
+l600   • [   0% ] waiting      3m20.1s   
+
+running (0m55.9s), 0000/0047 VUs, 5522 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  58% ] 000/010 VUs  25.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m19.1s   
+l300   • [   0% ] waiting      1m04.1s   
+l400   • [   0% ] waiting      1m49.1s   
+l500   • [   0% ] waiting      2m34.1s   
+l600   • [   0% ] waiting      3m19.1s   
+
+running (0m56.9s), 0000/0047 VUs, 5622 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  60% ] 000/010 VUs  26.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m18.1s   
+l300   • [   0% ] waiting      1m03.1s   
+l400   • [   0% ] waiting      1m48.1s   
+l500   • [   0% ] waiting      2m33.1s   
+l600   • [   0% ] waiting      3m18.1s   
+
+running (0m57.9s), 0000/0047 VUs, 5722 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  62% ] 000/010 VUs  27.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m17.1s   
+l300   • [   0% ] waiting      1m02.1s   
+l400   • [   0% ] waiting      1m47.1s   
+l500   • [   0% ] waiting      2m32.1s   
+l600   • [   0% ] waiting      3m17.1s   
+
+running (0m58.9s), 0000/0047 VUs, 5822 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  64% ] 000/010 VUs  28.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m16.1s   
+l300   • [   0% ] waiting      1m01.1s   
+l400   • [   0% ] waiting      1m46.1s   
+l500   • [   0% ] waiting      2m31.1s   
+l600   • [   0% ] waiting      3m16.1s   
+
+running (0m59.9s), 0000/0047 VUs, 5922 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  66% ] 000/010 VUs  29.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m15.1s   
+l300   • [   0% ] waiting      1m00.1s   
+l400   • [   0% ] waiting      1m45.1s   
+l500   • [   0% ] waiting      2m30.1s   
+l600   • [   0% ] waiting      3m15.1s   
+
+running (1m00.9s), 0001/0047 VUs, 6021 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  69% ] 001/010 VUs  30.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m14.1s   
+l300   • [   0% ] waiting      0m59.1s   
+l400   • [   0% ] waiting      1m44.1s   
+l500   • [   0% ] waiting      2m29.1s   
+l600   • [   0% ] waiting      3m14.1s   
+
+running (1m01.9s), 0000/0047 VUs, 6122 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  71% ] 000/010 VUs  31.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m13.1s   
+l300   • [   0% ] waiting      0m58.1s   
+l400   • [   0% ] waiting      1m43.1s   
+l500   • [   0% ] waiting      2m28.1s   
+l600   • [   0% ] waiting      3m13.1s   
+
+running (1m02.9s), 0000/0047 VUs, 6222 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  73% ] 000/010 VUs  32.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m12.1s   
+l300   • [   0% ] waiting      0m57.1s   
+l400   • [   0% ] waiting      1m42.1s   
+l500   • [   0% ] waiting      2m27.1s   
+l600   • [   0% ] waiting      3m12.1s   
+
+running (1m03.9s), 0000/0047 VUs, 6322 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  75% ] 000/010 VUs  33.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m11.1s   
+l300   • [   0% ] waiting      0m56.1s   
+l400   • [   0% ] waiting      1m41.1s   
+l500   • [   0% ] waiting      2m26.1s   
+l600   • [   0% ] waiting      3m11.1s   
+
+running (1m04.9s), 0000/0047 VUs, 6422 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  78% ] 000/010 VUs  34.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m10.1s   
+l300   • [   0% ] waiting      0m55.1s   
+l400   • [   0% ] waiting      1m40.1s   
+l500   • [   0% ] waiting      2m25.1s   
+l600   • [   0% ] waiting      3m10.1s   
+
+running (1m05.9s), 0005/0048 VUs, 6515 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  80% ] 005/011 VUs  35.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m09.0s   
+l300   • [   0% ] waiting      0m54.0s   
+l400   • [   0% ] waiting      1m39.0s   
+l500   • [   0% ] waiting      2m24.0s   
+l600   • [   0% ] waiting      3m09.0s   
+
+running (1m06.9s), 0001/0049 VUs, 6616 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  82% ] 001/012 VUs  36.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m08.1s   
+l300   • [   0% ] waiting      0m53.1s   
+l400   • [   0% ] waiting      1m38.1s   
+l500   • [   0% ] waiting      2m23.1s   
+l600   • [   0% ] waiting      3m08.1s   
+
+running (1m07.9s), 0000/0049 VUs, 6717 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  84% ] 000/012 VUs  37.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m07.1s   
+l300   • [   0% ] waiting      0m52.1s   
+l400   • [   0% ] waiting      1m37.1s   
+l500   • [   0% ] waiting      2m22.1s   
+l600   • [   0% ] waiting      3m07.1s   
+
+running (1m08.9s), 0000/0049 VUs, 6817 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  86% ] 000/012 VUs  38.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m06.1s   
+l300   • [   0% ] waiting      0m51.1s   
+l400   • [   0% ] waiting      1m36.1s   
+l500   • [   0% ] waiting      2m21.1s   
+l600   • [   0% ] waiting      3m06.1s   
+
+running (1m09.9s), 0000/0049 VUs, 6917 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  89% ] 000/012 VUs  39.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m05.1s   
+l300   • [   0% ] waiting      0m50.1s   
+l400   • [   0% ] waiting      1m35.1s   
+l500   • [   0% ] waiting      2m20.1s   
+l600   • [   0% ] waiting      3m05.1s   
+
+running (1m10.9s), 0000/0049 VUs, 7017 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  91% ] 000/012 VUs  40.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m04.1s   
+l300   • [   0% ] waiting      0m49.1s   
+l400   • [   0% ] waiting      1m34.1s   
+l500   • [   0% ] waiting      2m19.1s   
+l600   • [   0% ] waiting      3m04.1s   
+
+running (1m11.9s), 0000/0049 VUs, 7117 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  93% ] 000/012 VUs  41.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m03.1s   
+l300   • [   0% ] waiting      0m48.1s   
+l400   • [   0% ] waiting      1m33.1s   
+l500   • [   0% ] waiting      2m18.1s   
+l600   • [   0% ] waiting      3m03.1s   
+
+running (1m12.9s), 0000/0049 VUs, 7217 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  95% ] 000/012 VUs  42.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m02.1s   
+l300   • [   0% ] waiting      0m47.1s   
+l400   • [   0% ] waiting      1m32.1s   
+l500   • [   0% ] waiting      2m17.1s   
+l600   • [   0% ] waiting      3m02.1s   
+
+running (1m13.9s), 0000/0049 VUs, 7317 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [  98% ] 000/012 VUs  43.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m01.1s   
+l300   • [   0% ] waiting      0m46.1s   
+l400   • [   0% ] waiting      1m31.1s   
+l500   • [   0% ] waiting      2m16.1s   
+l600   • [   0% ] waiting      3m01.1s   
+
+running (1m14.9s), 0000/0049 VUs, 7417 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100     [ 100% ] 000/012 VUs  44.9s/45s  100.00 iters/s
+l200   • [   0% ] waiting      0m00.1s   
+l300   • [   0% ] waiting      0m45.1s   
+l400   • [   0% ] waiting      1m30.1s   
+l500   • [   0% ] waiting      2m15.1s   
+l600   • [   0% ] waiting      3m00.1s   
+
+running (1m15.9s), 0001/0049 VUs, 7608 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [   2% ] 001/010 VUs  00.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m44.1s   
+l400   • [   0% ] waiting      1m29.1s   
+l500   • [   0% ] waiting      2m14.1s   
+l600   • [   0% ] waiting      2m59.1s   
+
+running (1m16.9s), 0001/0049 VUs, 7808 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [   4% ] 001/010 VUs  01.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m43.1s   
+l400   • [   0% ] waiting      1m28.1s   
+l500   • [   0% ] waiting      2m13.1s   
+l600   • [   0% ] waiting      2m58.1s   
+
+running (1m17.9s), 0001/0049 VUs, 8008 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [   6% ] 001/010 VUs  02.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m42.1s   
+l400   • [   0% ] waiting      1m27.1s   
+l500   • [   0% ] waiting      2m12.1s   
+l600   • [   0% ] waiting      2m57.1s   
+
+running (1m18.9s), 0001/0049 VUs, 8208 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [   9% ] 001/010 VUs  03.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m41.1s   
+l400   • [   0% ] waiting      1m26.1s   
+l500   • [   0% ] waiting      2m11.1s   
+l600   • [   0% ] waiting      2m56.1s   
+
+running (1m19.9s), 0001/0049 VUs, 8408 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  11% ] 001/010 VUs  04.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m40.1s   
+l400   • [   0% ] waiting      1m25.1s   
+l500   • [   0% ] waiting      2m10.1s   
+l600   • [   0% ] waiting      2m55.1s   
+
+running (1m20.9s), 0001/0049 VUs, 8608 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  13% ] 001/010 VUs  05.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m39.1s   
+l400   • [   0% ] waiting      1m24.1s   
+l500   • [   0% ] waiting      2m09.1s   
+l600   • [   0% ] waiting      2m54.1s   
+
+running (1m21.9s), 0001/0054 VUs, 8785 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  15% ] 001/015 VUs  06.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m38.1s   
+l400   • [   0% ] waiting      1m23.1s   
+l500   • [   0% ] waiting      2m08.1s   
+l600   • [   0% ] waiting      2m53.1s   
+
+running (1m22.9s), 0001/0054 VUs, 8985 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  18% ] 001/015 VUs  07.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m37.1s   
+l400   • [   0% ] waiting      1m22.1s   
+l500   • [   0% ] waiting      2m07.1s   
+l600   • [   0% ] waiting      2m52.1s   
+
+running (1m23.9s), 0002/0054 VUs, 9184 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  20% ] 002/015 VUs  08.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m36.1s   
+l400   • [   0% ] waiting      1m21.1s   
+l500   • [   0% ] waiting      2m06.1s   
+l600   • [   0% ] waiting      2m51.1s   
+
+running (1m24.9s), 0001/0054 VUs, 9385 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  22% ] 001/015 VUs  09.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m35.1s   
+l400   • [   0% ] waiting      1m20.1s   
+l500   • [   0% ] waiting      2m05.1s   
+l600   • [   0% ] waiting      2m50.1s   
+
+running (1m25.9s), 0002/0054 VUs, 9584 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  24% ] 002/015 VUs  10.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m34.1s   
+l400   • [   0% ] waiting      1m19.1s   
+l500   • [   0% ] waiting      2m04.1s   
+l600   • [   0% ] waiting      2m49.1s   
+
+running (1m26.9s), 0001/0054 VUs, 9785 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  26% ] 001/015 VUs  11.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m33.1s   
+l400   • [   0% ] waiting      1m18.1s   
+l500   • [   0% ] waiting      2m03.1s   
+l600   • [   0% ] waiting      2m48.1s   
+
+running (1m27.9s), 0004/0055 VUs, 9977 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  29% ] 004/016 VUs  12.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m32.1s   
+l400   • [   0% ] waiting      1m17.1s   
+l500   • [   0% ] waiting      2m02.1s   
+l600   • [   0% ] waiting      2m47.1s   
+
+running (1m28.9s), 0000/0055 VUs, 10182 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  31% ] 000/016 VUs  13.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m31.1s   
+l400   • [   0% ] waiting      1m16.1s   
+l500   • [   0% ] waiting      2m01.1s   
+l600   • [   0% ] waiting      2m46.1s   
+
+running (1m29.9s), 0001/0055 VUs, 10381 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  33% ] 001/016 VUs  14.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m30.1s   
+l400   • [   0% ] waiting      1m15.1s   
+l500   • [   0% ] waiting      2m00.1s   
+l600   • [   0% ] waiting      2m45.1s   
+
+running (1m30.9s), 0001/0055 VUs, 10581 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  35% ] 001/016 VUs  15.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m29.1s   
+l400   • [   0% ] waiting      1m14.1s   
+l500   • [   0% ] waiting      1m59.1s   
+l600   • [   0% ] waiting      2m44.1s   
+
+running (1m31.9s), 0001/0055 VUs, 10781 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  38% ] 001/016 VUs  16.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m28.1s   
+l400   • [   0% ] waiting      1m13.1s   
+l500   • [   0% ] waiting      1m58.1s   
+l600   • [   0% ] waiting      2m43.1s   
+
+running (1m32.9s), 0000/0055 VUs, 10982 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  40% ] 000/016 VUs  17.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m27.1s   
+l400   • [   0% ] waiting      1m12.1s   
+l500   • [   0% ] waiting      1m57.1s   
+l600   • [   0% ] waiting      2m42.1s   
+
+running (1m33.9s), 0001/0055 VUs, 11181 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  42% ] 001/016 VUs  18.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m26.1s   
+l400   • [   0% ] waiting      1m11.1s   
+l500   • [   0% ] waiting      1m56.1s   
+l600   • [   0% ] waiting      2m41.1s   
+
+running (1m34.9s), 0000/0055 VUs, 11382 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  44% ] 000/016 VUs  19.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m25.1s   
+l400   • [   0% ] waiting      1m10.1s   
+l500   • [   0% ] waiting      1m55.1s   
+l600   • [   0% ] waiting      2m40.1s   
+
+running (1m35.9s), 0001/0055 VUs, 11581 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  46% ] 001/016 VUs  20.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m24.1s   
+l400   • [   0% ] waiting      1m09.1s   
+l500   • [   0% ] waiting      1m54.1s   
+l600   • [   0% ] waiting      2m39.1s   
+
+running (1m36.9s), 0001/0055 VUs, 11781 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  49% ] 001/016 VUs  21.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m23.1s   
+l400   • [   0% ] waiting      1m08.1s   
+l500   • [   0% ] waiting      1m53.1s   
+l600   • [   0% ] waiting      2m38.1s   
+
+running (1m37.9s), 0001/0055 VUs, 11981 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  51% ] 001/016 VUs  22.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m22.1s   
+l400   • [   0% ] waiting      1m07.1s   
+l500   • [   0% ] waiting      1m52.1s   
+l600   • [   0% ] waiting      2m37.1s   
+
+running (1m38.9s), 0001/0055 VUs, 12181 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  53% ] 001/016 VUs  23.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m21.1s   
+l400   • [   0% ] waiting      1m06.1s   
+l500   • [   0% ] waiting      1m51.1s   
+l600   • [   0% ] waiting      2m36.1s   
+
+running (1m39.9s), 0001/0055 VUs, 12381 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  55% ] 001/016 VUs  24.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m20.1s   
+l400   • [   0% ] waiting      1m05.1s   
+l500   • [   0% ] waiting      1m50.1s   
+l600   • [   0% ] waiting      2m35.1s   
+
+running (1m40.9s), 0001/0055 VUs, 12581 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  58% ] 001/016 VUs  25.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m19.1s   
+l400   • [   0% ] waiting      1m04.1s   
+l500   • [   0% ] waiting      1m49.1s   
+l600   • [   0% ] waiting      2m34.1s   
+
+running (1m41.9s), 0001/0055 VUs, 12781 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  60% ] 001/016 VUs  26.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m18.1s   
+l400   • [   0% ] waiting      1m03.1s   
+l500   • [   0% ] waiting      1m48.1s   
+l600   • [   0% ] waiting      2m33.1s   
+
+running (1m42.9s), 0001/0055 VUs, 12980 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  62% ] 001/016 VUs  27.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m17.1s   
+l400   • [   0% ] waiting      1m02.1s   
+l500   • [   0% ] waiting      1m47.1s   
+l600   • [   0% ] waiting      2m32.1s   
+
+running (1m43.9s), 0001/0055 VUs, 13181 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  64% ] 001/016 VUs  28.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m16.1s   
+l400   • [   0% ] waiting      1m01.1s   
+l500   • [   0% ] waiting      1m46.1s   
+l600   • [   0% ] waiting      2m31.1s   
+
+running (1m44.9s), 0001/0055 VUs, 13381 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  66% ] 001/016 VUs  29.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m15.1s   
+l400   • [   0% ] waiting      1m00.1s   
+l500   • [   0% ] waiting      1m45.1s   
+l600   • [   0% ] waiting      2m30.1s   
+
+running (1m45.9s), 0002/0055 VUs, 13580 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  69% ] 002/016 VUs  30.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m14.1s   
+l400   • [   0% ] waiting      0m59.1s   
+l500   • [   0% ] waiting      1m44.1s   
+l600   • [   0% ] waiting      2m29.1s   
+
+running (1m46.9s), 0001/0055 VUs, 13781 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  71% ] 001/016 VUs  31.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m13.1s   
+l400   • [   0% ] waiting      0m58.1s   
+l500   • [   0% ] waiting      1m43.1s   
+l600   • [   0% ] waiting      2m28.1s   
+
+running (1m47.9s), 0001/0055 VUs, 13981 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  73% ] 001/016 VUs  32.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m12.1s   
+l400   • [   0% ] waiting      0m57.1s   
+l500   • [   0% ] waiting      1m42.1s   
+l600   • [   0% ] waiting      2m27.1s   
+
+running (1m48.9s), 0001/0055 VUs, 14181 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  75% ] 001/016 VUs  33.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m11.1s   
+l400   • [   0% ] waiting      0m56.1s   
+l500   • [   0% ] waiting      1m41.1s   
+l600   • [   0% ] waiting      2m26.1s   
+
+running (1m49.9s), 0001/0055 VUs, 14381 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  78% ] 001/016 VUs  34.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m10.1s   
+l400   • [   0% ] waiting      0m55.1s   
+l500   • [   0% ] waiting      1m40.1s   
+l600   • [   0% ] waiting      2m25.1s   
+
+running (1m50.9s), 0001/0055 VUs, 14581 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  80% ] 001/016 VUs  35.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m09.1s   
+l400   • [   0% ] waiting      0m54.1s   
+l500   • [   0% ] waiting      1m39.1s   
+l600   • [   0% ] waiting      2m24.1s   
+
+running (1m51.9s), 0002/0055 VUs, 14780 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  82% ] 002/016 VUs  36.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m08.1s   
+l400   • [   0% ] waiting      0m53.1s   
+l500   • [   0% ] waiting      1m38.1s   
+l600   • [   0% ] waiting      2m23.1s   
+
+running (1m52.9s), 0001/0055 VUs, 14981 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  84% ] 001/016 VUs  37.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m07.1s   
+l400   • [   0% ] waiting      0m52.1s   
+l500   • [   0% ] waiting      1m37.1s   
+l600   • [   0% ] waiting      2m22.1s   
+
+running (1m53.9s), 0001/0055 VUs, 15181 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  86% ] 001/016 VUs  38.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m06.1s   
+l400   • [   0% ] waiting      0m51.1s   
+l500   • [   0% ] waiting      1m36.1s   
+l600   • [   0% ] waiting      2m21.1s   
+
+running (1m54.9s), 0001/0055 VUs, 15381 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  89% ] 001/016 VUs  39.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m05.1s   
+l400   • [   0% ] waiting      0m50.1s   
+l500   • [   0% ] waiting      1m35.1s   
+l600   • [   0% ] waiting      2m20.1s   
+
+running (1m55.9s), 0001/0055 VUs, 15581 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  91% ] 001/016 VUs  40.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m04.1s   
+l400   • [   0% ] waiting      0m49.1s   
+l500   • [   0% ] waiting      1m34.1s   
+l600   • [   0% ] waiting      2m19.1s   
+
+running (1m56.9s), 0002/0058 VUs, 15774 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  93% ] 002/019 VUs  41.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m03.1s   
+l400   • [   0% ] waiting      0m48.1s   
+l500   • [   0% ] waiting      1m33.1s   
+l600   • [   0% ] waiting      2m18.1s   
+
+running (1m57.9s), 0001/0058 VUs, 15975 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  95% ] 001/019 VUs  42.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m02.1s   
+l400   • [   0% ] waiting      0m47.1s   
+l500   • [   0% ] waiting      1m32.1s   
+l600   • [   0% ] waiting      2m17.1s   
+
+running (1m58.9s), 0001/0058 VUs, 16175 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [  98% ] 001/019 VUs  43.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m01.1s   
+l400   • [   0% ] waiting      0m46.1s   
+l500   • [   0% ] waiting      1m31.1s   
+l600   • [   0% ] waiting      2m16.1s   
+
+running (1m59.9s), 0001/0058 VUs, 16375 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200     [ 100% ] 001/019 VUs  44.9s/45s  200.00 iters/s
+l300   • [   0% ] waiting      0m00.1s   
+l400   • [   0% ] waiting      0m45.1s   
+l500   • [   0% ] waiting      1m30.1s   
+l600   • [   0% ] waiting      2m15.1s   
+
+running (2m00.9s), 0001/0067 VUs, 16647 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [   2% ] 001/019 VUs  00.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m44.1s   
+l500   • [   0% ] waiting      1m29.1s   
+l600   • [   0% ] waiting      2m14.1s   
+
+running (2m01.9s), 0004/0067 VUs, 16944 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [   4% ] 004/019 VUs  01.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m43.1s   
+l500   • [   0% ] waiting      1m28.1s   
+l600   • [   0% ] waiting      2m13.1s   
+
+running (2m02.9s), 0002/0070 VUs, 17244 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [   6% ] 002/022 VUs  02.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m42.1s   
+l500   • [   0% ] waiting      1m27.1s   
+l600   • [   0% ] waiting      2m12.1s   
+
+running (2m03.9s), 0000/0070 VUs, 17545 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [   9% ] 000/022 VUs  03.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m41.1s   
+l500   • [   0% ] waiting      1m26.1s   
+l600   • [   0% ] waiting      2m11.1s   
+
+running (2m04.9s), 0001/0070 VUs, 17845 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  11% ] 001/022 VUs  04.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m40.1s   
+l500   • [   0% ] waiting      1m25.1s   
+l600   • [   0% ] waiting      2m10.1s   
+
+running (2m05.9s), 0003/0070 VUs, 18142 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  13% ] 003/022 VUs  05.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m39.1s   
+l500   • [   0% ] waiting      1m24.1s   
+l600   • [   0% ] waiting      2m09.1s   
+
+running (2m06.9s), 0002/0070 VUs, 18443 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  15% ] 002/022 VUs  06.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m38.1s   
+l500   • [   0% ] waiting      1m23.1s   
+l600   • [   0% ] waiting      2m08.1s   
+
+running (2m07.9s), 0001/0070 VUs, 18745 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  18% ] 001/022 VUs  07.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m37.1s   
+l500   • [   0% ] waiting      1m22.1s   
+l600   • [   0% ] waiting      2m07.1s   
+
+running (2m08.9s), 0001/0070 VUs, 19045 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  20% ] 001/022 VUs  08.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m36.1s   
+l500   • [   0% ] waiting      1m21.1s   
+l600   • [   0% ] waiting      2m06.1s   
+
+running (2m09.9s), 0001/0080 VUs, 19330 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  22% ] 001/032 VUs  09.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m35.1s   
+l500   • [   0% ] waiting      1m20.1s   
+l600   • [   0% ] waiting      2m05.1s   
+
+running (2m10.9s), 0000/0080 VUs, 19630 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  24% ] 001/032 VUs  10.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m34.1s   
+l500   • [   0% ] waiting      1m19.1s   
+l600   • [   0% ] waiting      2m04.1s   
+
+running (2m11.9s), 0001/0080 VUs, 19930 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  26% ] 001/032 VUs  11.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m33.1s   
+l500   • [   0% ] waiting      1m18.1s   
+l600   • [   0% ] waiting      2m03.1s   
+
+running (2m12.9s), 0001/0085 VUs, 20222 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  29% ] 001/037 VUs  12.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m32.1s   
+l500   • [   0% ] waiting      1m17.1s   
+l600   • [   0% ] waiting      2m02.1s   
+
+running (2m13.9s), 0001/0085 VUs, 20523 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  31% ] 001/037 VUs  13.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m31.1s   
+l500   • [   0% ] waiting      1m16.1s   
+l600   • [   0% ] waiting      2m01.1s   
+
+running (2m14.9s), 0002/0085 VUs, 20822 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  33% ] 002/037 VUs  14.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m30.1s   
+l500   • [   0% ] waiting      1m15.1s   
+l600   • [   0% ] waiting      2m00.1s   
+
+running (2m15.9s), 0001/0085 VUs, 21123 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  35% ] 001/037 VUs  15.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m29.1s   
+l500   • [   0% ] waiting      1m14.1s   
+l600   • [   0% ] waiting      1m59.1s   
+
+running (2m16.9s), 0108/0156 VUs, 21239 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  38% ] 108/108 VUs  16.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m28.1s   
+l500   • [   0% ] waiting      1m13.1s   
+l600   • [   0% ] waiting      1m58.1s   
+
+running (2m17.9s), 0009/0163 VUs, 21630 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  40% ] 009/115 VUs  17.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m27.1s   
+l500   • [   0% ] waiting      1m12.1s   
+l600   • [   0% ] waiting      1m57.1s   
+
+running (2m18.9s), 0001/0163 VUs, 21938 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  42% ] 001/115 VUs  18.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m26.1s   
+l500   • [   0% ] waiting      1m11.1s   
+l600   • [   0% ] waiting      1m56.1s   
+
+running (2m19.9s), 0001/0163 VUs, 22238 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  44% ] 002/115 VUs  19.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m25.1s   
+l500   • [   0% ] waiting      1m10.1s   
+l600   • [   0% ] waiting      1m55.1s   
+
+running (2m20.9s), 0002/0163 VUs, 22538 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  46% ] 002/115 VUs  20.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m24.1s   
+l500   • [   0% ] waiting      1m09.1s   
+l600   • [   0% ] waiting      1m54.1s   
+
+running (2m21.9s), 0001/0163 VUs, 22838 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  49% ] 001/115 VUs  21.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m23.1s   
+l500   • [   0% ] waiting      1m08.1s   
+l600   • [   0% ] waiting      1m53.1s   
+
+running (2m22.9s), 0000/0163 VUs, 23139 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  51% ] 000/115 VUs  22.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m22.1s   
+l500   • [   0% ] waiting      1m07.1s   
+l600   • [   0% ] waiting      1m52.1s   
+
+running (2m23.9s), 0000/0163 VUs, 23436 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  53% ] 000/115 VUs  23.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m21.1s   
+l500   • [   0% ] waiting      1m06.1s   
+l600   • [   0% ] waiting      1m51.1s   
+
+running (2m24.9s), 0003/0163 VUs, 23737 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  55% ] 003/115 VUs  24.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m20.1s   
+l500   • [   0% ] waiting      1m05.1s   
+l600   • [   0% ] waiting      1m50.1s   
+
+running (2m25.9s), 0001/0163 VUs, 24038 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  58% ] 001/115 VUs  25.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m19.1s   
+l500   • [   0% ] waiting      1m04.1s   
+l600   • [   0% ] waiting      1m49.1s   
+
+running (2m26.9s), 0003/0163 VUs, 24337 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  60% ] 003/115 VUs  26.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m18.1s   
+l500   • [   0% ] waiting      1m03.1s   
+l600   • [   0% ] waiting      1m48.1s   
+
+running (2m27.9s), 0001/0163 VUs, 24638 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  62% ] 002/115 VUs  27.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m17.1s   
+l500   • [   0% ] waiting      1m02.1s   
+l600   • [   0% ] waiting      1m47.1s   
+
+running (2m28.9s), 0000/0163 VUs, 24939 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  64% ] 000/115 VUs  28.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m16.1s   
+l500   • [   0% ] waiting      1m01.1s   
+l600   • [   0% ] waiting      1m46.1s   
+
+running (2m29.9s), 0001/0163 VUs, 25239 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  66% ] 001/115 VUs  29.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m15.1s   
+l500   • [   0% ] waiting      1m00.1s   
+l600   • [   0% ] waiting      1m45.1s   
+
+running (2m30.9s), 0001/0163 VUs, 25539 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  69% ] 001/115 VUs  30.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m14.1s   
+l500   • [   0% ] waiting      0m59.1s   
+l600   • [   0% ] waiting      1m44.1s   
+
+running (2m31.9s), 0001/0163 VUs, 25839 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  71% ] 001/115 VUs  31.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m13.1s   
+l500   • [   0% ] waiting      0m58.1s   
+l600   • [   0% ] waiting      1m43.1s   
+
+running (2m32.9s), 0008/0163 VUs, 26132 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  73% ] 008/115 VUs  32.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m12.1s   
+l500   • [   0% ] waiting      0m57.1s   
+l600   • [   0% ] waiting      1m42.1s   
+
+running (2m33.9s), 0002/0163 VUs, 26438 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  75% ] 001/115 VUs  33.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m11.1s   
+l500   • [   0% ] waiting      0m56.1s   
+l600   • [   0% ] waiting      1m41.1s   
+
+running (2m34.9s), 0001/0163 VUs, 26738 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  78% ] 002/115 VUs  34.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m10.1s   
+l500   • [   0% ] waiting      0m55.1s   
+l600   • [   0% ] waiting      1m40.1s   
+
+running (2m35.9s), 0001/0163 VUs, 27039 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  80% ] 001/115 VUs  35.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m09.1s   
+l500   • [   0% ] waiting      0m54.1s   
+l600   • [   0% ] waiting      1m39.1s   
+
+running (2m36.9s), 0000/0163 VUs, 27339 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  82% ] 000/115 VUs  36.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m08.1s   
+l500   • [   0% ] waiting      0m53.1s   
+l600   • [   0% ] waiting      1m38.1s   
+
+running (2m37.9s), 0001/0163 VUs, 27639 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  84% ] 001/115 VUs  37.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m07.1s   
+l500   • [   0% ] waiting      0m52.1s   
+l600   • [   0% ] waiting      1m37.1s   
+
+running (2m38.9s), 0002/0163 VUs, 27937 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  86% ] 002/115 VUs  38.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m06.1s   
+l500   • [   0% ] waiting      0m51.1s   
+l600   • [   0% ] waiting      1m36.1s   
+
+running (2m39.9s), 0002/0163 VUs, 28238 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  89% ] 002/115 VUs  39.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m05.1s   
+l500   • [   0% ] waiting      0m50.1s   
+l600   • [   0% ] waiting      1m35.1s   
+
+running (2m40.9s), 0000/0163 VUs, 28539 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  91% ] 000/115 VUs  40.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m04.1s   
+l500   • [   0% ] waiting      0m49.1s   
+l600   • [   0% ] waiting      1m34.1s   
+
+running (2m41.9s), 0001/0163 VUs, 28839 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  93% ] 001/115 VUs  41.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m03.1s   
+l500   • [   0% ] waiting      0m48.1s   
+l600   • [   0% ] waiting      1m33.1s   
+
+running (2m42.9s), 0026/0163 VUs, 29113 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  95% ] 026/115 VUs  42.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m02.1s   
+l500   • [   0% ] waiting      0m47.1s   
+l600   • [   0% ] waiting      1m32.1s   
+
+running (2m43.9s), 0001/0163 VUs, 29439 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [  98% ] 001/115 VUs  43.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m01.1s   
+l500   • [   0% ] waiting      0m46.1s   
+l600   • [   0% ] waiting      1m31.1s   
+
+running (2m44.9s), 0000/0163 VUs, 29739 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs  30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs  45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs  45s        200.00 iters/s
+l300     [ 100% ] 000/115 VUs  44.9s/45s  300.00 iters/s
+l400   • [   0% ] waiting      0m00.1s   
+l500   • [   0% ] waiting      0m45.1s   
+l600   • [   0% ] waiting      1m30.1s   
+
+running (2m45.9s), 0000/0163 VUs, 30131 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [   2% ] 0000/0010 VUs  00.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m44.1s   
+l600   • [   0% ] waiting        1m29.1s   
+
+running (2m47.0s), 0004/0168 VUs, 30475 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [   4% ] 0004/0015 VUs  02.0s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m43.0s   
+l600   • [   0% ] waiting        1m28.0s   
+
+running (2m47.9s), 0001/0170 VUs, 30854 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [   6% ] 0001/0017 VUs  02.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m42.1s   
+l600   • [   0% ] waiting        1m27.1s   
+
+running (2m48.9s), 0001/0178 VUs, 31228 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [   9% ] 0001/0025 VUs  03.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m41.1s   
+l600   • [   0% ] waiting        1m26.1s   
+
+running (2m49.9s), 0000/0178 VUs, 31629 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  11% ] 0000/0025 VUs  04.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m40.1s   
+l600   • [   0% ] waiting        1m25.1s   
+
+running (2m50.9s), 0011/0181 VUs, 32015 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  13% ] 0011/0028 VUs  05.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m39.1s   
+l600   • [   0% ] waiting        1m24.1s   
+
+running (2m51.9s), 0001/0192 VUs, 32414 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  15% ] 0001/0039 VUs  06.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m38.1s   
+l600   • [   0% ] waiting        1m23.1s   
+
+running (2m52.9s), 0009/0192 VUs, 32806 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  18% ] 0009/0039 VUs  07.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m37.1s   
+l600   • [   0% ] waiting        1m22.1s   
+
+running (2m53.9s), 0009/0193 VUs, 33204 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  20% ] 0011/0040 VUs  08.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m36.1s   
+l600   • [   0% ] waiting        1m21.1s   
+
+running (2m54.9s), 0001/0193 VUs, 33612 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  22% ] 0001/0040 VUs  09.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m35.1s   
+l600   • [   0% ] waiting        1m20.1s   
+
+running (2m55.9s), 0031/0193 VUs, 33982 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  24% ] 0031/0040 VUs  10.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m34.1s   
+l600   • [   0% ] waiting        1m19.1s   
+
+running (2m56.9s), 0000/0199 VUs, 34400 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  26% ] 0000/0046 VUs  11.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m33.1s   
+l600   • [   0% ] waiting        1m18.1s   
+
+running (2m57.9s), 0001/0199 VUs, 34799 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  29% ] 0001/0046 VUs  12.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m32.1s   
+l600   • [   0% ] waiting        1m17.1s   
+
+running (2m58.9s), 0001/0199 VUs, 35199 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  31% ] 0001/0046 VUs  13.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m31.1s   
+l600   • [   0% ] waiting        1m16.1s   
+
+running (2m59.9s), 0001/0199 VUs, 35599 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  33% ] 0001/0046 VUs  14.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m30.1s   
+l600   • [   0% ] waiting        1m15.1s   
+
+running (3m00.9s), 0006/0199 VUs, 35994 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  35% ] 0006/0046 VUs  15.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m29.1s   
+l600   • [   0% ] waiting        1m14.1s   
+
+running (3m01.9s), 0001/0199 VUs, 36399 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  38% ] 0001/0046 VUs  16.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m28.1s   
+l600   • [   0% ] waiting        1m13.1s   
+
+running (3m02.9s), 0001/0199 VUs, 36799 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  40% ] 0001/0046 VUs  17.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m27.1s   
+l600   • [   0% ] waiting        1m12.1s   
+
+running (3m03.9s), 0001/0199 VUs, 37199 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  42% ] 0001/0046 VUs  18.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m26.1s   
+l600   • [   0% ] waiting        1m11.1s   
+
+running (3m04.9s), 0001/0199 VUs, 37599 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  44% ] 0001/0046 VUs  19.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m25.1s   
+l600   • [   0% ] waiting        1m10.1s   
+
+running (3m05.9s), 0004/0199 VUs, 37996 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  46% ] 0004/0046 VUs  20.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m24.1s   
+l600   • [   0% ] waiting        1m09.1s   
+
+running (3m06.9s), 0002/0203 VUs, 38391 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  49% ] 0002/0050 VUs  21.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m23.1s   
+l600   • [   0% ] waiting        1m08.1s   
+
+running (3m07.9s), 0001/0203 VUs, 38792 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  51% ] 0001/0050 VUs  22.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m22.1s   
+l600   • [   0% ] waiting        1m07.1s   
+
+running (3m08.9s), 0001/0203 VUs, 39192 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  53% ] 0001/0050 VUs  23.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m21.1s   
+l600   • [   0% ] waiting        1m06.1s   
+
+running (3m09.9s), 0001/0203 VUs, 39592 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  55% ] 0001/0050 VUs  24.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m20.1s   
+l600   • [   0% ] waiting        1m05.1s   
+
+running (3m10.9s), 0001/0203 VUs, 39992 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  58% ] 0001/0050 VUs  25.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m19.1s   
+l600   • [   0% ] waiting        1m04.1s   
+
+running (3m11.9s), 0000/0203 VUs, 40393 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  60% ] 0000/0050 VUs  26.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m18.1s   
+l600   • [   0% ] waiting        1m03.1s   
+
+running (3m12.9s), 0001/0203 VUs, 40792 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  62% ] 0001/0050 VUs  27.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m17.1s   
+l600   • [   0% ] waiting        1m02.1s   
+
+running (3m13.9s), 0001/0203 VUs, 41192 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  64% ] 0001/0050 VUs  28.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m16.1s   
+l600   • [   0% ] waiting        1m01.1s   
+
+running (3m14.9s), 0001/0203 VUs, 41592 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  66% ] 0001/0050 VUs  29.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m15.1s   
+l600   • [   0% ] waiting        1m00.1s   
+
+running (3m15.9s), 0001/0209 VUs, 41953 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  69% ] 0001/0056 VUs  30.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m14.1s   
+l600   • [   0% ] waiting        0m59.1s   
+
+running (3m16.9s), 0003/0209 VUs, 42351 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  71% ] 0003/0056 VUs  31.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m13.1s   
+l600   • [   0% ] waiting        0m58.1s   
+
+running (3m17.9s), 0000/0209 VUs, 42754 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  73% ] 0000/0056 VUs  32.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m12.1s   
+l600   • [   0% ] waiting        0m57.1s   
+
+running (3m18.9s), 0000/0209 VUs, 43154 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  75% ] 0000/0056 VUs  33.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m11.1s   
+l600   • [   0% ] waiting        0m56.1s   
+
+running (3m19.9s), 0002/0209 VUs, 43552 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  78% ] 0002/0056 VUs  34.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m10.1s   
+l600   • [   0% ] waiting        0m55.1s   
+
+running (3m20.9s), 0001/0209 VUs, 43953 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  80% ] 0001/0056 VUs  35.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m09.1s   
+l600   • [   0% ] waiting        0m54.1s   
+
+running (3m21.9s), 0000/0209 VUs, 44354 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  82% ] 0000/0056 VUs  36.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m08.1s   
+l600   • [   0% ] waiting        0m53.1s   
+
+running (3m22.9s), 0001/0209 VUs, 44753 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  84% ] 0001/0056 VUs  37.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m07.1s   
+l600   • [   0% ] waiting        0m52.1s   
+
+running (3m23.9s), 0004/0209 VUs, 45150 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  86% ] 0004/0056 VUs  38.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m06.1s   
+l600   • [   0% ] waiting        0m51.1s   
+
+running (3m24.9s), 0003/0209 VUs, 45551 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  89% ] 0003/0056 VUs  39.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m05.1s   
+l600   • [   0% ] waiting        0m50.1s   
+
+running (3m25.9s), 0002/0209 VUs, 45952 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  91% ] 0002/0056 VUs  40.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m04.1s   
+l600   • [   0% ] waiting        0m49.1s   
+
+running (3m26.9s), 0002/0209 VUs, 46352 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  93% ] 0002/0056 VUs  41.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m03.1s   
+l600   • [   0% ] waiting        0m48.1s   
+
+running (3m27.9s), 0005/0209 VUs, 46749 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  95% ] 0005/0056 VUs  42.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m02.1s   
+l600   • [   0% ] waiting        0m47.1s   
+
+running (3m28.9s), 0011/0234 VUs, 47106 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [  98% ] 0011/0081 VUs  43.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m01.1s   
+l600   • [   0% ] waiting        0m46.1s   
+
+running (3m29.9s), 0001/0234 VUs, 47516 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400     [ 100% ] 0001/0081 VUs  44.9s/45s  400.00 iters/s
+l500   • [   0% ] waiting        0m00.1s   
+l600   • [   0% ] waiting        0m45.1s   
+
+running (3m30.9s), 0002/0235 VUs, 48005 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [   2% ] 0002/0011 VUs  00.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m44.1s   
+
+running (3m31.9s), 0013/0238 VUs, 48486 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [   4% ] 0013/0014 VUs  01.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m43.1s   
+
+running (3m32.9s), 0020/0283 VUs, 48788 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [   6% ] 0019/0059 VUs  02.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m42.1s   
+
+running (3m33.9s), 0021/0283 VUs, 49288 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [   9% ] 0021/0059 VUs  03.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m41.1s   
+
+running (3m34.9s), 0133/0358 VUs, 49435 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  11% ] 0133/0134 VUs  04.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m40.1s   
+
+running (3m35.9s), 0143/0398 VUs, 49719 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  13% ] 0143/0174 VUs  05.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m39.1s   
+
+running (3m36.9s), 0205/0432 VUs, 50114 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  15% ] 0205/0208 VUs  06.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m38.1s   
+
+running (3m37.9s), 0143/0467 VUs, 50632 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  18% ] 0143/0243 VUs  07.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m37.1s   
+
+running (3m38.9s), 0049/0467 VUs, 51195 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  20% ] 0049/0243 VUs  08.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m36.1s   
+
+running (3m39.9s), 0237/0467 VUs, 51538 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  22% ] 0237/0243 VUs  09.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m35.1s   
+
+running (3m40.9s), 0208/0515 VUs, 51933 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  24% ] 0208/0291 VUs  10.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m34.1s   
+
+running (3m41.9s), 0028/0515 VUs, 52613 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  26% ] 0028/0291 VUs  11.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m33.1s   
+
+running (3m42.9s), 0163/0515 VUs, 52978 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  29% ] 0163/0291 VUs  12.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m32.1s   
+
+running (3m43.9s), 0203/0515 VUs, 53438 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  31% ] 0203/0291 VUs  13.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m31.1s   
+
+running (3m44.9s), 0295/0538 VUs, 53776 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  33% ] 0294/0314 VUs  14.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m30.1s   
+
+running (3m45.9s), 0179/0544 VUs, 54364 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  35% ] 0179/0320 VUs  15.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m29.1s   
+
+running (3m46.9s), 0066/0544 VUs, 54977 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  38% ] 0066/0320 VUs  16.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m28.1s   
+
+running (3m47.9s), 0118/0544 VUs, 55424 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  40% ] 0118/0320 VUs  17.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m27.1s   
+
+running (3m48.9s), 0332/0558 VUs, 55693 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  42% ] 0332/0334 VUs  18.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m26.1s   
+
+running (3m49.9s), 0155/0574 VUs, 56299 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  44% ] 0155/0350 VUs  19.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m25.1s   
+
+running (3m50.9s), 0032/0574 VUs, 56922 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  46% ] 0032/0350 VUs  20.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m24.1s   
+
+running (3m51.9s), 0053/0574 VUs, 57400 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  49% ] 0054/0350 VUs  21.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m23.1s   
+
+running (3m52.9s), 0098/0574 VUs, 57854 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  51% ] 0098/0350 VUs  22.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m22.1s   
+
+running (3m53.9s), 0162/0574 VUs, 58292 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  53% ] 0162/0350 VUs  23.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m21.1s   
+
+running (3m54.9s), 0373/0599 VUs, 58527 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  55% ] 0373/0375 VUs  24.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m20.1s   
+
+running (3m55.9s), 0448/0690 VUs, 58786 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  58% ] 0448/0466 VUs  25.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m19.1s   
+
+running (3m56.9s), 0507/0733 VUs, 59057 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  60% ] 0507/0509 VUs  26.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m18.1s   
+
+running (3m57.9s), 0554/0786 VUs, 59225 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  62% ] 0554/0562 VUs  27.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m17.1s   
+
+running (3m58.9s), 0548/0826 VUs, 59663 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  64% ] 0548/0602 VUs  28.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m16.1s   
+
+running (3m59.9s), 0532/0826 VUs, 60178 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  66% ] 0532/0602 VUs  29.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m15.1s   
+
+running (4m00.9s), 0573/0843 VUs, 60581 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  69% ] 0573/0619 VUs  30.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m14.1s   
+
+running (4m01.9s), 0539/0850 VUs, 61106 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  71% ] 0539/0626 VUs  31.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m13.1s   
+
+running (4m02.9s), 0555/0850 VUs, 61590 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  73% ] 0556/0626 VUs  32.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m12.1s   
+
+running (4m03.9s), 0579/0850 VUs, 62066 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  75% ] 0579/0626 VUs  33.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m11.1s   
+
+running (4m04.9s), 0530/0850 VUs, 62592 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  78% ] 0530/0626 VUs  34.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m10.1s   
+
+running (4m05.9s), 0628/0888 VUs, 62891 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  80% ] 0628/0664 VUs  35.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m09.1s   
+
+running (4m06.9s), 0583/0893 VUs, 63417 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  82% ] 0583/0669 VUs  36.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m08.1s   
+
+running (4m07.9s), 0437/0893 VUs, 64064 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  84% ] 0437/0669 VUs  37.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m07.1s   
+
+running (4m08.9s), 0274/0893 VUs, 64727 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  86% ] 0274/0669 VUs  38.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m06.1s   
+
+running (4m09.9s), 0272/0893 VUs, 65228 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  89% ] 0272/0669 VUs  39.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m05.1s   
+
+running (4m10.9s), 0487/0893 VUs, 65514 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  91% ] 0487/0669 VUs  40.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m04.1s   
+
+running (4m11.9s), 0658/0895 VUs, 65838 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  93% ] 0658/0671 VUs  41.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m03.1s   
+
+running (4m12.9s), 0734/0961 VUs, 66114 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  95% ] 0734/0737 VUs  42.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m02.1s   
+
+running (4m13.9s), 0795/1028 VUs, 66403 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [  98% ] 0795/0804 VUs  43.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m01.1s   
+
+running (4m14.9s), 0842/1066 VUs, 66699 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500     [ 100% ] 0842/0842 VUs  44.9s/45s  500.00 iters/s
+l600   • [   0% ] waiting        0m00.1s   
+
+running (4m16.0s), 0780/1127 VUs, 66836 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ↓ [ 100% ] 0846/0847 VUs  45s        500.00 iters/s
+l600     [   2% ] 0064/0065 VUs  01.0s/45s  600.00 iters/s
+
+running (4m17.0s), 0713/1162 VUs, 66938 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ↓ [ 100% ] 0846/0847 VUs  45s        500.00 iters/s
+l600     [   4% ] 0099/0100 VUs  02.0s/45s  600.00 iters/s
+
+running (4m17.9s), 0701/1190 VUs, 66979 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ↓ [ 100% ] 0846/0847 VUs  45s        500.00 iters/s
+l600     [   7% ] 0128/0128 VUs  02.9s/45s  600.00 iters/s
+
+running (4m18.9s), 0669/1212 VUs, 67034 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ↓ [ 100% ] 0846/0847 VUs  45s        500.00 iters/s
+l600     [   9% ] 0149/0150 VUs  03.9s/45s  600.00 iters/s
+
+running (4m20.0s), 0526/1247 VUs, 67216 complete and 0 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ↓ [ 100% ] 0846/0847 VUs  45s        500.00 iters/s
+l600     [  11% ] 0184/0185 VUs  05.0s/45s  600.00 iters/s
+
+running (4m20.9s), 0194/1256 VUs, 67220 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  13% ] 0194/0194 VUs  05.9s/45s  600.00 iters/s
+
+running (4m21.9s), 0339/1401 VUs, 67255 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  15% ] 0339/0339 VUs  06.9s/45s  600.00 iters/s
+
+running (4m22.9s), 0443/1508 VUs, 67401 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  18% ] 0443/0446 VUs  07.9s/45s  600.00 iters/s
+
+running (4m23.9s), 0466/1590 VUs, 67858 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  20% ] 0466/0528 VUs  08.9s/45s  600.00 iters/s
+
+running (4m24.9s), 0539/1609 VUs, 68314 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  22% ] 0539/0547 VUs  09.9s/45s  600.00 iters/s
+
+running (4m25.9s), 0612/1674 VUs, 68558 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  24% ] 0612/0612 VUs  10.9s/45s  600.00 iters/s
+
+running (4m26.9s), 0688/1750 VUs, 68845 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  26% ] 0688/0688 VUs  11.9s/45s  600.00 iters/s
+
+running (4m27.9s), 0587/1759 VUs, 69419 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  29% ] 0587/0697 VUs  12.9s/45s  600.00 iters/s
+
+running (4m28.9s), 0623/1760 VUs, 69638 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  31% ] 0624/0698 VUs  13.9s/45s  600.00 iters/s
+
+running (4m30.0s), 0672/1761 VUs, 69681 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  33% ] 0672/0699 VUs  15.0s/45s  600.00 iters/s
+
+running (4m30.9s), 0706/1770 VUs, 69854 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  35% ] 0706/0708 VUs  15.9s/45s  600.00 iters/s
+
+running (4m31.9s), 0756/1818 VUs, 69980 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  38% ] 0756/0756 VUs  16.9s/45s  600.00 iters/s
+
+running (4m32.9s), 0801/1871 VUs, 70172 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  40% ] 0801/0809 VUs  17.9s/45s  600.00 iters/s
+
+running (4m33.9s), 0874/1938 VUs, 70514 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  42% ] 0874/0876 VUs  18.9s/45s  600.00 iters/s
+
+running (4m34.9s), 0926/1998 VUs, 70860 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  44% ] 0926/0936 VUs  19.9s/45s  600.00 iters/s
+time="2026-11-08T18:59:54Z" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=l600
+
+running (4m35.9s), 1000/2000 VUs, 71172 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  46% ] 1000/1000 VUs  20.9s/45s  600.00 iters/s
+
+running (4m36.9s), 0987/2000 VUs, 71570 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  49% ] 0987/1000 VUs  21.9s/45s  600.00 iters/s
+
+running (4m37.9s), 0866/2000 VUs, 72268 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  51% ] 0866/1000 VUs  22.9s/45s  600.00 iters/s
+
+running (4m38.9s), 0928/2000 VUs, 72806 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  53% ] 0929/1000 VUs  23.9s/45s  600.00 iters/s
+
+running (4m39.9s), 0850/2000 VUs, 73484 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  55% ] 0850/1000 VUs  24.9s/45s  600.00 iters/s
+
+running (4m40.9s), 0776/2000 VUs, 74157 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  58% ] 0776/1000 VUs  25.9s/45s  600.00 iters/s
+
+running (4m41.9s), 0745/2000 VUs, 74785 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  60% ] 0745/1000 VUs  26.9s/45s  600.00 iters/s
+
+running (4m42.9s), 1000/2000 VUs, 74982 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  62% ] 1000/1000 VUs  27.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:01Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:01Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:01Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:01Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:01Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:01Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m43.9s), 1000/2000 VUs, 75407 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  64% ] 1000/1000 VUs  28.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:02Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m45.0s), 1000/2000 VUs, 75583 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  67% ] 1000/1000 VUs  30.0s/45s  600.00 iters/s
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:03Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m45.9s), 0999/2000 VUs, 75944 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  69% ] 0999/1000 VUs  30.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:04Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m46.9s), 0999/2000 VUs, 76162 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  71% ] 0999/1000 VUs  31.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:05Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m47.9s), 0913/2000 VUs, 76774 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  73% ] 0913/1000 VUs  32.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:06Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m48.9s), 0876/2000 VUs, 77328 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  75% ] 0876/1000 VUs  33.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:07Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m49.9s), 0998/2000 VUs, 77623 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  78% ] 0998/1000 VUs  34.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:08Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m50.9s), 1000/2000 VUs, 78089 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  80% ] 1000/1000 VUs  35.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:09Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m52.0s), 1000/2000 VUs, 78182 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  82% ] 1000/1000 VUs  37.0s/45s  600.00 iters/s
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:10Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m52.9s), 1000/2000 VUs, 78267 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  84% ] 1000/1000 VUs  37.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:11Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m53.9s), 1000/2000 VUs, 78490 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  86% ] 1000/1000 VUs  38.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:12Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:13Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m55.0s), 1000/2000 VUs, 78680 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  89% ] 1000/1000 VUs  40.0s/45s  600.00 iters/s
+time="2026-11-08T19:00:13Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m55.9s), 1000/2000 VUs, 78878 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  91% ] 1000/1000 VUs  40.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:14Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m56.9s), 1000/2000 VUs, 79216 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  93% ] 1000/1000 VUs  41.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:15Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m57.9s), 0995/2000 VUs, 79498 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  95% ] 0995/1000 VUs  42.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:16Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m58.9s), 0892/2000 VUs, 80133 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [  98% ] 0892/1000 VUs  43.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:17Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (4m59.9s), 0949/2000 VUs, 80674 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s        100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s        100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s        200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s        300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s        400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s        500.00 iters/s
+l600     [ 100% ] 0949/1000 VUs  44.9s/45s  600.00 iters/s
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:18Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (5m00.9s), 0538/2000 VUs, 81136 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s  100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s  100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s  200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s  300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s  400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s  500.00 iters/s
+l600   ↓ [ 100% ] 0973/1000 VUs  45s  600.00 iters/s
+time="2026-11-08T19:00:19Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:20Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:20Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:20Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:20Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (5m01.9s), 0127/2000 VUs, 81547 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s  100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s  100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s  200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s  300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s  400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s  500.00 iters/s
+l600   ↓ [ 100% ] 0973/1000 VUs  45s  600.00 iters/s
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (5m02.9s), 0121/2000 VUs, 81553 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s  100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s  100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s  200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s  300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s  400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s  500.00 iters/s
+l600   ↓ [ 100% ] 0973/1000 VUs  45s  600.00 iters/s
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:21Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (5m03.9s), 0109/2000 VUs, 81565 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s  100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s  100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s  200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s  300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s  400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s  500.00 iters/s
+l600   ↓ [ 100% ] 0973/1000 VUs  45s  600.00 iters/s
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:22Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:23Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+time="2026-11-08T19:00:23Z" level=warning msg="Request Failed" error="Post \"http://gateway.seatsurge.svc.cluster.local/api/auth/login\": request timeout"
+
+running (5m04.9s), 0102/2000 VUs, 81572 complete and 341 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s  100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s  100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s  200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s  300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s  400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s  500.00 iters/s
+l600   ↓ [ 100% ] 0973/1000 VUs  45s  600.00 iters/s
+
+=== CALIBRATION (profile=users, 45s per step) ===
+ target achieved       P50       P90       P95       P99  errors dropped  verdict
+  req/s    req/s
+   100      102      3 ms      7 ms     13 ms     54 ms    0.0%       5   OK
+   200      203      3 ms      6 ms      9 ms     25 ms    0.0%      33   OK
+   300      305      3 ms     17 ms     64 ms    277 ms    0.0%     129   OK
+   400      404      3 ms     18 ms     51 ms    156 ms    0.0%     214   OK
+   500      457    431 ms    1.89 s    2.48 s    5.38 s    1.1%    2512   overloaded
+   600      327    1.78 s    4.49 s    6.04 s   10.00 s    5.2%   12535   overloaded
+
+"OK" = achieved >= 95% of target, errors < 1%, P95 < 250 ms
+Capacity of one pod: about 400 req/s  ->  suggested HPA target: 200 req/s per pod (50%)
+=== END ===
+
+running (5m05.1s), 0000/2000 VUs, 81572 complete and 443 interrupted iterations
+warmup ✓ [ 100% ] 000/037 VUs    30s  100.00 iters/s
+l100   ✓ [ 100% ] 000/012 VUs    45s  100.00 iters/s
+l200   ✓ [ 100% ] 000/019 VUs    45s  200.00 iters/s
+l300   ✓ [ 100% ] 000/115 VUs    45s  300.00 iters/s
+l400   ✓ [ 100% ] 0000/0081 VUs  45s  400.00 iters/s
+l500   ✓ [ 100% ] 0341/0848 VUs  45s  500.00 iters/s
+l600   ✓ [ 100% ] 0102/1000 VUs  45s  600.00 iters/s

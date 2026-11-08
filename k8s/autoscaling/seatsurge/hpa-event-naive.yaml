@@ -1,0 +1,50 @@
+# HPA for event-service. Exp 1, 2: NAIVE - scales on ALL requests to event-service (legit + attack)
+#
+# The metric is measured by the detector proxy in the gateway pod and served
+# by prometheus-adapter as an EXTERNAL metric (selector backend: event).
+# AverageValue = metric / number of pods, i.e. "req/s per pod".
+#
+# __TARGET__ is replaced by the experiment runner with the value from
+# calibration (make ss-calibrate SVC=event -> about 50% of one pod's capacity).
+# Same target and behaviour in every experiment: only the metric differs
+# between the naive and the legit HPA.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: event-service
+  namespace: seatsurge
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: event-service
+  minReplicas: 1
+  maxReplicas: 10
+  metrics:
+    - type: External
+      external:
+        metric:
+          name: seatsurge_total_requests_per_second
+          selector:
+            matchLabels:
+              backend: event
+        target:
+          type: AverageValue
+          averageValue: '__TARGET__'
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 15
+        - type: Pods
+          value: 4
+          periodSeconds: 15
+      selectPolicy: Max
+    scaleDown:
+      stabilizationWindowSeconds: 120
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 60

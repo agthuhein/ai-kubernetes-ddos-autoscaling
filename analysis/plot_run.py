@@ -19,7 +19,11 @@ t = [(int(r["epoch"]) - t0) / 60 for r in rows]
 rep = [int(r["replicas"]) for r in rows]
 
 events = list(csv.DictReader(open(os.path.join(d, "events.csv"))))
-title = open(os.path.join(d, "config.txt")).readline().split(":", 1)[1].strip()
+cfg = open(os.path.join(d, "config.txt")).read().splitlines()
+title = cfg[0].split(":", 1)[1].strip()
+target = next(
+    (l.split(":", 1)[1].strip() for l in cfg if l.startswith("target:")), "pods"
+)
 
 traffic = {}
 p = os.path.join(d, "prom-traffic_by_verdict.json")
@@ -40,7 +44,7 @@ axes = axes if n > 1 else [axes]
 
 ax = axes[0]
 ax.step(t, rep, where="post", color="#1565c0", lw=2.2)
-ax.set_ylabel("productpage pods")
+ax.set_ylabel(target)
 ax.set_ylim(0, 11)
 ax.set_yticks(range(0, 11, 2))
 ax.grid(alpha=0.3)

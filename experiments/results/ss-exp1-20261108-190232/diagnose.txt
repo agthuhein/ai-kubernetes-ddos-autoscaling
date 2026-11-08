@@ -1,0 +1,89 @@
+Run: experiments/results/ss-exp1-20261108-190232  (484 s)
+
+== 1. legit requests per endpoint and HTTP status (0 = no answer / timeout) ==
+endpoint                     0    200   201   204   500   502  503  504  total
+GET /api/events            980  55217     0     0  1720  6369    0   98  64383
+GET /api/events/{id}       764  36943     0     0  1085  4558    0    8  43357
+GET /api/events/search     232  12337     0     0   375  1534    0   26  14505
+GET /api/venues            172   9825     0     0   270  1123    0    2  11392
+GET /api/bookings            0   3686     0     0     0     0    0    0   3686
+GET /api/users/me            0   3622     0     0     0     0    0    0   3622
+POST /api/bookings           0      0  2186     0     0     0  776    0   2962
+DELETE /api/bookings/{id}    0      0     0  1955     0     0  232    0   2188
+POST /api/auth/login         0    986     0     0     0     0    0    0    986
+
+== 2. worst P95 latency per endpoint (k6) ==
+endpoint                   worst P95
+GET /api/venues             10407 ms
+GET /api/events             10353 ms
+GET /api/events/{id}        10310 ms
+GET /api/events/search      10246 ms
+POST /api/auth/login        10015 ms
+GET /api/users/me            3186 ms
+POST /api/bookings           3080 ms
+DELETE /api/bookings/{id}    2556 ms
+GET /api/bookings             253 ms
+
+== 3. CPU per pod (1000m = 1 CPU; throttled = % of time the CPU limit held it back) ==
+pod                                 avg   peak  throttled
+mysql-0                            757m  1430m         5%
+user-service-6d48458ccc-95vmz      225m   989m        16%
+event-service-7dc95fd895-xmkwt     584m   943m        54%
+event-service-7dc95fd895-nfzsz     543m   899m        45%
+k6-ss-users-20261108-190359-72dk8  527m   805m         0%
+gateway-7c84f5fd95-ctx4b           345m   592m         2%
+booking-service-68b4fd89b7-sg992   259m   489m         6%
+k6-ss-users-20261108-190233-q6v75   80m    88m          -
+
+== 4. peak memory per pod ==
+pod                                  peak
+event-service-7dc95fd895-xmkwt     585 Mi
+mysql-0                            580 Mi
+event-service-7dc95fd895-nfzsz     580 Mi
+booking-service-68b4fd89b7-sg992   372 Mi
+k6-ss-users-20261108-190359-72dk8  371 Mi
+gateway-7c84f5fd95-ctx4b           110 Mi
+user-service-6d48458ccc-95vmz       96 Mi
+
+== 5. peak req/s per backend seen by the detector proxy ==
+backend  verdict  peak req/s
+event      legit         581
+booking    legit          38
+user       legit          23
+event     attack           0
+user      attack           0
+booking   attack           0
+other      legit           0
+other     attack           0
+
+== 6. server errors inside the services (exception = Java error type) ==
+pod                                                         uri  status  exception  count
+event-service-7dc95fd895-xmkwt                      /api/events     500       none   1616
+event-service-7dc95fd895-xmkwt                 /api/events/{id}     500       none   1014
+booking-service-68b4fd89b7-sg992                  /api/bookings     503       none    775
+event-service-7dc95fd895-nfzsz                      /api/events     500       none    631
+event-service-7dc95fd895-nfzsz                 /api/events/{id}     500       none    421
+event-service-7dc95fd895-xmkwt               /api/events/search     500       none    377
+event-service-7dc95fd895-xmkwt                      /api/venues     500       none    232
+booking-service-68b4fd89b7-sg992             /api/bookings/{id}     503       none    231
+event-service-7dc95fd895-nfzsz               /api/events/search     500       none    131
+event-service-7dc95fd895-nfzsz                      /api/venues     500       none     95
+event-service-7dc95fd895-xmkwt    /internal/events/{id}/reserve     500       none     31
+event-service-7dc95fd895-nfzsz    /internal/events/{id}/reserve     500       none     18
+event-service-7dc95fd895-nfzsz    /internal/events/{id}/release     500       none     13
+event-service-7dc95fd895-xmkwt    /internal/events/{id}/release     500       none      9
+
+== 7. database connection pool per pod (pending = requests waiting for a connection) ==
+pod                               pool size  peak active  peak pending  longest wait  timeouts
+booking-service-68b4fd89b7-sg992         10            6             0        664 ms         0
+event-service-7dc95fd895-nfzsz           10           10           191       4841 ms      1324
+event-service-7dc95fd895-xmkwt           10           10           192       5590 ms      3368
+
+== 8. JVM garbage collection (gc = collector the JVM chose; heap = max heap size) ==
+pod                                             gc  heap max  total GC pause  longest pause
+event-service-7dc95fd895-nfzsz                Copy    557 Mi          25.3 s        1191 ms
+event-service-7dc95fd895-xmkwt                Copy      0 Mi          24.0 s        1901 ms
+booking-service-68b4fd89b7-sg992              Copy    557 Mi           3.3 s         348 ms
+event-service-7dc95fd895-nfzsz    MarkSweepCompact    557 Mi           0.0 s           0 ms
+booking-service-68b4fd89b7-sg992  MarkSweepCompact    557 Mi           0.0 s         165 ms
+event-service-7dc95fd895-xmkwt    MarkSweepCompact      0 Mi           0.0 s        1016 ms

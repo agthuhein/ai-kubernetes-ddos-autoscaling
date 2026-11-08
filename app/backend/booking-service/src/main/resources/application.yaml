@@ -53,7 +53,7 @@ management:
         live:
           include: livenessState
         ready:
-          include: readinessState, db
+          include: readinessState
           show-details: always
   metrics:
     tags:

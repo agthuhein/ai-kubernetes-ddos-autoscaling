@@ -1,3 +1,30 @@
+// ddos-proxy: a tiny reverse proxy that sits in front of the application in the
+// same pod, labels every request by a detector verdict, counts requests per
+// backend service and verdict, and exposes those counts as Prometheus metrics.
+//
+// The detector is the ORACLE: a request is "attack" if its client IP is inside
+// ATTACK_CIDR, otherwise "legit". Experiment 4 adds noise (NOISE_FP/NOISE_FN);
+// later steps (LUCID, rate limiting) keep this proxy and only change how the
+// verdict is produced.
+//
+// It forwards ALL traffic unless BLOCK_ATTACK=true. The HPA scales on req/s
+// derived from proxy_requests_total (total = naive, verdict="legit" = filtered).
+//
+// Metric (one counter per backend and verdict):
+//   proxy_requests_total{backend="event",verdict="legit"} 1234
+// backend is taken from the URL path (see backendOf). Unknown paths -> "other".
+//
+// Dependencies: Go standard library only.
+//
+// Env:
+//   LISTEN_ADDR   where app traffic comes in        (default :8080)
+//   METRICS_ADDR  where Prometheus scrapes          (default :9000)
+//   UPSTREAM      Nginx in this pod                 (default http://127.0.0.1:8081)
+//   ATTACK_CIDR   comma-separated attacker ranges   (e.g. 10.244.1.0/24)
+//   BLOCK_ATTACK  "true" to drop attack traffic     (default false)
+//   NOISE_FP      chance a legit request is labelled attack (default 0)
+//   NOISE_FN      chance an attack request is labelled legit (default 0)
+//   TRUST_XFF     "true" to trust a client-sent X-Forwarded-For (default false)
 package main
 
 import (
@@ -12,6 +39,38 @@ import (
 	"strconv"
 	"strings"
 	"sync/atomic"
+	"time"
+)
+
+// --- backends: which service a request is for (from the URL path) -----------
+
+var backends = []string{"event", "user", "booking", "other"}
+
+// backendOf maps a path to a backend name. Keep in sync with app/gateway/default.conf.
+func backendOf(path string) int {
+	switch {
+	case strings.HasPrefix(path, "/api/events"), strings.HasPrefix(path, "/api/venues"):
+		return 0 // event-service
+	case strings.HasPrefix(path, "/api/auth"), strings.HasPrefix(path, "/api/users"):
+		return 1 // user-service
+	case strings.HasPrefix(path, "/api/bookings"):
+		return 2 // booking-service
+	default:
+		return 3 // other
+	}
+}
+
+// counters[backend][0] = legit, counters[backend][1] = attack
+var counters [4][2]atomic.Int64
+
+// --- settings ----------------------------------------------------------------
+
+var (
+	attackNets  []*net.IPNet
+	blockAttack bool
+	trustXFF    bool
+	noiseFP     float64 // legit wrongly labelled attack (false positive)
+	noiseFN     float64 // attack wrongly labelled legit (false negative)
 )
 
 func env(k, def string) string {
@@ -20,16 +79,6 @@ func env(k, def string) string {
 	}
 	return def
 }
-
-var (
-	legitCount  atomic.Int64
-	attackCount atomic.Int64
-	attackNets  []*net.IPNet
-	blockAttack bool
-	trustXFF bool
-	noiseFP float64
-	noiseFN float64
-)
 
 func envFloat(k string) float64 {
 	v := os.Getenv(k)
@@ -43,17 +92,10 @@ func envFloat(k string) float64 {
 	return f
 }
 
-// applyNoise flips the true oracle verdict with the configured error rates.
-func applyNoise(v string) string {
-	if v == "legit" && noiseFP > 0 && rand.Float64() < noiseFP {
-		return "attack" // false positive
-	}
-	if v == "attack" && noiseFN > 0 && rand.Float64() < noiseFN {
-		return "legit" // false negative
-	}
-	return v
-}
+// --- detector ------------------------------------------------------------------
 
+// clientIP returns the real client IP. By default it uses the TCP connection
+// (cannot be faked); a client-sent X-Forwarded-For is only used if TRUST_XFF=true.
 func clientIP(r *http.Request) net.IP {
 	if trustXFF {
 		if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
@@ -82,10 +124,33 @@ func verdict(ip net.IP) string {
 	return "legit"
 }
 
+// applyNoise flips the oracle verdict with the configured error rates (Exp 4).
+func applyNoise(v string) string {
+	if v == "legit" && noiseFP > 0 && rand.Float64() < noiseFP {
+		return "attack"
+	}
+	if v == "attack" && noiseFN > 0 && rand.Float64() < noiseFN {
+		return "legit"
+	}
+	return v
+}
+
+// --- servers -------------------------------------------------------------------
+
+func metricsHandler(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; version=0.0.4")
+	fmt.Fprintln(w, "# HELP proxy_requests_total Requests seen by the proxy, by backend service and detector verdict.")
+	fmt.Fprintln(w, "# TYPE proxy_requests_total counter")
+	for b, name := range backends {
+		fmt.Fprintf(w, "proxy_requests_total{backend=%q,verdict=\"legit\"} %d\n", name, counters[b][0].Load())
+		fmt.Fprintf(w, "proxy_requests_total{backend=%q,verdict=\"attack\"} %d\n", name, counters[b][1].Load())
+	}
+}
+
 func main() {
 	listen := env("LISTEN_ADDR", ":8080")
 	metricsAddr := env("METRICS_ADDR", ":9000")
-	upstream := env("UPSTREAM", "http://127.0.0.1:9080")
+	upstream := env("UPSTREAM", "http://127.0.0.1:8081")
 	blockAttack = strings.EqualFold(env("BLOCK_ATTACK", "false"), "true")
 	trustXFF = strings.EqualFold(env("TRUST_XFF", "false"), "true")
 	noiseFP = envFloat("NOISE_FP")
@@ -102,43 +167,46 @@ func main() {
 		}
 		attackNets = append(attackNets, n)
 	}
-	log.Printf("ddos-proxy: listen=%s metrics=%s upstream=%s attack_cidrs=%v block=%v noiseFP=%.3f noiseFN=%.3f",
-		listen, metricsAddr, upstream, attackNets, blockAttack, noiseFP, noiseFN)
+	log.Printf("ddos-proxy: listen=%s metrics=%s upstream=%s attack_cidrs=%v block=%v noiseFP=%.3f noiseFN=%.3f trustXFF=%v",
+		listen, metricsAddr, upstream, attackNets, blockAttack, noiseFP, noiseFN, trustXFF)
 
 	target, err := url.Parse(upstream)
 	if err != nil {
 		log.Fatalf("bad UPSTREAM %q: %v", upstream, err)
 	}
 	rp := httputil.NewSingleHostReverseProxy(target)
+	// Keep many idle connections to Nginx. Go's default keeps only 2, so under
+	// load every extra request opened and closed a new connection, and the
+	// pod ran out of local ports (~470 new connections/s, 60 s TIME_WAIT).
+	rp.Transport = &http.Transport{
+		Proxy:               nil,
+		MaxIdleConns:        1024,
+		MaxIdleConnsPerHost: 1024,
+		IdleConnTimeout:     90 * time.Second,
+	}
 
-	// Metrics server (scraped by Prometheus) on its own port.
+	// Metrics on their own port, so Prometheus can still read them under a flood.
 	go func() {
 		mux := http.NewServeMux()
-		mux.HandleFunc("/metrics", func(w http.ResponseWriter, _ *http.Request) {
-			w.Header().Set("Content-Type", "text/plain; version=0.0.4")
-			fmt.Fprintln(w, "# HELP proxy_requests_total Requests seen by the proxy, by detector verdict.")
-			fmt.Fprintln(w, "# TYPE proxy_requests_total counter")
-			fmt.Fprintf(w, "proxy_requests_total{verdict=\"legit\"} %d\n", legitCount.Load())
-			fmt.Fprintf(w, "proxy_requests_total{verdict=\"attack\"} %d\n", attackCount.Load())
-		})
-		mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
-			fmt.Fprintln(w, "ok")
-		})
+		mux.HandleFunc("/metrics", metricsHandler)
+		mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprintln(w, "ok") })
 		log.Fatal(http.ListenAndServe(metricsAddr, mux))
 	}()
 
-	// Application traffic: classify, count, forward.
+	// Application traffic: classify, count, (block,) forward.
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		v := applyNoise(verdict(clientIP(r)))
-		if v == "attack" {
-			attackCount.Add(1)
+		b := backendOf(r.URL.Path)
+		if applyNoise(verdict(clientIP(r))) == "attack" {
+			counters[b][1].Add(1)
 			if blockAttack {
 				http.Error(w, "forbidden", http.StatusForbidden)
 				return
 			}
 		} else {
-			legitCount.Add(1)
+			counters[b][0].Add(1)
 		}
+		// Drop any client-sent X-Forwarded-For; the reverse proxy then sets it
+		// to the real client IP, which Nginx uses as the client address.
 		if !trustXFF {
 			r.Header.Del("X-Forwarded-For")
 		}

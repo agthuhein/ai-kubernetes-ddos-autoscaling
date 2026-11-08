@@ -1,68 +1,81 @@
 #!/usr/bin/env bash
-# Step 1 checks. Passes only if:
-#   - metrics-server returns pod CPU usage (needed by the HPA)
-#   - the app sees each client's REAL pod IP (no SNAT)
-#   - legit and attack clients come from their own node's IP range
-#   - Bookinfo /productpage returns HTTP 200
+# Checks that the testbed is ready for experiments:
+#   1. Client-IP check: an app pod must see the REAL pod IP of the
+#      legit-load and attack-load nodes (the detector proxy relies on this).
+# SeatSurge has its own end-to-end test: make test.
+# The temporary "ipcheck" namespace is deleted at the end to free memory.
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT"
-[ -f cluster/testbed-ips.env ] || { echo "cluster/testbed-ips.env missing, run cluster/setup.sh first"; exit 1; }
-# shellcheck source=/dev/null
-source cluster/testbed-ips.env
+say() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 
-ok()   { printf '  \033[1;32mOK\033[0m    %s\n' "$*"; }
-fail() { printf '  \033[1;31mFAIL\033[0m  %s\n' "$*"; FAILED=1; }
-FAILED=0
+say "Client-IP check"
+kubectl apply -f - >/dev/null <<'YAML'
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ipcheck
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: whoami
+  namespace: ipcheck
+  labels: { app: whoami }
+spec:
+  nodeSelector: { testbed/role: app }
+  containers:
+    - name: whoami
+      image: traefik/whoami:v1.10
+      args: ["--port", "8080"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: whoami
+  namespace: ipcheck
+spec:
+  selector: { app: whoami }
+  ports:
+    - { port: 80, targetPort: 8080 }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: curl-legit
+  namespace: ipcheck
+spec:
+  nodeSelector: { testbed/role: legit-load }
+  containers:
+    - { name: curl, image: "curlimages/curl:8.10.1", command: ["sleep", "600"] }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: curl-attack
+  namespace: ipcheck
+spec:
+  nodeSelector: { testbed/role: attack-load }
+  containers:
+    - { name: curl, image: "curlimages/curl:8.10.1", command: ["sleep", "600"] }
+YAML
+kubectl -n ipcheck wait --for=condition=Ready pod --all --timeout=180s >/dev/null
 
-ip2int() { local IFS=.; read -r a b c d <<<"$1"; echo $(( (a<<24) + (b<<16) + (c<<8) + d )); }
-in_cidr() {
-  local ip=$1 net=${2%/*} bits=${2#*/}
-  local mask=$(( (0xFFFFFFFF << (32 - bits)) & 0xFFFFFFFF ))
-  [ $(( $(ip2int "$ip") & mask )) -eq $(( $(ip2int "$net") & mask )) ]
-}
+ok=1
+for who in legit attack; do
+  pod_ip=$(kubectl -n ipcheck get pod "curl-$who" -o jsonpath='{.status.podIP}')
+  seen=$(kubectl -n ipcheck exec "curl-$who" -- curl -s http://whoami.ipcheck.svc/ \
+         | awk '/^RemoteAddr:/ {print $2}' | cut -d: -f1)
+  if [ "$seen" = "$pod_ip" ]; then res="OK"; else res="MISMATCH"; ok=0; fi
+  printf '  %-7s pod IP %-15s app saw %-15s %s\n' "$who" "$pod_ip" "$seen" "$res"
+done
 
-printf '\n\033[1;34m==> Step 1 verification\033[0m\n'
+kubectl delete namespace ipcheck --wait=false >/dev/null
 
-# metrics-server
-if kubectl top pods -n bookinfo >/dev/null 2>&1; then
-  ok "metrics-server reports pod CPU/memory"
+say "Done"
+if [ "$ok" = 1 ]; then
+  echo "Testbed OK: the app node sees real client IPs."
+  echo "Next: SeatSurge (deployed automatically by make up)"
 else
-  fail "metrics-server not ready yet (wait 1-2 minutes and run 'make verify' again)"
-fi
-
-# client-IP and HTTP checks
-kubectl delete job -n testbed ipcheck-legit ipcheck-attack --ignore-not-found >/dev/null 2>&1 || true
-kubectl apply -f cluster/ip-check.yaml >/dev/null
-kubectl -n testbed rollout status deployment/whoami --timeout=3m >/dev/null
-kubectl -n testbed wait --for=condition=complete job/ipcheck-legit job/ipcheck-attack --timeout=3m >/dev/null \
-  || { fail "check jobs did not complete"; kubectl -n testbed get pods -o wide; exit 1; }
-
-check_group() {
-  local job=$1 name=$2 cidr=$3 out self seen code
-  out=$(kubectl -n testbed logs "job/$job")
-  self=$(echo "$out" | sed -n 's/^SELF=//p')
-  seen=$(echo "$out" | sed -n 's/^WHOAMI=//p')
-  code=$(echo "$out" | sed -n 's/^PRODUCTPAGE=//p')
-  echo "  [$name] pod IP $self, app saw $seen, expected range $cidr, productpage HTTP $code"
-  if [ -n "$seen" ] && [ "$seen" = "$self" ]; then ok "$name: app sees the real client IP"
-  else fail "$name: app saw '$seen' instead of '$self' (source IP is being rewritten)"; fi
-  if [ -n "$seen" ] && in_cidr "$seen" "$cidr"; then ok "$name: client IP is inside $cidr"
-  else fail "$name: client IP '$seen' is not inside $cidr"; fi
-  if [ "$code" = "200" ]; then ok "$name: Bookinfo /productpage returns 200"
-  else fail "$name: Bookinfo /productpage returned '$code'"; fi
-}
-check_group ipcheck-legit  legit-load  "$LEGIT_CIDR"
-check_group ipcheck-attack attack-load "$ATTACK_CIDR"
-
-if [ "$LEGIT_CIDR" != "$ATTACK_CIDR" ]; then ok "legit and attack ranges are different"
-else fail "legit and attack ranges are the same"; fi
-
-echo
-if [ "$FAILED" -eq 0 ]; then
-  printf '\033[1;32mStep 1 PASSED.\033[0m Testbed is ready for Step 2 (traffic generators).\n'
-else
-  printf '\033[1;31mStep 1 FAILED.\033[0m Copy the output above and send it for help.\n'
+  echo "Something needs attention (see MISMATCH above)."
   exit 1
 fi

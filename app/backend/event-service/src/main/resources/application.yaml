@@ -46,7 +46,7 @@ management:
         live:                          # GET :9090/health/live  -> Kubernetes liveness
           include: livenessState
         ready:                         # GET :9090/health/ready -> Kubernetes readiness
-          include: readinessState, db
+          include: readinessState
           show-details: always         # shows "db: UP/DOWN" (internal port only)
 
   metrics:
