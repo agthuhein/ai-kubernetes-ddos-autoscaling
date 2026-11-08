@@ -46,3 +46,4 @@ kubeconfig*
 # Old backups
 Makefile_old
 *_old
+cluster/.cache/

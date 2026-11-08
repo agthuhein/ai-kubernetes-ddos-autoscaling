@@ -46,15 +46,57 @@ kubectl label node "$CLUSTER-worker4" testbed/role=monitoring  --overwrite >/dev
 kubectl wait --for=condition=Ready nodes --all --timeout=180s
 kubectl get nodes -L testbed/role
 
-# --- 2. helm repos ----------------------------------------------------------
-log "Updating Helm repositories"
+# --- 2. Helm charts (pinned versions, downloaded once, cached) --------------
+# All chart versions are pinned -> every run installs the same stack.
+# Charts are cached in cluster/.cache/ (git-ignored), so later runs do not
+# need the internet for them. Download order: OCI registry (ghcr.io) first,
+# because GitHub's release downloads often time out (504); Helm repo second.
+METRICS_SERVER_VERSION="3.14.0"
+KPS_VERSION="92.3.0"            # operator v0.94.1 (93.x/v0.95.1 has no ARM64 image)
+ADAPTER_VERSION="5.3.0"
+
+CHART_CACHE="$ROOT/cluster/.cache"
+mkdir -p "$CHART_CACHE"
+
+log "Preparing Helm charts (cache: cluster/.cache)"
 helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/ >/dev/null 2>&1 || true
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts >/dev/null 2>&1 || true
-helm repo update >/dev/null
+helm repo update >/dev/null 2>&1 || echo "  (helm repo update failed - continuing, cached/OCI charts are used)"
+
+# fetch_chart <name> <version> <helm-repo/chart> [oci://reference]
+# Prints the path of a valid local .tgz, or stops the script.
+fetch_chart() {
+  local name=$1 version=$2 repo_chart=$3 oci_ref=${4:-}
+  local file="$CHART_CACHE/$name-$version.tgz"
+
+  # remove a broken file (e.g. an HTML error page from a failed download)
+  if [ -f "$file" ] && ! tar -tzf "$file" >/dev/null 2>&1; then
+    rm -f "$file"
+  fi
+
+  local attempt
+  for attempt in 1 2 3; do
+    [ -f "$file" ] && break
+    if [ -n "$oci_ref" ]; then
+      helm pull "$oci_ref" --version "$version" -d "$CHART_CACHE" >/dev/null 2>&1 && continue
+    fi
+    helm pull "$repo_chart" --version "$version" -d "$CHART_CACHE" >/dev/null 2>&1 && continue
+    echo "  $name $version: download failed (attempt $attempt/3), retrying in 15 s..." >&2
+    sleep 15
+  done
+
+  tar -tzf "$file" >/dev/null 2>&1 || die "could not download chart $name $version"
+  echo "$file"
+}
+
+METRICS_SERVER_CHART=$(fetch_chart metrics-server "$METRICS_SERVER_VERSION" metrics-server/metrics-server)
+KPS_CHART=$(fetch_chart kube-prometheus-stack "$KPS_VERSION" prometheus-community/kube-prometheus-stack             oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack)
+ADAPTER_CHART=$(fetch_chart prometheus-adapter "$ADAPTER_VERSION" prometheus-community/prometheus-adapter             oci://ghcr.io/prometheus-community/charts/prometheus-adapter)
+echo "  charts ready: metrics-server $METRICS_SERVER_VERSION, kube-prometheus-stack $KPS_VERSION, prometheus-adapter $ADAPTER_VERSION"
 
 # --- 3. metrics-server ------------------------------------------------------
 log "Installing metrics-server"
-helm upgrade --install metrics-server metrics-server/metrics-server \
+helm upgrade --install metrics-server "$METRICS_SERVER_CHART" \
   --namespace kube-system \
   --set 'args={--kubelet-insecure-tls}' \
   --set nodeSelector.testbed/role=monitoring \
@@ -62,7 +104,7 @@ helm upgrade --install metrics-server metrics-server/metrics-server \
 
 # --- 4. monitoring ----------------------------------------------------------
 log "Installing kube-prometheus-stack (Prometheus + Grafana)"
-helm upgrade --install kps prometheus-community/kube-prometheus-stack \
+helm upgrade --install kps "$KPS_CHART" \
   --namespace monitoring --create-namespace \
   -f k8s/monitoring/monitoring-values.yaml \
   --wait --timeout 10m
@@ -81,8 +123,7 @@ kubectl apply -f k8s/monitoring/podmonitor-productpage.yaml
 
 # Prometheus Adapter: exposes http_requests_per_second as a custom HPA metric.
 log "Installing prometheus-adapter"
-helm upgrade --install adapter prometheus-community/prometheus-adapter \
-  --version 5.3.0 \
+helm upgrade --install adapter "$ADAPTER_CHART" \
   --namespace monitoring \
   -f k8s/monitoring/prometheus-adapter-values.yaml \
   --wait --timeout 5m
