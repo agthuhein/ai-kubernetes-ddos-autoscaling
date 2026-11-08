@@ -1,0 +1,6 @@
+experiment: SeatSurge Exp 2 - Naive HPA under attack (no defence)
+target: event-service pods
+hpa: naive   target: 200 req/s per pod   block_attack: false   noise_fp: 0   noise_fn: 0
+legit:  ss-users.js RATE=100 HOLD=720
+attack: ss-attack-flood.js RATE=800 RAMP=180 DURATION=300 (starts 60s after legit)
+started: Sun Nov  8 22:39:43 CET 2026

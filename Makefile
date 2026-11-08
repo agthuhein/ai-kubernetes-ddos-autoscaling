@@ -9,6 +9,8 @@ export KUBECONFIG ?= $(HOME)/.kube/config
 # HPA target for event-service (req/s per pod), from calibration with the
 # full traffic mix:  PROFILE=users make calibrate  -> "suggested HPA target"
 EVENT_TARGET ?= 200
+# Exp 2-4: attack peak = ATTACK_X * EVENT_TARGET req/s (HTTP flood, lab only)
+ATTACK_X ?= 4
 # Exp 4: detector error rate (both false positives and false negatives)
 NOISE ?= 0.10
 # Calibration: which service
@@ -26,7 +28,8 @@ help:
 	@echo "EXPERIMENTS (EVENT_TARGET=$(EVENT_TARGET) req/s per pod)"
 	@echo "  make watch       - live view of the HPA + pods (2nd terminal)"
 	@echo "  make exp1        - Exp 1 baseline, legit traffic only (~15 min)"
-	@echo "  make exp2 / exp3 / exp4 NOISE=0.10 / exp4-all"
+	@echo "  make exp2        - Exp 2 naive HPA under attack (~22 min)"
+	@echo "  make exp3 / exp4 NOISE=0.10 / exp4-all  - with detector (perfect / imperfect)"
 	@echo "  make results     - list finished runs"
 	@echo "  make diagnose    - explain the newest run (or RUN=experiments/results/<folder>)"
 	@echo "  make calibrate   - capacity of ONE pod (PROFILE=users for the full traffic mix)"
@@ -91,10 +94,13 @@ metric-check:
 # --- experiments (experiments/ss-run-experiment.sh) -----------------------------
 watch:
 	watch -n2 'kubectl -n seatsurge get hpa event-service 2>/dev/null; echo; kubectl -n seatsurge get pods -o wide; echo; kubectl top pods -n seatsurge 2>/dev/null'
-exp1 exp2 exp3:
-	EVENT_TARGET=$(EVENT_TARGET) ./experiments/ss-run-experiment.sh $@
+# Exp 1 (legit only) and the attack experiments (Exp 2-4) have separate runners.
+exp1:
+	EVENT_TARGET=$(EVENT_TARGET) ./experiments/ss-run-experiment.sh exp1
+exp2 exp3:
+	EVENT_TARGET=$(EVENT_TARGET) ATTACK_X=$(ATTACK_X) ./experiments/ss-run-attack-experiment.sh $@
 exp4:
-	EVENT_TARGET=$(EVENT_TARGET) NOISE=$(NOISE) ./experiments/ss-run-experiment.sh exp4
+	EVENT_TARGET=$(EVENT_TARGET) ATTACK_X=$(ATTACK_X) NOISE=$(NOISE) ./experiments/ss-run-attack-experiment.sh exp4
 exp4-all:
 	$(MAKE) exp4 NOISE=0.05
 	$(MAKE) exp4 NOISE=0.10

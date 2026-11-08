@@ -1,0 +1,6 @@
+experiment: SeatSurge Exp 1 - Baseline (legit traffic only)
+target: event-service pods
+hpa: naive   target: 200 req/s per pod   block_attack: false   noise_fp: 0   noise_fn: 0
+legit:  BASE=100 RATE=600 RAMP_UP=120 HOLD=180 RAMP_DOWN=60
+attack: none
+started: Sun Nov  8 22:09:28 CET 2026

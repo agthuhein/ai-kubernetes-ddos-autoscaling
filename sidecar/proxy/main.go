@@ -11,23 +11,29 @@
 // derived from proxy_requests_total (total = naive, verdict="legit" = filtered).
 //
 // Metric (one counter per backend and verdict):
-//   proxy_requests_total{backend="event",verdict="legit"} 1234
+//
+//	proxy_requests_total{backend="event",verdict="legit"} 1234
+//
 // backend is taken from the URL path (see backendOf). Unknown paths -> "other".
 //
 // Dependencies: Go standard library only.
 //
 // Env:
-//   LISTEN_ADDR   where app traffic comes in        (default :8080)
-//   METRICS_ADDR  where Prometheus scrapes          (default :9000)
-//   UPSTREAM      Nginx in this pod                 (default http://127.0.0.1:8081)
-//   ATTACK_CIDR   comma-separated attacker ranges   (e.g. 10.244.1.0/24)
-//   BLOCK_ATTACK  "true" to drop attack traffic     (default false)
-//   NOISE_FP      chance a legit request is labelled attack (default 0)
-//   NOISE_FN      chance an attack request is labelled legit (default 0)
-//   TRUST_XFF     "true" to trust a client-sent X-Forwarded-For (default false)
+//
+//	LISTEN_ADDR   where app traffic comes in        (default :8080)
+//	METRICS_ADDR  where Prometheus scrapes          (default :9000)
+//	UPSTREAM      Nginx in this pod                 (default http://127.0.0.1:8081)
+//	ATTACK_CIDR   comma-separated attacker ranges   (e.g. 10.244.1.0/24)
+//	BLOCK_ATTACK  "true" to drop attack traffic     (default false)
+//	NOISE_FP      chance a legit request is labelled attack (default 0)
+//	NOISE_FN      chance an attack request is labelled legit (default 0)
+//	TRUST_XFF     "true" to trust a client-sent X-Forwarded-For (default false)
+//	GOMEMLIMIT    (Go runtime) soft memory limit, set below the container limit
 package main
 
 import (
+	"context"
+	"errors"
 	"fmt"
 	"log"
 	"math/rand/v2"
@@ -38,6 +44,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 )
@@ -135,6 +142,23 @@ func applyNoise(v string) string {
 	return v
 }
 
+// --- memory: reuse copy buffers ----------------------------------------------
+// The reverse proxy copies every response through a 32 KB buffer. Under a flood
+// thousands of requests are in flight at once; allocating a new buffer for each
+// one made the proxy run out of memory (OOMKilled at 128 Mi in Exp 2). A pool
+// reuses the buffers instead.
+type bufferPool struct{ pool sync.Pool }
+
+func newBufferPool() *bufferPool {
+	return &bufferPool{pool: sync.Pool{New: func() any { b := make([]byte, 32*1024); return &b }}}
+}
+func (p *bufferPool) Get() []byte  { return *(p.pool.Get().(*[]byte)) }
+func (p *bufferPool) Put(b []byte) { p.pool.Put(&b) }
+
+// proxyErrors counts failed forwards; logging each one (thousands per second
+// under attack, mostly "client gave up") would itself cost CPU and memory.
+var proxyErrors atomic.Int64
+
 // --- servers -------------------------------------------------------------------
 
 func metricsHandler(w http.ResponseWriter, _ *http.Request) {
@@ -145,6 +169,9 @@ func metricsHandler(w http.ResponseWriter, _ *http.Request) {
 		fmt.Fprintf(w, "proxy_requests_total{backend=%q,verdict=\"legit\"} %d\n", name, counters[b][0].Load())
 		fmt.Fprintf(w, "proxy_requests_total{backend=%q,verdict=\"attack\"} %d\n", name, counters[b][1].Load())
 	}
+	fmt.Fprintln(w, "# HELP proxy_upstream_errors_total Requests the proxy could not forward (client gave up, Nginx unreachable).")
+	fmt.Fprintln(w, "# TYPE proxy_upstream_errors_total counter")
+	fmt.Fprintf(w, "proxy_upstream_errors_total %d\n", proxyErrors.Load())
 }
 
 func main() {
@@ -183,6 +210,14 @@ func main() {
 		MaxIdleConns:        1024,
 		MaxIdleConnsPerHost: 1024,
 		IdleConnTimeout:     90 * time.Second,
+	}
+	rp.BufferPool = newBufferPool()
+	rp.ErrorHandler = func(w http.ResponseWriter, r *http.Request, err error) {
+		proxyErrors.Add(1)
+		if !errors.Is(err, context.Canceled) { // "client gave up" is normal under load
+			log.Printf("proxy error: %v", err)
+		}
+		w.WriteHeader(http.StatusBadGateway)
 	}
 
 	// Metrics on their own port, so Prometheus can still read them under a flood.

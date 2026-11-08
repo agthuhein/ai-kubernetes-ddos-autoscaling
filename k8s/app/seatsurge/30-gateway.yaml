@@ -49,15 +49,17 @@ spec:
             - name: ATTACK_CIDR
               value: "0.0.0.0/32"                 # placeholder; set with kubectl (see guide)
             - name: BLOCK_ATTACK
-              value: "false"                      # count only (experiments switch this)
+              value: "false"
+            - name: GOMEMLIMIT
+              value: "400MiB"                      # count only (experiments switch this)
           ports:
             - name: proxy-in
               containerPort: 8080
             - name: proxy-metrics
               containerPort: 9000
           resources:
-            requests: { cpu: 50m,  memory: 32Mi }
-            limits:   { cpu: "1",  memory: 128Mi }
+            requests: { cpu: 50m,  memory: 64Mi }
+            limits:   { cpu: "1",  memory: 512Mi }
           readinessProbe:
             httpGet: { path: /healthz, port: proxy-metrics }
             periodSeconds: 5
@@ -70,7 +72,7 @@ spec:
               containerPort: 8081
           resources:
             requests: { cpu: 50m,  memory: 32Mi }
-            limits:   { cpu: "1",  memory: 128Mi }
+            limits:   { cpu: "1",  memory: 256Mi }
           readinessProbe:
             httpGet: { path: /healthz, port: nginx }
             periodSeconds: 5
