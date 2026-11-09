@@ -238,8 +238,14 @@ WIN=$(( TB - TA )); [ "$WIN" -gt 0 ] || WIN=1
 LEGIT_P95_ATT=$(prom_now "max_over_time(max(k6_http_req_duration_p95{traffic=\"legit\"})[${WIN}s:15s]) * 1000" "$TB")
 LEGIT_P99_ATT=$(prom_now "max_over_time(max(k6_http_req_duration_p99{traffic=\"legit\"})[${WIN}s:15s]) * 1000" "$TB")
 LEGIT_REQ_ATT=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"legit\"}[${WIN}s]))" "$TB")
-LEGIT_FAIL_ATT=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"legit\",expected_response=\"false\"}[${WIN}s]))" "$TB")
-ATT_SEEN=$(prom_now "sum(increase(proxy_requests_total{namespace=\"$NS\",verdict=\"attack\"}[${WIN}s]))" "$TB")
+# "or vector(0)": no matching requests (e.g. no failures) means 0, not "unknown"
+LEGIT_FAIL_ATT=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"legit\",expected_response=\"false\"}[${WIN}s])) or vector(0)" "$TB")
+ATT_SEEN=$(prom_now "sum(increase(proxy_requests_total{namespace=\"$NS\",verdict=\"attack\"}[${WIN}s])) or vector(0)" "$TB")
+# Detector mistakes as the users see them (whole run; matters for Exp 4):
+#   legit blocked  = legit requests answered 403 by the proxy (false positives)
+#   attack passed  = attack requests NOT answered 403 (false negatives, or no blocking at all)
+LEGIT_BLOCKED=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"legit\",status=\"403\"}[$(( T1 - T0 ))s])) or vector(0)" "$T1")
+ATTACK_PASSED=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"attack\",status!=\"403\"}[$(( T1 - T0 ))s])) or vector(0)" "$T1")
 
 # --------------------------------------------------------------------------
 # 7. Summary
@@ -261,6 +267,10 @@ STATS=$(awk -F, -v t0="$T0" -v ta="$TA" 'NR>1 && $2!="" {
   echo "requests=${LEGIT_REQ_ATT:-?}   failed=${LEGIT_FAIL_ATT:-?}"
   echo "worst P95=${LEGIT_P95_ATT:-?} ms   worst P99=${LEGIT_P99_ATT:-?} ms   (worst moment during the attack, k6 via Prometheus)"
   echo "requests labelled \"attack\" by the detector: ${ATT_SEEN:-?}"
+  echo '```'
+  echo; echo "## Detector mistakes (whole run)"; echo '```'
+  echo "legit requests wrongly blocked (403, false positives): ${LEGIT_BLOCKED:-?}"
+  echo "attack requests let through to the app (not 403):     ${ATTACK_PASSED:-?}"
   echo '```'
   echo; echo "## Legit users (k6, whole 12 min run)"; echo '```'
   pick "$OUT/k6-legit.log" "http_req_duration\.\.\."; pick "$OUT/k6-legit.log" "http_req_failed\.\.\."

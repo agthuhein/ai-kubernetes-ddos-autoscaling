@@ -1,0 +1,6 @@
+experiment: SeatSurge Exp 3 - Perfect detector (block attack, scale on legit)
+target: event-service pods
+hpa: legit   target: 200 req/s per pod   block_attack: true   noise_fp: 0   noise_fn: 0
+legit:  ss-users.js RATE=100 HOLD=720
+attack: ss-attack-flood.js RATE=800 RAMP=180 DURATION=300 (starts 60s after legit)
+started: Mon Nov  9 09:30:25 CET 2026
