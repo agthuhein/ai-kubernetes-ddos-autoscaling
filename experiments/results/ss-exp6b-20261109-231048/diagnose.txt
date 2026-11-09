@@ -1,0 +1,205 @@
+Run: experiments/results/ss-exp6b-20261109-231048/  (738 s)
+
+== 1. legit requests per endpoint and HTTP status (0 = no answer / timeout) ==
+endpoint                     200   201   204  500  502  503  total
+GET /api/events            32289     0     0   16   85    0  32389
+GET /api/events/{id}       21405     0     0    7   55    0  21466
+GET /api/events/search      7153     0     0    2    8    0   7162
+GET /api/venues             5831     0     0    0    3    0   5834
+GET /api/bookings           1812     0     0    0    0    0   1812
+GET /api/users/me           1748     0     0    0    0    0   1748
+POST /api/bookings             0  1408     0    0    0    6   1415
+DELETE /api/bookings/{id}      0     0  1402    0    0    4   1406
+POST /api/auth/login         164     0     0    0    0    0    164
+
+== 2. worst P95 latency per endpoint (k6) ==
+endpoint                   worst P95
+GET /api/events/{id}         5533 ms
+GET /api/events              5279 ms
+GET /api/venues              4920 ms
+GET /api/events/search       3587 ms
+POST /api/bookings           2281 ms
+DELETE /api/bookings/{id}    2155 ms
+POST /api/auth/login          417 ms
+GET /api/bookings              73 ms
+GET /api/users/me              61 ms
+
+== 3. CPU per pod (1000m = 1 CPU; throttled = % of time the CPU limit held it back) ==
+pod                                            avg   peak  throttled
+mysql-0                                       543m  1989m        12%
+event-service-7dbff664cb-hdgx6                243m   731m        10%
+event-service-7dbff664cb-4mnfl                329m   693m        15%
+event-service-7dbff664cb-nd6lw                271m   665m         8%
+event-service-7dbff664cb-jchwx                214m   631m         5%
+gateway-7b5c6dc976-xtbw4                      145m   447m         0%
+event-service-7dbff664cb-lp6zh                121m   304m         0%
+user-service-64f5b89c95-lgtbw                  22m   109m         0%
+booking-service-85df867fcc-87d26               15m    29m         0%
+k6m-ss-attack-flood-20261109-231327-21-nwmvz   15m    27m         0%
+k6m-ss-users-20261109-231226-1-dwhhn           15m    27m         0%
+k6m-ss-attack-flood-20261109-231327-29-sf9pg   15m    26m         0%
+k6m-ss-users-20261109-231226-0-gg856           15m    26m         0%
+k6m-ss-users-20261109-231226-2-m5pj5           15m    26m         0%
+k6m-ss-attack-flood-20261109-231327-2-44tvc    14m    26m         0%
+k6m-ss-attack-flood-20261109-231327-24-skjvs   14m    26m         0%
+k6m-ss-attack-flood-20261109-231327-7-mtmg6    14m    25m         0%
+k6m-ss-attack-flood-20261109-231327-16-ldmjt   14m    25m         0%
+k6m-ss-attack-flood-20261109-231327-26-shlm7   15m    25m         0%
+k6m-ss-attack-flood-20261109-231327-13-cq499   13m    25m         0%
+k6m-ss-attack-flood-20261109-231327-19-9djrl   13m    25m         0%
+k6m-ss-attack-flood-20261109-231327-22-wbrzl   13m    25m         0%
+k6m-ss-attack-flood-20261109-231327-1-qlnl8    13m    25m         0%
+k6m-ss-attack-flood-20261109-231327-6-k79sq    13m    25m         0%
+k6m-ss-attack-flood-20261109-231327-9-fr4nz    14m    24m         0%
+k6m-ss-attack-flood-20261109-231327-20-4mtxh   14m    24m         0%
+k6m-ss-attack-flood-20261109-231327-28-8cvd5   13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-11-kxqz4   13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-23-kjxm6   14m    24m         0%
+k6m-ss-attack-flood-20261109-231327-25-xmg5m   14m    24m         0%
+k6m-ss-attack-flood-20261109-231327-3-k5swb    12m    24m         0%
+k6m-ss-attack-flood-20261109-231327-0-l4jhs    13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-15-h284n   13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-12-fv6bh   13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-10-7mbsh   13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-8-gsl47    13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-27-flz96   13m    24m         0%
+k6m-ss-attack-flood-20261109-231327-30-bz9gs   13m    24m         0%
+k6m-ss-users-20261109-231226-3-8qn5b           15m    24m         0%
+k6m-ss-attack-flood-20261109-231327-18-8sn5l   13m    24m         0%
+k6m-ss-users-20261109-231226-4-lc9kn           14m    24m         0%
+k6m-ss-attack-flood-20261109-231327-5-74n4q    13m    23m         0%
+k6m-ss-attack-flood-20261109-231327-14-7zwts   13m    23m         0%
+k6m-ss-attack-flood-20261109-231327-17-pp7hk   13m    23m         0%
+k6m-ss-attack-flood-20261109-231327-31-x4z52   13m    23m         0%
+k6m-ss-attack-flood-20261109-231327-4-9tn67    12m    21m         0%
+k6m-ss-users-20261109-231100-4-7pckm            6m     6m          -
+k6m-ss-users-20261109-231100-0-g4vj6            5m     5m          -
+k6m-ss-users-20261109-231100-3-6kxgr            5m     5m          -
+k6m-ss-users-20261109-231100-2-bmpgb            4m     4m          -
+k6m-ss-users-20261109-231100-1-xcm6w            4m     4m          -
+
+== 4. peak memory per pod ==
+pod                                             peak
+mysql-0                                       648 Mi
+event-service-7dbff664cb-lp6zh                432 Mi
+event-service-7dbff664cb-4mnfl                401 Mi
+event-service-7dbff664cb-jchwx                390 Mi
+event-service-7dbff664cb-hdgx6                384 Mi
+event-service-7dbff664cb-nd6lw                384 Mi
+booking-service-85df867fcc-87d26              367 Mi
+gateway-7b5c6dc976-xtbw4                      157 Mi
+user-service-64f5b89c95-lgtbw                  78 Mi
+k6m-ss-users-20261109-231226-3-8qn5b           41 Mi
+k6m-ss-attack-flood-20261109-231327-25-xmg5m   38 Mi
+k6m-ss-users-20261109-231226-1-dwhhn           36 Mi
+k6m-ss-users-20261109-231226-2-m5pj5           35 Mi
+k6m-ss-users-20261109-231226-4-lc9kn           33 Mi
+k6m-ss-attack-flood-20261109-231327-13-cq499   33 Mi
+k6m-ss-users-20261109-231226-0-gg856           31 Mi
+k6m-ss-attack-flood-20261109-231327-9-fr4nz    29 Mi
+k6m-ss-attack-flood-20261109-231327-1-qlnl8    29 Mi
+k6m-ss-attack-flood-20261109-231327-0-l4jhs    29 Mi
+k6m-ss-attack-flood-20261109-231327-21-nwmvz   28 Mi
+k6m-ss-attack-flood-20261109-231327-10-7mbsh   28 Mi
+k6m-ss-attack-flood-20261109-231327-26-shlm7   28 Mi
+k6m-ss-attack-flood-20261109-231327-4-9tn67    28 Mi
+k6m-ss-attack-flood-20261109-231327-28-8cvd5   27 Mi
+k6m-ss-attack-flood-20261109-231327-20-4mtxh   27 Mi
+k6m-ss-attack-flood-20261109-231327-6-k79sq    27 Mi
+k6m-ss-attack-flood-20261109-231327-19-9djrl   27 Mi
+k6m-ss-attack-flood-20261109-231327-29-sf9pg   27 Mi
+k6m-ss-attack-flood-20261109-231327-2-44tvc    27 Mi
+k6m-ss-attack-flood-20261109-231327-17-pp7hk   27 Mi
+k6m-ss-attack-flood-20261109-231327-18-8sn5l   27 Mi
+k6m-ss-attack-flood-20261109-231327-23-kjxm6   27 Mi
+k6m-ss-attack-flood-20261109-231327-16-ldmjt   27 Mi
+k6m-ss-attack-flood-20261109-231327-11-kxqz4   27 Mi
+k6m-ss-attack-flood-20261109-231327-3-k5swb    27 Mi
+k6m-ss-attack-flood-20261109-231327-22-wbrzl   27 Mi
+k6m-ss-attack-flood-20261109-231327-30-bz9gs   27 Mi
+k6m-ss-attack-flood-20261109-231327-27-flz96   27 Mi
+k6m-ss-attack-flood-20261109-231327-8-gsl47    27 Mi
+k6m-ss-attack-flood-20261109-231327-7-mtmg6    27 Mi
+k6m-ss-attack-flood-20261109-231327-24-skjvs   27 Mi
+k6m-ss-attack-flood-20261109-231327-5-74n4q    27 Mi
+k6m-ss-attack-flood-20261109-231327-12-fv6bh   26 Mi
+k6m-ss-attack-flood-20261109-231327-31-x4z52   26 Mi
+k6m-ss-attack-flood-20261109-231327-15-h284n   26 Mi
+k6m-ss-attack-flood-20261109-231327-14-7zwts   26 Mi
+
+== 5. peak req/s per backend seen by the detector proxy ==
+backend  verdict  peak req/s
+event     attack         800
+event      legit          94
+booking    legit           8
+user       legit           5
+user      attack           0
+booking   attack           0
+other      legit           0
+other     attack           0
+
+== 6. server errors inside the services (exception = Java error type) ==
+pod                                              uri  status  exception  count
+event-service-7dbff664cb-4mnfl           /api/events     500       none     94
+event-service-7dbff664cb-4mnfl      /api/events/{id}     500       none     65
+event-service-7dbff664cb-hdgx6      /api/events/{id}     500       none     34
+event-service-7dbff664cb-hdgx6           /api/events     500       none     27
+event-service-7dbff664cb-jchwx           /api/events     500       none     21
+event-service-7dbff664cb-4mnfl    /api/events/search     500       none     15
+event-service-7dbff664cb-nd6lw           /api/events     500       none     13
+event-service-7dbff664cb-jchwx      /api/events/{id}     500       none     11
+booking-service-85df867fcc-87d26       /api/bookings     503       none      9
+event-service-7dbff664cb-jchwx    /api/events/search     500       none      6
+booking-service-85df867fcc-87d26  /api/bookings/{id}     503       none      6
+event-service-7dbff664cb-nd6lw      /api/events/{id}     500       none      3
+event-service-7dbff664cb-hdgx6    /api/events/search     500       none      3
+event-service-7dbff664cb-nd6lw    /api/events/search     500       none      2
+
+== 7. database connection pool per pod (pending = requests waiting for a connection) ==
+pod                               pool size  peak active  peak pending  longest wait  timeouts
+booking-service-85df867fcc-87d26         10            1             0        105 ms         0
+event-service-7dbff664cb-4mnfl           10           10           190       3042 ms       177
+event-service-7dbff664cb-hdgx6           10           10           190       3082 ms        88
+event-service-7dbff664cb-jchwx           10           10           190       3032 ms        59
+event-service-7dbff664cb-lp6zh           10           10            96       2367 ms         0
+event-service-7dbff664cb-nd6lw           10           10           190       3014 ms        23
+
+== 8. JVM garbage collection (gc = collector the JVM chose; heap = max heap size) ==
+pod                                             gc  heap max  total GC pause  longest pause
+event-service-7dbff664cb-nd6lw                Copy      0 Mi           2.9 s         160 ms
+event-service-7dbff664cb-hdgx6                Copy      0 Mi           2.7 s         247 ms
+event-service-7dbff664cb-jchwx                Copy      0 Mi           2.5 s          86 ms
+event-service-7dbff664cb-lp6zh                Copy    557 Mi           2.2 s          73 ms
+event-service-7dbff664cb-4mnfl                Copy      0 Mi           1.8 s          97 ms
+booking-service-85df867fcc-87d26              Copy    557 Mi           0.3 s          27 ms
+booking-service-85df867fcc-87d26  MarkSweepCompact    557 Mi           0.0 s           0 ms
+event-service-7dbff664cb-lp6zh    MarkSweepCompact    557 Mi           0.0 s           0 ms
+event-service-7dbff664cb-jchwx    MarkSweepCompact      0 Mi           0.0 s          85 ms
+event-service-7dbff664cb-nd6lw    MarkSweepCompact      0 Mi           0.0 s          69 ms
+event-service-7dbff664cb-hdgx6    MarkSweepCompact      0 Mi           0.0 s          96 ms
+event-service-7dbff664cb-4mnfl    MarkSweepCompact      0 Mi           0.0 s         102 ms
+
+== 9. readiness changes and restarts per pod (a new pod changes once: not ready -> ready) ==
+pod                               ready changes  restarts
+booking-service-85df867fcc-87d26              0         0
+event-service-7dbff664cb-4mnfl                2         0
+event-service-7dbff664cb-hdgx6                1         0
+event-service-7dbff664cb-jchwx                2         0
+event-service-7dbff664cb-lp6zh                0         0
+event-service-7dbff664cb-nd6lw                2         0
+gateway-7b5c6dc976-xtbw4                      0         0
+mysql-0                                       0         0
+user-service-64f5b89c95-lgtbw                 0         0
+
+== 10. requests handled per event-service pod (load balancing; includes ~2000 warm-up requests per pod) ==
+pod                             requests  share
+event-service-7dbff664cb-lp6zh     92548    38%
+event-service-7dbff664cb-jchwx     63626    26%
+event-service-7dbff664cb-nd6lw     45899    19%
+event-service-7dbff664cb-hdgx6     30303    12%
+event-service-7dbff664cb-4mnfl     13519     5%
+
+== 11. the whole Docker VM (all nodes, k6, monitoring and the app share it) ==
+                                    average           worst moment
+CPU busy              27% (~2.7 of 10 CPUs)  74% (~7.4 of 10 CPUs)
+memory free (lowest)         total 10.6 GiB          1.90 GiB free
