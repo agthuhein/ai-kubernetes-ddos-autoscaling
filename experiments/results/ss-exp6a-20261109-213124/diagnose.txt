@@ -1,0 +1,81 @@
+Run: experiments/results/ss-exp6a-20261109-213124/  (741 s)
+
+== 1. legit requests per endpoint and HTTP status (0 = no answer / timeout) ==
+endpoint  total
+  (no data)
+
+== 2. worst P95 latency per endpoint (k6) ==
+endpoint  worst P95
+  (no data)
+
+== 3. CPU per pod (1000m = 1 CPU; throttled = % of time the CPU limit held it back) ==
+pod                                        avg  peak  throttled
+mysql-0                                   130m  251m         0%
+k6-ss-attack-flood-20261109-213403-7qssj  120m  222m         0%
+event-service-7dbff664cb-lp6zh             73m  181m         0%
+gateway-7b5c6dc976-qx6v9                   65m  161m         0%
+user-service-64f5b89c95-lgtbw              12m  112m         0%
+k6m-ss-users-20261109-213303-3-d5wgm       11m   24m         0%
+booking-service-85df867fcc-87d26           11m   22m         0%
+k6m-ss-users-20261109-213303-2-bxbpm       11m   21m         0%
+k6m-ss-users-20261109-213303-0-n5lzw       11m   19m         0%
+k6m-ss-users-20261109-213303-4-s9plg       12m   19m         0%
+k6m-ss-users-20261109-213303-1-d8nzc       11m   19m         0%
+
+== 4. peak memory per pod ==
+pod                                         peak
+mysql-0                                   570 Mi
+event-service-7dbff664cb-lp6zh            365 Mi
+booking-service-85df867fcc-87d26          361 Mi
+k6-ss-attack-flood-20261109-213403-7qssj  131 Mi
+user-service-64f5b89c95-lgtbw              55 Mi
+k6m-ss-users-20261109-213303-0-n5lzw       26 Mi
+k6m-ss-users-20261109-213303-1-d8nzc       26 Mi
+k6m-ss-users-20261109-213303-2-bxbpm       25 Mi
+k6m-ss-users-20261109-213303-4-s9plg       25 Mi
+gateway-7b5c6dc976-qx6v9                   24 Mi
+k6m-ss-users-20261109-213303-3-d5wgm       24 Mi
+
+== 5. peak req/s per backend seen by the detector proxy ==
+backend  verdict  peak req/s
+event     attack         800
+event      legit          94
+booking    legit           8
+user       legit           5
+user      attack           0
+booking   attack           0
+other      legit           0
+other     attack           0
+
+== 6. server errors inside the services (exception = Java error type) ==
+pod  uri  status  exception  count
+  (no data)
+
+== 7. database connection pool per pod (pending = requests waiting for a connection) ==
+pod                               pool size  peak active  peak pending  longest wait  timeouts
+booking-service-85df867fcc-87d26         10            1             0          4 ms         0
+event-service-7dbff664cb-lp6zh           10            6             1        414 ms         0
+
+== 8. JVM garbage collection (gc = collector the JVM chose; heap = max heap size) ==
+pod                                             gc  heap max  total GC pause  longest pause
+event-service-7dbff664cb-lp6zh                Copy    557 Mi           0.7 s          51 ms
+booking-service-85df867fcc-87d26              Copy    557 Mi           0.1 s          18 ms
+booking-service-85df867fcc-87d26  MarkSweepCompact    557 Mi           0.0 s           0 ms
+event-service-7dbff664cb-lp6zh    MarkSweepCompact    557 Mi           0.0 s           0 ms
+
+== 9. readiness changes and restarts per pod (a new pod changes once: not ready -> ready) ==
+pod                               ready changes  restarts
+booking-service-85df867fcc-87d26              0         0
+event-service-7dbff664cb-lp6zh                0         0
+gateway-7b5c6dc976-qx6v9                      0         0
+mysql-0                                       0         0
+user-service-64f5b89c95-lgtbw                 0         0
+
+== 10. requests handled per event-service pod (load balancing; includes ~2000 warm-up requests per pod) ==
+pod                             requests  share
+event-service-7dbff664cb-lp6zh     79206   100%
+
+== 11. the whole Docker VM (all nodes, k6, monitoring and the app share it) ==
+                                    average           worst moment
+CPU busy              10% (~1.0 of 10 CPUs)  17% (~1.7 of 10 CPUs)
+memory free (lowest)         total 10.6 GiB          4.76 GiB free

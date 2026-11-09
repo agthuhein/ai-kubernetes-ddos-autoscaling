@@ -29,6 +29,15 @@
 //	NOISE_FN      chance an attack request is labelled legit (default 0)
 //	TRUST_XFF     "true" to trust a client-sent X-Forwarded-For (default false)
 //	GOMEMLIMIT    (Go runtime) soft memory limit, set below the container limit
+//	RATE_LIMIT_RPS    per-client-IP rate limit in requests/s (0 = off, default)  [Exp 6]
+//	RATE_LIMIT_BURST  how many requests a client may send at once (default 2 x RPS)
+//
+// Rate limiting (Exp 6) is the classic defence (Nginx limit_req, Cloudflare /
+// AWS WAF rate rules): it does NOT know who is an attacker - it only counts
+// requests per client IP and answers HTTP 429 above the limit. The detector
+// verdict is still recorded, only to measure who was limited:
+//
+//	proxy_ratelimited_total{backend="event",verdict="legit"|"attack"}
 package main
 
 import (
@@ -159,6 +168,63 @@ func (p *bufferPool) Put(b []byte) { p.pool.Put(&b) }
 // under attack, mostly "client gave up") would itself cost CPU and memory.
 var proxyErrors atomic.Int64
 
+// --- per-client-IP rate limiter (token bucket, Exp 6) --------------------------
+// Each client IP has a bucket that refills at `rate` tokens per second up to
+// `burst`. A request takes one token; with no token left it gets HTTP 429.
+type bucket struct {
+	tokens float64
+	last   time.Time
+}
+
+type rateLimiter struct {
+	mu      sync.Mutex
+	rate    float64
+	burst   float64
+	buckets map[string]*bucket
+}
+
+func newRateLimiter(rate, burst float64) *rateLimiter {
+	rl := &rateLimiter{rate: rate, burst: burst, buckets: map[string]*bucket{}}
+	go func() { // forget clients that have been quiet for 2 minutes
+		for range time.Tick(time.Minute) {
+			rl.mu.Lock()
+			for ip, b := range rl.buckets {
+				if time.Since(b.last) > 2*time.Minute {
+					delete(rl.buckets, ip)
+				}
+			}
+			rl.mu.Unlock()
+		}
+	}()
+	return rl
+}
+
+func (rl *rateLimiter) allow(ip string) bool {
+	now := time.Now()
+	rl.mu.Lock()
+	defer rl.mu.Unlock()
+	b, ok := rl.buckets[ip]
+	if !ok {
+		b = &bucket{tokens: rl.burst, last: now}
+		rl.buckets[ip] = b
+	}
+	b.tokens += now.Sub(b.last).Seconds() * rl.rate
+	if b.tokens > rl.burst {
+		b.tokens = rl.burst
+	}
+	b.last = now
+	if b.tokens < 1 {
+		return false
+	}
+	b.tokens--
+	return true
+}
+
+var limiter *rateLimiter // nil = rate limiting off
+
+// limited[backend][0] = legit, [1] = attack: requests answered with 429
+var limited [4][2]atomic.Int64
+
 // --- servers -------------------------------------------------------------------
 
 func metricsHandler(w http.ResponseWriter, _ *http.Request) {
@@ -172,6 +238,12 @@ func metricsHandler(w http.ResponseWriter, _ *http.Request) {
 	fmt.Fprintln(w, "# HELP proxy_upstream_errors_total Requests the proxy could not forward (client gave up, Nginx unreachable).")
 	fmt.Fprintln(w, "# TYPE proxy_upstream_errors_total counter")
 	fmt.Fprintf(w, "proxy_upstream_errors_total %d\n", proxyErrors.Load())
+	fmt.Fprintln(w, "# HELP proxy_ratelimited_total Requests answered 429 by the per-IP rate limiter (Exp 6), by backend and detector verdict.")
+	fmt.Fprintln(w, "# TYPE proxy_ratelimited_total counter")
+	for b, name := range backends {
+		fmt.Fprintf(w, "proxy_ratelimited_total{backend=%q,verdict=\"legit\"} %d\n", name, limited[b][0].Load())
+		fmt.Fprintf(w, "proxy_ratelimited_total{backend=%q,verdict=\"attack\"} %d\n", name, limited[b][1].Load())
+	}
 }
 
 func main() {
@@ -193,6 +265,14 @@ func main() {
 			log.Fatalf("bad ATTACK_CIDR %q: %v", c, err)
 		}
 		attackNets = append(attackNets, n)
+	}
+	if rps := envFloat("RATE_LIMIT_RPS"); rps > 0 {
+		burst := envFloat("RATE_LIMIT_BURST")
+		if burst <= 0 {
+			burst = 2 * rps
+		}
+		limiter = newRateLimiter(rps, burst)
+		log.Printf("ddos-proxy: per-IP rate limit %.1f req/s, burst %.0f", rps, burst)
 	}
 	log.Printf("ddos-proxy: listen=%s metrics=%s upstream=%s attack_cidrs=%v block=%v noiseFP=%.3f noiseFN=%.3f trustXFF=%v",
 		listen, metricsAddr, upstream, attackNets, blockAttack, noiseFP, noiseFN, trustXFF)
@@ -231,14 +311,21 @@ func main() {
 	// Application traffic: classify, count, (block,) forward.
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b := backendOf(r.URL.Path)
-		if applyNoise(verdict(clientIP(r))) == "attack" {
-			counters[b][1].Add(1)
-			if blockAttack {
-				http.Error(w, "forbidden", http.StatusForbidden)
-				return
-			}
-		} else {
-			counters[b][0].Add(1)
+		ip := clientIP(r)
+		v := 0 // 0 = legit, 1 = attack (detector verdict)
+		if applyNoise(verdict(ip)) == "attack" {
+			v = 1
+		}
+		counters[b][v].Add(1)
+		if v == 1 && blockAttack {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
+		// Exp 6: per-IP rate limit (applies to everyone, attacker or not)
+		if limiter != nil && !limiter.allow(ip.String()) {
+			limited[b][v].Add(1)
+			http.Error(w, "too many requests", http.StatusTooManyRequests)
+			return
 		}
 		// Drop any client-sent X-Forwarded-For; the reverse proxy then sets it
 		// to the real client IP, which Nginx uses as the client address.

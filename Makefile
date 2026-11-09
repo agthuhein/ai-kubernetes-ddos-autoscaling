@@ -13,10 +13,12 @@ EVENT_TARGET ?= 200
 ATTACK_X ?= 4
 # Exp 4: detector error rate (both false positives and false negatives)
 NOISE ?= 0.10
+# Exp 6: per-IP rate limit (req/s per client IP)
+LIMIT ?= 30
 # Calibration: which service
 SVC ?= event
 
-.PHONY: help up lab teardown verify status grafana prometheus forward \
+.PHONY: help up lab teardown verify status grafana prometheus forward exp6a exp6b \
         build deploy test down proxy-build adapter-reload metric-check \
         calibrate watch exp1 exp2 exp3 exp4 exp4-all results diagnose loadgen-clean
 
@@ -30,6 +32,7 @@ help:
 	@echo "  make exp1        - Exp 1 baseline, legit traffic only (~15 min)"
 	@echo "  make exp2        - Exp 2 naive HPA under attack (~22 min)"
 	@echo "  make exp3 / exp4 NOISE=0.10 / exp4-all  - with detector (perfect / imperfect)"
+	@echo "  make exp6a / exp6b  - per-IP rate limit (LIMIT=$(LIMIT)): concentrated / distributed flood"
 	@echo "  make results     - list finished runs"
 	@echo "  make diagnose    - explain the newest run (or RUN=experiments/results/<folder>)"
 	@echo "  make calibrate   - capacity of ONE pod (PROFILE=users for the full traffic mix)"
@@ -105,6 +108,9 @@ exp4-all:
 	$(MAKE) exp4 NOISE=0.05
 	$(MAKE) exp4 NOISE=0.10
 	$(MAKE) exp4 NOISE=0.20
+# Exp 6 (rate limiting) has its own runner too
+exp6a exp6b:
+	EVENT_TARGET=$(EVENT_TARGET) ATTACK_X=$(ATTACK_X) LIMIT=$(LIMIT) ./experiments/ss-run-ratelimit-experiment.sh $@
 calibrate:
 	./experiments/ss-calibrate.sh $(SVC)
 results:

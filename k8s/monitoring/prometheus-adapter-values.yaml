@@ -5,6 +5,8 @@
 # service; the HPA picks the service with a selector, e.g. backend: event.
 #   seatsurge_total_requests_per_second  - naive: legit + attack  (Exp 1, 2)
 #   seatsurge_legit_requests_per_second  - legit only             (Exp 3, 4, 5)
+#   seatsurge_passed_requests_per_second - passed the per-IP rate limit, i.e. all
+#                                          requests minus HTTP 429   (Exp 6)
 #
 # After editing: make adapter-reload  (the adapter reads its rules only at start).
 nodeSelector:
@@ -34,3 +36,12 @@ rules:
         matches: '^proxy_requests_total$'
         as: 'seatsurge_legit_requests_per_second'
       metricsQuery: 'sum(rate(proxy_requests_total{verdict="legit",<<.LabelMatchers>>}[30s]))'
+
+    - seriesQuery: 'proxy_requests_total{namespace!="",backend!=""}'
+      resources:
+        overrides:
+          namespace: { resource: 'namespace' }
+      name:
+        matches: '^proxy_requests_total$'
+        as: 'seatsurge_passed_requests_per_second'
+      metricsQuery: 'sum(rate(proxy_requests_total{<<.LabelMatchers>>}[30s])) - (sum(rate(proxy_ratelimited_total{<<.LabelMatchers>>}[30s])) or vector(0))'
