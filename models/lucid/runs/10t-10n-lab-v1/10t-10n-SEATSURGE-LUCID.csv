@@ -1,0 +1,2 @@
+Model,Samples,Accuracy,F1Score,Hyper-parameters,Validation Set
+SEATSURGE-LUCID,2668,0.9550,0.9523,"{'batch_size': 2048, 'dropout': None, 'kernels': 32, 'learning_rate': 0.01, 'regularization': None}",../ds/10t-10n-SEATSURGE-dataset-val.hdf5

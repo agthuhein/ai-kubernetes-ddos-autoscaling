@@ -1,0 +1,11 @@
+# Training environment for the ORIGINAL LUCID code (doriguzzi/lucid-ddos @ 960ef78).
+# Python 3.9 (TensorFlow 2.7 does not support newer Python versions).
+tensorflow==2.7.1
+keras==2.7.0
+numpy==1.23.5
+protobuf==3.20.3
+scikit-learn==1.0.2     # LUCID's grid search needs a 2021-era scikit-learn (newer versions reject it)
+scipy==1.13.1
+h5py==3.14.0
+pyshark==0.6            # imported by LUCID's parser (only its preprocessing step is used)
+lxml==6.1.3

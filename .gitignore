@@ -12,7 +12,10 @@ models/lucid/output/
 *.hdf5
 *.pcap
 *.pcapng
+*.pcap.gz
 data/
+data
+data.nosync/
 
 # Python
 __pycache__/
@@ -47,3 +50,10 @@ kubeconfig*
 Makefile_old
 *_old
 cluster/.cache/
+
+# Exp 5: skip raw k6 logs of the recordings, long training logs and watch output
+experiments/lucid-data/**/k6-*.log
+models/lucid/runs/**/training-log.txt
+watch_*
+# ...but keep the small trained LUCID models (~50 KB each)
+!models/lucid/runs/**/*.h5

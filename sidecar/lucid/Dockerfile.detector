@@ -1,0 +1,21 @@
+# LUCID live detector image (Exp 5): runs in the gateway pod next to the detector proxy.
+#   tshark (live capture, full packets) -> 11 LUCID features -> numpy CNN (public model)
+#   -> list of attack IPs on :9100/attack-ips, polled by the proxy (DETECTOR=lucid).
+# Separate from the recording image (Dockerfile = lucid-sidecar:v1), which stays unchanged.
+# Ubuntu 24.04 = tshark 4.2.2, the same version used to build the training features.
+# Model: models/lucid/runs/10t-10n-public-v1 (public data only, F1 0.996 on the test sets),
+#        copied to model-public/ by `make lucid-detector-image`.
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends tshark tcpdump python3 python3-numpy procps ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY lucid_features.py lucid_model.py lucid_live.py /app/
+# MODEL_DIR: model-public (lucid-detector:v1, default) or model-adapted (lucid-detector:v2)
+ARG MODEL_DIR=model-public
+COPY ${MODEL_DIR}/weights.npz /app/model/weights.npz
+# public datasets were captured with full packets -> capture full packets live as well
+ENV WEIGHTS=/app/model/weights.npz TIME_WINDOW=10 MAX_FLOW_LEN=10 SNAPLEN=65535 LISTEN_PORT=8080 LISTEN=:9100
+EXPOSE 9100
+CMD ["python3", "-u", "/app/lucid_live.py"]

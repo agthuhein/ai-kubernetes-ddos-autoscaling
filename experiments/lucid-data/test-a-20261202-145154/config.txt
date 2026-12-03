@@ -1,0 +1,6 @@
+recording: test-a   (LUCID training / test data, Exp 5 step 1)
+proxy: block_attack=false   hpa: naive (target 200 req/s per pod)
+legit:  ss-users.js 5 pods x (RATE=20 HOLD=480 MAXVU=200) = 100 req/s
+attack: ss-attack-flood.js 1 pod (1 IP) x 800 req/s = 800 req/s (RATE=800 RAMP=180 DURATION=300, starts 60s after legit)
+capture: tcpdump on the gateway pod, client <-> proxy port 8080, snaplen 65535
+started: Wed  2 Dec 2026 14:51:54 CET

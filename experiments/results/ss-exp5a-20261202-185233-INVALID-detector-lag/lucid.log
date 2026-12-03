@@ -1,0 +1,339 @@
+{"start":"tshark -s 65535 -n -l -i eth0 -f tcp port 8080 and host 10.244.5.32 -T fields -E separator=/t -E occurrence=f -e frame.time_epoch -e ip.src -e ip.dst -e ip.proto -e ip.len -e ip.flags -e frame.protocols -e _ws.short -e _ws.malformed -e tcp.srcport -e tcp.dstport -e tcp.len -e tcp.ack -e tcp.flags -e tcp.window_size_value -e udp.srcport -e udp.dstport -e udp.length -e icmp.type","threshold":0.5,"ip_rule":"majority","consecutive":1,"ttl":30.0}
+{"window_start":1796233968.497,"samples":126,"flagged_samples":0,"ips":{"10.244.1.25":[20,0],"10.244.5.8":[15,0],"10.244.1.26":[20,0],"10.244.1.28":[20,0],"10.244.1.27":[20,0],"10.244.1.24":[20,0],"10.244.5.9":[6,0],"10.244.5.10":[5,0]},"flagged_ips":[],"on_list":[],"process_s":0.0508}
+{"window_start":1796233978.501,"samples":124,"flagged_samples":0,"ips":{"10.244.1.26":[20,0],"10.244.5.8":[13,0],"10.244.1.28":[20,0],"10.244.5.9":[7,0],"10.244.1.27":[20,0],"10.244.1.24":[20,0],"10.244.1.25":[20,0],"10.244.5.10":[4,0]},"flagged_ips":[],"on_list":[],"process_s":0.0066}
+{"window_start":1796233988.502,"samples":126,"flagged_samples":0,"ips":{"10.244.1.26":[20,0],"10.244.5.8":[15,0],"10.244.1.28":[20,0],"10.244.1.27":[20,0],"10.244.1.25":[20,0],"10.244.1.24":[20,0],"10.244.5.9":[6,0],"10.244.5.10":[5,0]},"flagged_ips":[],"on_list":[],"process_s":0.0084}
+{"window_start":1796233998.502,"samples":118,"flagged_samples":0,"ips":{"10.244.5.8":[12,0],"10.244.1.26":[20,0],"10.244.1.28":[20,0],"10.244.1.27":[20,0],"10.244.1.24":[20,0],"10.244.1.25":[20,0],"10.244.5.10":[3,0],"10.244.5.9":[3,0]},"flagged_ips":[],"on_list":[],"process_s":0.0081}
+{"window_start":1796234008.51,"samples":128,"flagged_samples":0,"ips":{"10.244.1.28":[20,0],"10.244.5.8":[18,0],"10.244.1.27":[20,0],"10.244.5.10":[5,0],"10.244.1.25":[20,0],"10.244.1.24":[20,0],"10.244.1.26":[20,0],"10.244.5.9":[5,0]},"flagged_ips":[],"on_list":[],"process_s":0.0087}
+{"window_start":1796234018.51,"samples":120,"flagged_samples":0,"ips":{"10.244.5.8":[12,0],"10.244.1.28":[20,0],"10.244.1.27":[20,0],"10.244.1.24":[20,0],"10.244.1.25":[20,0],"10.244.1.26":[20,0],"10.244.5.10":[3,0],"10.244.5.9":[5,0]},"flagged_ips":[],"on_list":[],"process_s":0.0075}
+{"window_start":1796234028.533,"samples":104,"flagged_samples":1,"ips":{"10.244.5.8":[1,1],"10.244.1.25":[20,0],"10.244.1.26":[20,0],"10.244.1.27":[20,0],"10.244.1.28":[20,0],"10.244.1.24":[20,0],"10.244.5.9":[3,0]},"flagged_ips":["10.244.5.8"],"on_list":["10.244.5.8"],"process_s":0.012}
+{"window_start":1796234052.099,"samples":124,"flagged_samples":1,"ips":{"10.244.5.10":[6,0],"10.244.5.8":[13,1],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.5.9":[5,0]},"flagged_ips":[],"on_list":["10.244.5.8"],"process_s":0.0067}
+{"window_start":1796234062.118,"samples":123,"flagged_samples":0,"ips":{"10.244.1.30":[20,0],"10.244.5.8":[14,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.5.9":[6,0],"10.244.5.10":[3,0]},"flagged_ips":[],"on_list":[],"process_s":0.0068}
+{"window_start":1796234072.118,"samples":127,"flagged_samples":1,"ips":{"10.244.1.30":[20,0],"10.244.5.8":[15,1],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.5.10":[7,0],"10.244.5.9":[5,0]},"flagged_ips":[],"on_list":[],"process_s":0.0072}
+{"window_start":1796234082.119,"samples":118,"flagged_samples":0,"ips":{"10.244.1.30":[20,0],"10.244.5.8":[11,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.5.9":[5,0],"10.244.5.10":[2,0]},"flagged_ips":[],"on_list":[],"process_s":0.0073}
+{"window_start":1796234092.121,"samples":116,"flagged_samples":0,"ips":{"10.244.5.8":[11,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.5.10":[3,0],"10.244.5.9":[2,0]},"flagged_ips":[],"on_list":[],"process_s":0.0068}
+{"window_start":1796234102.123,"samples":116,"flagged_samples":0,"ips":{"10.244.1.29":[20,0],"10.244.5.10":[2,0],"10.244.1.33":[20,0],"10.244.5.8":[11,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.5.9":[3,0]},"flagged_ips":[],"on_list":[],"process_s":0.0083}
+{"window_start":1796234112.124,"samples":279,"flagged_samples":0,"ips":{"10.244.5.8":[16,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.5.9":[2,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.5.10":[3,0],"10.244.2.69":[158,0]},"flagged_ips":[],"on_list":[],"process_s":0.0211}
+{"window_start":1796234122.125,"samples":323,"flagged_samples":0,"ips":{"10.244.5.8":[18,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.2.69":[200,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.5.10":[3,0],"10.244.5.9":[2,0]},"flagged_ips":[],"on_list":[],"process_s":0.0156}
+{"window_start":1796234132.125,"samples":330,"flagged_samples":0,"ips":{"10.244.2.69":[200,0],"10.244.5.8":[23,0],"10.244.1.33":[20,0],"10.244.5.10":[5,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.9":[2,0]},"flagged_ips":[],"on_list":[],"process_s":0.0171}
+{"window_start":1796234142.127,"samples":333,"flagged_samples":1,"ips":{"10.244.5.8":[28,1],"10.244.2.69":[200,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.9":[2,0],"10.244.5.10":[3,0]},"flagged_ips":[],"on_list":[],"process_s":0.0154}
+{"window_start":1796234152.128,"samples":343,"flagged_samples":0,"ips":{"10.244.2.69":[200,0],"10.244.5.8":[36,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.10":[4,0],"10.244.5.9":[3,0]},"flagged_ips":[],"on_list":[],"process_s":0.0194}
+{"window_start":1796234162.128,"samples":341,"flagged_samples":0,"ips":{"10.244.2.69":[200,0],"10.244.5.8":[36,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.10":[3,0],"10.244.5.9":[2,0]},"flagged_ips":[],"on_list":[],"process_s":0.0174}
+{"window_start":1796234172.128,"samples":349,"flagged_samples":0,"ips":{"10.244.1.33":[20,0],"10.244.5.8":[42,0],"10.244.2.69":[200,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.10":[4,0],"10.244.5.9":[3,0]},"flagged_ips":[],"on_list":[],"process_s":0.0174}
+{"window_start":1796234182.129,"samples":357,"flagged_samples":0,"ips":{"10.244.1.33":[20,0],"10.244.5.9":[5,0],"10.244.5.8":[47,0],"10.244.2.69":[200,0],"10.244.1.31":[20,0],"10.244.5.10":[5,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0]},"flagged_ips":[],"on_list":[],"process_s":0.028}
+{"window_start":1796234192.129,"samples":361,"flagged_samples":0,"ips":{"10.244.2.69":[200,0],"10.244.5.8":[51,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.5.10":[5,0],"10.244.1.29":[20,0],"10.244.5.9":[5,0]},"flagged_ips":[],"on_list":[],"process_s":0.0275}
+{"window_start":1796234202.129,"samples":380,"flagged_samples":0,"ips":{"10.244.5.8":[45,0],"10.244.1.33":[20,0],"10.244.2.69":[200,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.10":[5,0],"10.244.5.9":[6,0],"10.244.5.33":[24,0]},"flagged_ips":[],"on_list":[],"process_s":0.0174}
+{"window_start":1796234212.13,"samples":418,"flagged_samples":1,"ips":{"10.244.5.10":[9,0],"10.244.1.33":[20,0],"10.244.5.33":[51,1],"10.244.2.69":[200,0],"10.244.5.8":[51,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.9":[7,0]},"flagged_ips":[],"on_list":[],"process_s":0.0304}
+{"window_start":1796234222.132,"samples":422,"flagged_samples":0,"ips":{"10.244.2.69":[200,0],"10.244.5.8":[52,0],"10.244.5.33":[53,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.5.9":[9,0],"10.244.5.10":[8,0]},"flagged_ips":[],"on_list":[],"process_s":0.055}
+{"window_start":1796234232.132,"samples":406,"flagged_samples":1,"ips":{"10.244.5.33":[44,1],"10.244.2.69":[200,0],"10.244.1.33":[20,0],"10.244.5.8":[41,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.5.10":[8,0],"10.244.5.9":[13,0]},"flagged_ips":[],"on_list":[],"process_s":0.0228}
+{"window_start":1796234242.132,"samples":442,"flagged_samples":1,"ips":{"10.244.1.31":[20,0],"10.244.5.33":[49,1],"10.244.2.69":[200,0],"10.244.5.8":[46,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.5.9":[14,0],"10.244.5.10":[9,0],"10.244.5.34":[24,0]},"flagged_ips":[],"on_list":[],"process_s":0.0293}
+{"window_start":1796234252.132,"samples":472,"flagged_samples":2,"ips":{"10.244.2.69":[200,0],"10.244.5.33":[48,2],"10.244.5.8":[43,0],"10.244.1.31":[20,0],"10.244.5.34":[58,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.5.9":[13,0],"10.244.5.10":[10,0]},"flagged_ips":[],"on_list":[],"process_s":0.0379}
+{"window_start":1796234262.133,"samples":460,"flagged_samples":1,"ips":{"10.244.2.69":[200,0],"10.244.5.34":[45,1],"10.244.5.8":[46,0],"10.244.1.31":[20,0],"10.244.5.33":[49,0],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.5.9":[10,0],"10.244.5.10":[10,0]},"flagged_ips":[],"on_list":[],"process_s":0.0313}
+{"window_start":1796234272.134,"samples":483,"flagged_samples":2,"ips":{"10.244.2.69":[200,0],"10.244.5.33":[56,1],"10.244.5.8":[51,0],"10.244.1.31":[20,0],"10.244.5.34":[50,1],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.5.10":[13,0],"10.244.5.9":[13,0]},"flagged_ips":[],"on_list":[],"process_s":0.1082}
+{"window_start":1796234282.135,"samples":704,"flagged_samples":1,"ips":{"10.244.5.34":[180,0],"10.244.2.69":[207,0],"10.244.5.8":[99,0],"10.244.5.33":[95,1],"10.244.1.30":[20,0],"10.244.1.31":[20,0],"10.244.1.32":[20,0],"10.244.1.33":[20,0],"10.244.1.29":[20,0],"10.244.5.10":[12,0],"10.244.5.9":[11,0]},"flagged_ips":[],"on_list":[],"process_s":0.1105}
+{"window_start":1796234292.135,"samples":1022,"flagged_samples":38,"ips":{"10.244.5.33":[229,0],"10.244.2.69":[337,3],"10.244.5.34":[192,32],"10.244.5.8":[137,3],"10.244.1.32":[20,0],"10.244.1.30":[20,0],"10.244.1.29":[20,0],"10.244.1.33":[20,0],"10.244.1.31":[20,0],"10.244.5.9":[13,0],"10.244.5.10":[14,0]},"flagged_ips":[],"on_list":[],"process_s":0.1338}
+{"window_start":1796234302.135,"samples":1167,"flagged_samples":139,"ips":{"10.244.5.33":[285,12],"10.244.5.34":[239,6],"10.244.2.69":[399,119],"10.244.5.8":[118,2],"10.244.5.9":[12,0],"10.244.1.29":[20,0],"10.244.5.10":[14,0],"10.244.1.32":[20,0],"10.244.1.31":[20,0],"10.244.1.30":[20,0],"10.244.1.33":[20,0]},"flagged_ips":[],"on_list":[],"process_s":0.3694}
+{"window_start":1796234312.135,"samples":1493,"flagged_samples":14,"ips":{"10.244.5.33":[396,7],"10.244.2.69":[525,0],"10.244.5.8":[142,0],"10.244.1.31":[20,0],"10.244.1.29":[20,0],"10.244.1.30":[20,0],"10.244.5.34":[303,6],"10.244.1.32":[21,0],"10.244.5.10":[13,1],"10.244.1.33":[20,0],"10.244.5.9":[13,0]},"flagged_ips":[],"on_list":[],"process_s":0.1012}
+{"window_start":1796234322.135,"samples":1575,"flagged_samples":291,"ips":{"10.244.2.69":[600,242],"10.244.5.8":[119,0],"10.244.5.33":[413,31],"10.244.5.10":[11,0],"10.244.5.34":[320,18],"10.244.1.33":[22,0],"10.244.1.32":[22,0],"10.244.1.29":[21,0],"10.244.1.30":[20,0],"10.244.1.31":[20,0],"10.244.5.9":[7,0]},"flagged_ips":[],"on_list":[],"process_s":1.2663}
+{"window_start":1796234326.432,"samples":77,"flagged_samples":19,"ips":{"10.244.2.69":[35,7],"10.244.5.33":[16,8],"10.244.5.34":[9,1],"10.244.1.31":[1,0],"10.244.1.30":[1,0],"10.244.5.8":[13,2],"10.244.1.32":[1,0],"10.244.1.33":[1,1]},"flagged_ips":["10.244.1.33"],"on_list":["10.244.1.33"],"process_s":0.1583}
+{"window_start":1796234326.459,"samples":1,"flagged_samples":0,"ips":{"10.244.5.33":[1,0]},"flagged_ips":[],"on_list":["10.244.1.33"],"process_s":0.7211}
+{"window_start":1796234326.459,"samples":41,"flagged_samples":14,"ips":{"10.244.5.33":[8,3],"10.244.2.69":[16,7],"10.244.5.34":[9,2],"10.244.5.8":[6,1],"10.244.1.30":[1,0],"10.244.1.33":[1,1]},"flagged_ips":["10.244.1.33"],"on_list":["10.244.1.33"],"process_s":0.0726}
+{"window_start":1796234326.471,"samples":43,"flagged_samples":7,"ips":{"10.244.2.69":[20,4],"10.244.5.8":[7,2],"10.244.5.33":[4,0],"10.244.5.34":[10,1],"10.244.1.29":[1,0],"10.244.1.33":[1,0]},"flagged_ips":[],"on_list":["10.244.1.33"],"process_s":0.2132}
+{"window_start":1796234326.481,"samples":99,"flagged_samples":16,"ips":{"10.244.2.69":[51,9],"10.244.5.33":[15,2],"10.244.5.34":[14,1],"10.244.5.8":[16,4],"10.244.1.29":[1,0],"10.244.1.31":[1,0],"10.244.1.32":[1,0]},"flagged_ips":[],"on_list":[],"process_s":0.1067}
+{"window_start":1796234326.505,"samples":79,"flagged_samples":23,"ips":{"10.244.5.33":[14,1],"10.244.2.69":[39,15],"10.244.5.34":[12,1],"10.244.5.8":[10,3],"10.244.1.31":[1,0],"10.244.1.29":[1,1],"10.244.1.33":[1,1],"10.244.1.32":[1,1]},"flagged_ips":["10.244.1.29","10.244.1.33","10.244.1.32"],"on_list":["10.244.1.29","10.244.1.32","10.244.1.33"],"process_s":0.1783}
+{"window_start":1796234326.514,"samples":220,"flagged_samples":58,"ips":{"10.244.5.8":[26,3],"10.244.2.69":[107,33],"10.244.5.34":[34,9],"10.244.5.33":[40,9],"10.244.1.29":[3,1],"10.244.1.32":[4,2],"10.244.1.30":[3,1],"10.244.1.33":[1,0],"10.244.1.31":[1,0],"10.244.5.10":[1,0]},"flagged_ips":[],"on_list":[],"process_s":0.0716}
+{"window_start":1796234326.572,"samples":133,"flagged_samples":34,"ips":{"10.244.2.69":[60,16],"10.244.5.8":[15,2],"10.244.5.33":[26,8],"10.244.1.29":[1,1],"10.244.5.34":[22,4],"10.244.1.32":[2,1],"10.244.1.33":[2,1],"10.244.5.10":[2,1],"10.244.1.31":[1,0],"10.244.1.30":[2,0]},"flagged_ips":["10.244.1.29"],"on_list":["10.244.1.29"],"process_s":0.1151}
+{"window_start":1796234326.607,"samples":61,"flagged_samples":19,"ips":{"10.244.5.33":[9,3],"10.244.2.69":[31,10],"10.244.5.8":[6,1],"10.244.1.30":[1,0],"10.244.1.31":[1,1],"10.244.5.10":[1,0],"10.244.5.34":[10,2],"10.244.1.29":[1,1],"10.244.1.32":[1,1]},"flagged_ips":["10.244.1.31","10.244.1.29","10.244.1.32"],"on_list":["10.244.1.29","10.244.1.31","10.244.1.32"],"process_s":0.0309}
+{"window_start":1796234326.614,"samples":66,"flagged_samples":12,"ips":{"10.244.2.69":[28,10],"10.244.5.33":[13,2],"10.244.5.10":[1,0],"10.244.5.8":[9,0],"10.244.1.30":[2,0],"10.244.5.34":[9,0],"10.244.1.33":[1,0],"10.244.1.32":[1,0],"10.244.1.31":[1,0],"10.244.1.29":[1,0]},"flagged_ips":[],"on_list":["10.244.1.29","10.244.1.31","10.244.1.32"],"process_s":0.1395}
+{"window_start":1796234326.622,"samples":63,"flagged_samples":12,"ips":{"10.244.5.33":[6,1],"10.244.2.69":[28,7],"10.244.5.34":[18,2],"10.244.1.29":[2,0],"10.244.5.8":[6,2],"10.244.1.33":[1,0],"10.244.1.31":[2,0]},"flagged_ips":[],"on_list":["10.244.1.29","10.244.1.31","10.244.1.32"],"process_s":0.0398}
+{"window_start":1796234326.632,"samples":150,"flagged_samples":47,"ips":{"10.244.2.69":[59,17],"10.244.5.8":[23,6],"10.244.5.33":[32,11],"10.244.5.34":[29,10],"10.244.1.32":[1,0],"10.244.1.30":[3,1],"10.244.1.33":[1,1],"10.244.1.29":[1,0],"10.244.1.31":[1,1]},"flagged_ips":["10.244.1.33","10.244.1.31"],"on_list":["10.244.1.31","10.244.1.33"],"process_s":1.0606}
+{"window_start":1796234326.675,"samples":75,"flagged_samples":10,"ips":{"10.244.2.69":[36,5],"10.244.5.8":[15,2],"10.244.5.33":[10,2],"10.244.5.34":[10,0],"10.244.1.33":[2,1],"10.244.1.31":[1,0],"10.244.1.32":[1,0]},"flagged_ips":[],"on_list":["10.244.1.31","10.244.1.33"],"process_s":0.2265}
+{"window_start":1796234326.701,"samples":69,"flagged_samples":16,"ips":{"10.244.5.33":[16,4],"10.244.2.69":[33,12],"10.244.5.34":[14,0],"10.244.5.8":[5,0],"10.244.1.30":[1,0]},"flagged_ips":[],"on_list":["10.244.1.31","10.244.1.33"],"process_s":0.5008}
+{"window_start":1796234326.71,"samples":73,"flagged_samples":16,"ips":{"10.244.2.69":[28,6],"10.244.5.33":[18,4],"10.244.5.8":[9,2],"10.244.5.34":[13,1],"10.244.1.29":[3,2],"10.244.1.30":[1,0],"10.244.1.31":[1,1]},"flagged_ips":["10.244.1.29","10.244.1.31"],"on_list":["10.244.1.29","10.244.1.31"],"process_s":0.3779}
+{"window_start":1796234326.723,"samples":53,"flagged_samples":11,"ips":{"10.244.5.34":[4,1],"10.244.2.69":[31,10],"10.244.5.8":[7,0],"10.244.5.33":[9,0],"10.244.1.33":[1,0],"10.244.1.30":[1,0]},"flagged_ips":[],"on_list":["10.244.1.29","10.244.1.31"],"process_s":0.1392}
+{"window_start":1796234326.73,"samples":83,"flagged_samples":29,"ips":{"10.244.2.69":[40,13],"10.244.5.33":[16,7],"10.244.1.31":[1,0],"10.244.5.34":[14,6],"10.244.5.8":[11,3],"10.244.1.32":[1,0]},"flagged_ips":[],"on_list":["10.244.1.29","10.244.1.31"],"process_s":0.5915}
+{"window_start":1796234326.755,"samples":73,"flagged_samples":20,"ips":{"10.244.5.34":[11,2],"10.244.2.69":[34,10],"10.244.5.8":[13,0],"10.244.5.33":[14,8],"10.244.1.30":[1,0]},"flagged_ips":["10.244.5.33"],"on_list":["10.244.5.33"],"process_s":0.7163}
+{"window_start":1796234326.77,"samples":59,"flagged_samples":16,"ips":{"10.244.5.33":[9,1],"10.244.5.8":[11,1],"10.244.5.34":[7,1],"10.244.2.69":[27,11],"10.244.1.29":[1,0],"10.244.1.31":[2,1],"10.244.1.33":[2,1]},"flagged_ips":[],"on_list":["10.244.5.33"],"process_s":1.6257}
+{"window_start":1796234326.779,"samples":48,"flagged_samples":7,"ips":{"10.244.2.69":[21,4],"10.244.5.33":[8,0],"10.244.5.34":[7,1],"10.244.1.33":[1,1],"10.244.5.8":[8,1],"10.244.1.31":[1,0],"10.244.5.9":[1,0],"10.244.1.32":[1,0]},"flagged_ips":["10.244.1.33"],"on_list":["10.244.1.33","10.244.5.33"],"process_s":1.5272}
+{"window_start":1796234326.8,"samples":43,"flagged_samples":11,"ips":{"10.244.5.34":[11,0],"10.244.5.8":[6,1],"10.244.1.29":[1,1],"10.244.2.69":[18,8],"10.244.5.33":[5,1],"10.244.1.30":[1,0],"10.244.1.31":[1,0]},"flagged_ips":["10.244.1.29"],"on_list":["10.244.1.29","10.244.1.33"],"process_s":1.2934}
+{"window_start":1796234326.806,"samples":60,"flagged_samples":15,"ips":{"10.244.2.69":[26,9],"10.244.5.34":[8,0],"10.244.5.33":[20,5],"10.244.5.8":[6,1]},"flagged_ips":[],"on_list":["10.244.1.29","10.244.1.33"],"process_s":2.0763}
+{"window_start":1796234326.811,"samples":62,"flagged_samples":17,"ips":{"10.244.5.33":[7,1],"10.244.2.69":[34,12],"10.244.5.8":[9,1],"10.244.5.34":[10,2],"10.244.1.32":[1,1],"10.244.1.30":[1,0]},"flagged_ips":["10.244.1.32"],"on_list":["10.244.1.29","10.244.1.32"],"process_s":1.6791}
+{"window_start":1796234326.821,"samples":53,"flagged_samples":12,"ips":{"10.244.1.29":[1,0],"10.244.5.33":[6,1],"10.244.2.69":[22,9],"10.244.5.8":[6,0],"10.244.1.32":[2,0],"10.244.1.33":[2,0],"10.244.5.34":[13,1],"10.244.1.31":[1,1]},"flagged_ips":["10.244.1.31"],"on_list":["10.244.1.31","10.244.1.32"],"process_s":1.9324}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56916)
+{"window_start":1796234326.829,"samples":62,"flagged_samples":16,"ips":{"10.244.2.69":[25,8],"10.244.5.34":[12,5],"10.244.5.8":[11,1],"10.244.5.33":[11,2],"10.244.1.31":[1,0],"10.244.1.33":[1,0],"10.244.1.32":[1,0]},"flagged_ips":[],"on_list":["10.244.1.31","10.244.1.32"],"process_s":3.3622}
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44974)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"window_start":1796234326.848,"samples":71,"flagged_samples":22,"ips":{"10.244.5.33":[12,3],"10.244.2.69":[29,9],"10.244.5.34":[17,7],"10.244.5.8":[11,3],"10.244.1.30":[1,0],"10.244.1.29":[1,0]},"flagged_ips":[],"on_list":["10.244.1.31"],"process_s":4.0337}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36336)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36344)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"window_start":1796234326.87,"samples":56,"flagged_samples":13,"ips":{"10.244.2.69":[25,7],"10.244.1.29":[2,0],"10.244.5.8":[11,2],"10.244.5.33":[10,3],"10.244.5.34":[6,0],"10.244.1.33":[2,1]},"flagged_ips":[],"on_list":[],"process_s":4.7094}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48432)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"window_start":1796234326.879,"samples":54,"flagged_samples":4,"ips":{"10.244.2.69":[26,4],"10.244.5.34":[10,0],"10.244.5.8":[8,0],"10.244.5.33":[8,0],"10.244.1.31":[1,0],"10.244.1.32":[1,0]},"flagged_ips":[],"on_list":[],"process_s":4.0629}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 38078)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"window_start":1796234326.901,"samples":49,"flagged_samples":10,"ips":{"10.244.2.69":[25,8],"10.244.5.8":[9,1],"10.244.5.33":[7,0],"10.244.5.34":[6,1],"10.244.1.30":[1,0],"10.244.1.32":[1,0]},"flagged_ips":[],"on_list":[],"process_s":4.779}
+----------------------------------------
+Exception occurred during processing of request from ('10.244.5.1', 38514)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 41248)
+Exception occurred during processing of request from ('127.0.0.1', 41238)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 41250)
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+----------------------------------------
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 186, in do_GET
+    self._send('ok\n')
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 41266)
+----------------------------------------
+Exception occurred during processing of request from ('10.244.5.1', 38530)
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+----------------------------------------Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+
+Exception occurred during processing of request from ('127.0.0.1', 41268)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 186, in do_GET
+    self._send('ok\n')
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------Traceback (most recent call last):
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+
+  File "/usr/lib/python3.12/socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/usr/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/lucid_live.py", line 171, in do_GET
+    self._send(''.join(ip + '\n' for ip in ips))
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------  File "/app/lucid_live.py", line 164, in _send
+    self.wfile.write(b)
+----------------------------------------  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+
+
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"window_start":1796234326.907,"samples":51,"flagged_samples":9,"ips":{"10.244.1.32":[1,0],"10.244.5.34":[10,0],"10.244.5.33":[5,0],"10.244.1.30":[1,1],"10.244.2.69":[23,6],"10.244.5.8":[10,2],"10.244.5.9":[1,0]},"flagged_ips":["10.244.1.30"],"on_list":["10.244.1.30"],"process_s":8.8251}

@@ -38,6 +38,21 @@
 // verdict is still recorded, only to measure who was limited:
 //
 //	proxy_ratelimited_total{backend="event",verdict="legit"|"attack"}
+//
+// LUCID (Exp 5): with DETECTOR=lucid the verdict comes from the LUCID sidecar
+// in the same pod (an AI model that judges traffic behaviour). The proxy asks it
+// for its list of attack IPs every second (GET LUCID_URL). ATTACK_CIDR is then
+// NOT used to decide - only to record the truth, so LUCID's mistakes can be
+// measured:
+//
+//	proxy_detector_requests_total{backend,verdict,truth}   verdict = LUCID, truth = IP range
+//
+//	DETECTOR        "oracle" (default: ATTACK_CIDR + noise, Exp 3/4) or "lucid" (Exp 5)
+//	LUCID_URL       attack-IP list of the sidecar (default http://127.0.0.1:9100/attack-ips)
+//	LUCID_ACTION    what happens to IPs on the list: "block" (403, default) or "limit"
+//	LUCID_LIMIT_RPS with LUCID_ACTION=limit: req/s allowed per listed IP (default 30)
+//
+// With an unreachable sidecar the list is empty (fail open: nobody is blocked).
 package main
 
 import (
@@ -79,6 +94,9 @@ func backendOf(path string) int {
 // counters[backend][0] = legit, counters[backend][1] = attack
 var counters [4][2]atomic.Int64
 
+// detectorTruth[backend][verdict][truth]: detector verdict vs. the truth (ATTACK_CIDR)
+var detectorTruth [4][2][2]atomic.Int64
+
 // --- settings ----------------------------------------------------------------
 
 var (
@@ -87,6 +105,7 @@ var (
 	trustXFF    bool
 	noiseFP     float64 // legit wrongly labelled attack (false positive)
 	noiseFN     float64 // attack wrongly labelled legit (false negative)
+	useLucid    bool    // DETECTOR=lucid (Exp 5)
 )
 
 func env(k, def string) string {
@@ -149,6 +168,57 @@ func applyNoise(v string) string {
 		return "legit"
 	}
 	return v
+}
+
+// --- LUCID attack-IP list (Exp 5) -------------------------------------------------
+// The sidecar classifies traffic every 10 s window and keeps a list of client IPs
+// it judges to be attackers. The proxy copies that list every second.
+var (
+	lucidIPs        atomic.Pointer[map[string]struct{}]
+	lucidPollErrors atomic.Int64
+	lucidLimitMode  bool
+	lucidLimiter    *rateLimiter
+	lucidLimited    [4][2]atomic.Int64 // [backend][truth]: requests limited because of LUCID (LUCID_ACTION=limit)
+)
+
+func pollLucid(u string) {
+	client := &http.Client{Timeout: 800 * time.Millisecond}
+	empty := map[string]struct{}{}
+	lucidIPs.Store(&empty)
+	for range time.Tick(time.Second) {
+		resp, err := client.Get(u)
+		if err != nil {
+			lucidPollErrors.Add(1)
+			lucidIPs.Store(&empty) // fail open: nobody blocked while the sidecar is unreachable
+			continue
+		}
+		body := make([]byte, 0, 4096)
+		buf := make([]byte, 4096)
+		for {
+			n, rerr := resp.Body.Read(buf)
+			body = append(body, buf[:n]...)
+			if rerr != nil {
+				break
+			}
+		}
+		resp.Body.Close()
+		set := map[string]struct{}{}
+		for _, line := range strings.Split(string(body), "\n") {
+			if ip := strings.TrimSpace(line); ip != "" {
+				set[ip] = struct{}{}
+			}
+		}
+		lucidIPs.Store(&set)
+	}
+}
+
+func lucidSays(ip net.IP) bool {
+	m := lucidIPs.Load()
+	if m == nil || ip == nil {
+		return false
+	}
+	_, ok := (*m)[ip.String()]
+	return ok
 }
 
 // --- memory: reuse copy buffers ----------------------------------------------
@@ -244,6 +314,33 @@ func metricsHandler(w http.ResponseWriter, _ *http.Request) {
 		fmt.Fprintf(w, "proxy_ratelimited_total{backend=%q,verdict=\"legit\"} %d\n", name, limited[b][0].Load())
 		fmt.Fprintf(w, "proxy_ratelimited_total{backend=%q,verdict=\"attack\"} %d\n", name, limited[b][1].Load())
 	}
+	fmt.Fprintln(w, "# HELP proxy_detector_requests_total Requests by detector verdict and truth (ATTACK_CIDR): measures detector mistakes.")
+	fmt.Fprintln(w, "# TYPE proxy_detector_requests_total counter")
+	vt := []string{"legit", "attack"}
+	for b, name := range backends {
+		for v := 0; v < 2; v++ {
+			for t := 0; t < 2; t++ {
+				fmt.Fprintf(w, "proxy_detector_requests_total{backend=%q,verdict=%q,truth=%q} %d\n", name, vt[v], vt[t], detectorTruth[b][v][t].Load())
+			}
+		}
+	}
+	if useLucid {
+		fmt.Fprintln(w, "# HELP proxy_lucid_attack_ips Client IPs on LUCID's attack list right now.")
+		fmt.Fprintln(w, "# TYPE proxy_lucid_attack_ips gauge")
+		n := 0
+		if m := lucidIPs.Load(); m != nil {
+			n = len(*m)
+		}
+		fmt.Fprintf(w, "proxy_lucid_attack_ips %d\n", n)
+		fmt.Fprintln(w, "# TYPE proxy_lucid_poll_errors_total counter")
+		fmt.Fprintf(w, "proxy_lucid_poll_errors_total %d\n", lucidPollErrors.Load())
+		fmt.Fprintln(w, "# HELP proxy_lucid_limited_total Requests answered 429 because the IP was on LUCID's list (LUCID_ACTION=limit), by truth.")
+		fmt.Fprintln(w, "# TYPE proxy_lucid_limited_total counter")
+		for b, name := range backends {
+			fmt.Fprintf(w, "proxy_lucid_limited_total{backend=%q,truth=\"legit\"} %d\n", name, lucidLimited[b][0].Load())
+			fmt.Fprintf(w, "proxy_lucid_limited_total{backend=%q,truth=\"attack\"} %d\n", name, lucidLimited[b][1].Load())
+		}
+	}
 }
 
 func main() {
@@ -254,6 +351,7 @@ func main() {
 	trustXFF = strings.EqualFold(env("TRUST_XFF", "false"), "true")
 	noiseFP = envFloat("NOISE_FP")
 	noiseFN = envFloat("NOISE_FN")
+	useLucid = strings.EqualFold(env("DETECTOR", "oracle"), "lucid")
 
 	for _, c := range strings.Split(env("ATTACK_CIDR", ""), ",") {
 		c = strings.TrimSpace(c)
@@ -273,6 +371,20 @@ func main() {
 		}
 		limiter = newRateLimiter(rps, burst)
 		log.Printf("ddos-proxy: per-IP rate limit %.1f req/s, burst %.0f", rps, burst)
+	}
+	if useLucid {
+		u := env("LUCID_URL", "http://127.0.0.1:9100/attack-ips")
+		lucidLimitMode = strings.EqualFold(env("LUCID_ACTION", "block"), "limit")
+		if lucidLimitMode {
+			r := envFloat("LUCID_LIMIT_RPS")
+			if r <= 0 {
+				r = 30
+			}
+			lucidLimiter = newRateLimiter(r, 2*r)
+		}
+		go pollLucid(u)
+		log.Printf("ddos-proxy: DETECTOR=lucid list=%s action=%s (ATTACK_CIDR used only as truth)",
+			u, map[bool]string{true: "limit", false: "block"}[lucidLimitMode])
 	}
 	log.Printf("ddos-proxy: listen=%s metrics=%s upstream=%s attack_cidrs=%v block=%v noiseFP=%.3f noiseFN=%.3f trustXFF=%v",
 		listen, metricsAddr, upstream, attackNets, blockAttack, noiseFP, noiseFN, trustXFF)
@@ -312,12 +424,27 @@ func main() {
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b := backendOf(r.URL.Path)
 		ip := clientIP(r)
+		truth := 0 // what the IP range says (lab ground truth)
+		if verdict(ip) == "attack" {
+			truth = 1
+		}
 		v := 0 // 0 = legit, 1 = attack (detector verdict)
-		if applyNoise(verdict(ip)) == "attack" {
+		if useLucid {
+			if lucidSays(ip) { // Exp 5: LUCID decides, the IP range is only the truth
+				v = 1
+			}
+		} else if applyNoise(verdict(ip)) == "attack" {
 			v = 1
 		}
 		counters[b][v].Add(1)
-		if v == 1 && blockAttack {
+		detectorTruth[b][v][truth].Add(1)
+		if v == 1 && useLucid && lucidLimitMode { // softer action: limit instead of block
+			if !lucidLimiter.allow(ip.String()) {
+				lucidLimited[b][truth].Add(1)
+				http.Error(w, "too many requests", http.StatusTooManyRequests)
+				return
+			}
+		} else if v == 1 && blockAttack {
 			http.Error(w, "forbidden", http.StatusForbidden)
 			return
 		}

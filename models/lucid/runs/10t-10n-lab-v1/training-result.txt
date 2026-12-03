@@ -1,0 +1,3 @@
+Best parameters:  {'batch_size': 2048, 'dropout': None, 'kernels': 32, 'learning_rate': 0.01, 'regularization': None}
+Best model path:  ./output/10t-10n-SEATSURGE-LUCID
+F1 Score of the best model on the validation set:  0.9523431294678316

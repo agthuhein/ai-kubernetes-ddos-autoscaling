@@ -1,0 +1,9 @@
+experiment: SeatSurge Exp 5a - LUCID (public model) blocks, concentrated flood (keep-alive)
+target: event-service pods
+hpa: legit (= not blocked by LUCID)   target: 200 req/s per pod
+detector: LUCID sidecar lucid-detector:v1 (model 10t-10n-public-v1), action block (403)
+lucid: THRESHOLD=0.5 IP_RULE=majority CONSECUTIVE=1 BLOCK_TTL=30 TIME_WINDOW=10 MAX_FLOW_LEN=10 SNAPLEN=65535 CAPTURE=ring WORKERS=3
+truth (only for counting mistakes): attack range 10.244.2.0/24   legit range 10.244.1.0/24
+legit:  ss-users.js 5 pods x (RATE=20 HOLD=720 MAXVU=200) = 100 req/s
+attack: ss-attack-flood.js 1 pod x 800 req/s = 800 req/s (RATE=800 RAMP=180 DURATION=300, starts 60s after legit)
+started: Wed  2 Dec 2026 20:26:02 CET
