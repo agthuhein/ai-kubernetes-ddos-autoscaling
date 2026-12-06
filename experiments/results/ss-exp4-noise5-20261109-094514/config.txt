@@ -1,6 +1,0 @@
-experiment: SeatSurge Exp 4 - Imperfect detector (error rate 0.05)
-target: event-service pods
-hpa: legit   target: 200 req/s per pod   block_attack: true   noise_fp: 0.05   noise_fn: 0.05
-legit:  ss-users.js RATE=100 HOLD=720
-attack: ss-attack-flood.js RATE=800 RAMP=180 DURATION=300 (starts 60s after legit)
-started: Mon Nov  9 09:45:14 CET 2026

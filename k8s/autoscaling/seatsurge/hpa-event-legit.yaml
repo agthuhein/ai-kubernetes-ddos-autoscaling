@@ -1,4 +1,4 @@
-# HPA for event-service. Exp 3, 4, 5: scales on LEGIT requests to event-service only
+# HPA for event-service. Exp 4, 5, 6: scales on LEGIT requests to event-service only
 #
 # The metric is measured by the detector proxy in the gateway pod and served
 # by prometheus-adapter as an EXTERNAL metric (selector backend: event).

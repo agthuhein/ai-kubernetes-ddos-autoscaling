@@ -1,25 +1,28 @@
 #!/usr/bin/env bash
-# SeatSurge Exp 5 - LUCID (AI detector) in front of the HPA, LIVE.
-# (Exp 1: ss-run-experiment.sh, Exp 2-4: ss-run-attack-experiment.sh,
-#  Exp 6: ss-run-ratelimit-experiment.sh - all unchanged.)
+# SeatSurge Exp 4, 5, 6 - LUCID (AI detector) in front of the HPA, LIVE.
+# (Exp 1: ss-run-experiment.sh, Exp 2: ss-run-attack-experiment.sh,
+#  Exp 3: ss-run-ratelimit-experiment.sh.)
 #
-#   experiments/ss-run-lucid-experiment.sh exp5a   (make exp5a)  concentrated flood, 1 IP, keep-alive   (= Exp 6a traffic)
-#   experiments/ss-run-lucid-experiment.sh exp5b   (make exp5b)  distributed flood, 32 IPs, keep-alive (= Exp 6b traffic)
-#   experiments/ss-run-lucid-experiment.sh exp5c   (make exp5c)  concentrated flood, 1 IP, LOIC-like (new connection per request)
-#   experiments/ss-run-lucid-experiment.sh exp5d   (make exp5d)  distributed flood, 32 IPs, LOIC-like
-#   experiments/ss-run-lucid-experiment.sh exp5s   (make exp5s)  NO attack: legitimate surge (Exp 1 profile,
-#        100 -> 600 req/s in 120 s, hold 180 s, down in 60 s) from LEGIT_PODS IPs - does LUCID block real users?
+#   experiments/ss-run-lucid-experiment.sh exp4a  (make exp4a)  PUBLIC model,  concentrated flood, 1 IP   (= Exp 3a traffic)
+#   experiments/ss-run-lucid-experiment.sh exp4b  (make exp4b)  PUBLIC model,  distributed flood, 32 IPs (= Exp 3b traffic)
+#   experiments/ss-run-lucid-experiment.sh exp5a  (make exp5a)  ADAPTED model, concentrated flood, 1 IP
+#   experiments/ss-run-lucid-experiment.sh exp5b  (make exp5b)  ADAPTED model, distributed flood, 32 IPs
+#   experiments/ss-run-lucid-experiment.sh exp6   (make exp6)   ADAPTED model, NO attack: legitimate surge
+#        (Exp 1 profile, 100 -> 600 req/s in 120 s, hold 180 s, down in 60 s) from LEGIT_PODS IPs
+#        - does LUCID block real users?
+# The flood is keep-alive HTTP (ss-attack-flood.js), as in Exp 2 and 3.
 #
 # The defence: the LUCID detector runs as a sidecar in the gateway pod
-# (image lucid-detector:v1, public model 10t-10n-public-v1, unchanged). Every
+# (Exp 4: lucid-detector:v1, public model 10t-10n-public-v1; Exp 5/6:
+# lucid-detector:v2, adapted model 10t-10n-adapted-v1). Every
 # 10 s it scores each connection; an IP whose connections are mostly flagged goes
 # on its attack-IP list for BLOCK_TTL s. The proxy (DETECTOR=lucid) asks for the
 # list every second and blocks those IPs (403). LUCID never sees the attacker IP
 # range; the proxy uses it only as the truth, to count LUCID's mistakes.
 # The HPA scales on what LUCID calls legit (seatsurge_legit_requests_per_second,
-# as in Exp 3/4), i.e. on what is not blocked.
+# i.e. on what is not blocked.
 #
-# Same timeline and same total traffic as Exp 2-4 and 6:
+# Same timeline and same total traffic as Exp 2 and 3:
 #   legit : LEGIT_PODS pods (IPs), together T/2 = 100 req/s, 12 min
 #   attack: starts at 60 s, 0 -> ATTACK_X*T = 800 req/s over 3 min, holds 2 min
 #
@@ -33,8 +36,8 @@
 #      LIMIT_RPS=10  (ACTION=limit)
 #      RECHECK=true  "block, then check again": blocked traffic does not renew a block; after
 #                    BLOCK_TTL the IP is judged again on fresh traffic (results: ...-recheck)
-#      MODEL=public (default: lucid-detector:v1, public data only) | adapted (lucid-detector:v2, public + lab data)
-# Needs: make lucid-detector-image  (MODEL=adapted: make lucid-adapted-image)
+# The model follows from the experiment: Exp 4 = public, Exp 5 and 6 = adapted.
+# Needs: make lucid-detector-image (Exp 4)  /  make lucid-adapted-image (Exp 5, 6)
 # LAB USE ONLY: all traffic stays inside the local kind cluster.
 set -euo pipefail
 
@@ -57,12 +60,12 @@ case "$ACTION" in block|limit) ;; *) echo "ACTION must be block or limit" >&2; e
 NS=seatsurge
 DEP=event-service
 GW=gateway
-MODEL="${MODEL:-public}"
-case "$MODEL" in
-  public)  IMG=lucid-detector:v1; MODEL_RUN=10t-10n-public-v1;  SUFFIX="" ;;
-  adapted) IMG=lucid-detector:v2; MODEL_RUN=10t-10n-adapted-v1; SUFFIX="-adapted" ;;
-  *) echo "MODEL must be public or adapted" >&2; exit 1 ;;
+case "$EXP" in
+  exp4a|exp4b)       MODEL=public;  IMG=lucid-detector:v1; MODEL_RUN=10t-10n-public-v1 ;;
+  exp5a|exp5b|exp6)  MODEL=adapted; IMG=lucid-detector:v2; MODEL_RUN=10t-10n-adapted-v1 ;;
+  *) echo "usage: $0 exp4a|exp4b|exp5a|exp5b|exp6" >&2; exit 1 ;;
 esac
+SUFFIX=""
 [ "$RECHECK" = true ] && SUFFIX="${SUFFIX}-recheck"
 [ "$ACTION" = limit ] && SUFFIX="${SUFFIX}-limit${LIMIT_RPS}"
 if [ "$ACTION" = limit ]; then ACTION_DESC="limit to $LIMIT_RPS req/s per listed IP (429)"; else ACTION_DESC="block (403)"; fi
@@ -74,15 +77,9 @@ LEGIT_TOTAL=$(( T / 2 ))
 LEGIT_PER_POD=$(( LEGIT_TOTAL / LEGIT_PODS ))
 ATTACK_TOTAL=$(( T * ATTACK_X ))
 case "$EXP" in
-  exp5a|exp5c) SHAPE=concentrated ;;
-  exp5b|exp5d) SHAPE=distributed ;;
-  exp5s)       SHAPE=none ;;
-  *) die "usage: $0 exp5a|exp5b|exp5c|exp5d|exp5s" ;;
-esac
-case "$EXP" in
-  exp5a|exp5b) ATTACK_SCRIPT=ss-attack-flood.js;         STYLE="keep-alive" ;;
-  exp5c|exp5d) ATTACK_SCRIPT=ss-attack-flood-noreuse.js; STYLE="LOIC-like, new connection per request" ;;
-  exp5s)       ATTACK_SCRIPT=none;                       STYLE="no attack" ;;
+  exp4a|exp5a) SHAPE=concentrated; ATTACK_SCRIPT=ss-attack-flood.js; STYLE="keep-alive" ;;
+  exp4b|exp5b) SHAPE=distributed;  ATTACK_SCRIPT=ss-attack-flood.js; STYLE="keep-alive" ;;
+  exp6)        SHAPE=none;         ATTACK_SCRIPT=none;               STYLE="no attack" ;;
 esac
 if [ "$SHAPE" = concentrated ]; then
   ATTACK_PER_POD=$ATTACK_TOTAL; ATTACK_DESC="1 pod x $ATTACK_TOTAL req/s"
@@ -98,7 +95,7 @@ LEGIT_ARGS="RATE=$LEGIT_PER_POD HOLD=720 MAXVU=200"
 if [ "$SHAPE" = none ]; then
   # legitimate surge, same total profile as Exp 1: 100 -> 600 req/s (T/2 -> 3T), now from LEGIT_PODS IPs
   SURGE_BASE=$(( T / 2 / LEGIT_PODS )); SURGE_PEAK=$(( T * 3 / LEGIT_PODS ))
-  TITLE="Exp 5s - LUCID ($MODEL_DESC), legitimate traffic surge, NO attack"
+  TITLE="Exp 6 - LUCID ($MODEL_DESC), legitimate traffic surge, NO attack"
   LEGIT_ARGS="BASE=$SURGE_BASE RATE=$SURGE_PEAK RAMP_UP=120 HOLD=180 RAMP_DOWN=60 MAXVU=200"
   LEGIT_DESC="surge $(( SURGE_BASE * LEGIT_PODS )) -> $(( SURGE_PEAK * LEGIT_PODS )) req/s"
 else
@@ -136,7 +133,7 @@ log "$TITLE  ->  results in $OUT"
 # --------------------------------------------------------------------------
 APP_NODE=$(kubectl get nodes -l testbed/role=app -o jsonpath='{.items[0].metadata.name}')
 docker exec "$APP_NODE" crictl images 2>/dev/null | grep 'lucid-detector' | grep -q "${IMG#*:}" \
-  || die "LUCID detector image $IMG not in the cluster. Run: make lucid-detector-image (adapted: make lucid-adapted-image)"
+  || die "LUCID detector image $IMG not in the cluster. Run: make lucid-detector-image (Exp 4) or make lucid-adapted-image (Exp 5, 6)"
 for i in $(seq 1 36); do
   kubectl get --raw "/apis/external.metrics.k8s.io/v1beta1" 2>/dev/null \
     | grep -q seatsurge_legit_requests_per_second && break

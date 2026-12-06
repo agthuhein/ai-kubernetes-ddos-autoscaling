@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# SeatSurge Exp 5 (LUCID) - step 1: RECORD labelled traffic for training and testing.
-# (Exp 1-6 runners are unchanged; this script only records, it measures nothing.)
+# SeatSurge LUCID data - RECORD labelled traffic for training and testing
+# (used to adapt the model for Exp 5; this script only records, it measures nothing).
 #
-#   experiments/ss-lucid-record.sh <scenario>        (make exp5-record SCEN=<scenario>)
+#   experiments/ss-lucid-record.sh <scenario>        (make lucid-record SCEN=<scenario>)
 #
 # Scenarios (all: legit = LEGIT_PODS IPs, together 100 req/s, 8 min;
 #            attack = from 60 s, 0 -> 800 req/s over 3 min, holds 2 min):
@@ -89,7 +89,7 @@ cidr() { kubectl get nodes -l "testbed/role=$1" -o jsonpath='{.items[0].spec.pod
 ATTACK_CIDR=$(cidr attack-load); LEGIT_CIDR=$(cidr legit-load); APP_CIDR=$(cidr app)
 
 cat > "$OUT/config.txt" <<CFG
-recording: $SCEN   (LUCID training / test data, Exp 5 step 1)
+recording: $SCEN   (LUCID training / test data)
 proxy: block_attack=$BLOCK   hpa: $HPA (target $T req/s per pod)
 legit:  ss-users.js $LEGIT_PODS pods x ($LEGIT_ARGS) = $LEGIT_TOTAL req/s
 attack: $ATTACK_SCRIPT $ATTACK_DESC = $ATTACK_TOTAL req/s ($ATTACK_ARGS, starts ${ATTACK_DELAY}s after legit)
@@ -149,7 +149,7 @@ done
 echo "capture running"
 
 # --------------------------------------------------------------------------
-# 4. Traffic (same shape as Exp 6, shorter legit tail)
+# 4. Traffic (same shape as Exp 3, shorter legit tail)
 # --------------------------------------------------------------------------
 job_done() {
   local c

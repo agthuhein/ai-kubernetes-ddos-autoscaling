@@ -1,4 +1,4 @@
-"""LUCID live detector (Exp 5) - runs as a sidecar in the gateway pod.
+"""LUCID live detector (Exp 4-6) - runs as a sidecar in the gateway pod.
 
   packets (tshark, live) -> LUCID features per flow and 10 s window (lucid_features.py)
   -> LUCID CNN (lucid_model.py, numpy) -> score per flow -> per client IP decision

@@ -1,5 +1,0 @@
-experiment: Exp 3 - Perfect detector (block attack, scale on legit)
-hpa: legit   block_attack: true   noise_fp: 0   noise_fn: 0
-legit:  RATE=30 DURATION=12m
-attack: RATE=600 DURATION=5m RAMP=180 (starts 60s after legit)
-started: Wed Oct 28 13:00:07 CET 2026

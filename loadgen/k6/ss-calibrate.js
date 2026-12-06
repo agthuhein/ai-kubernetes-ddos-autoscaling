@@ -9,7 +9,7 @@
 //
 // Environment (all optional):
 //   PROFILE  browse | users      browse = event-service reads only,
-//                                users  = the full Exp 1-4 mix (ss-users.js)
+//                                users  = the full experiment mix (ss-users.js)
 //   LEVELS   20,40,80,...,400    req/s steps
 //   STEP     45                  seconds per step
 //   WARMUP   30                  seconds of warm-up at the first level (JVM JIT)
@@ -116,7 +116,7 @@ function browse() {
   check(res, { 'status 200': (r) => r.status === 200 });
 }
 
-// users = the SAME mix as Exp 1-4 (loadgen/k6/ss-users.js): browsing plus
+// users = the SAME mix as all experiments (loadgen/k6/ss-users.js): browsing plus
 // login (once per VU), "my account" and buy + cancel a ticket. Use this to
 // calibrate the HPA target for the traffic the experiments really send.
 const PASSWORD = 'SeatSurge#2026';

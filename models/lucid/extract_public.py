@@ -1,4 +1,4 @@
-"""Extract LUCID samples from the PUBLIC datasets used in the LUCID paper (Exp 5).
+"""Extract LUCID samples from the PUBLIC datasets used in the LUCID paper (public model, Exp 4).
 
 Output = the same .data file LUCID's own parser writes in its first step
 (lucid_dataset_parser.py --dataset_type ... --dataset_folder ...): a pickled list of

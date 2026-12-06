@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exp 5: what the LIVE LUCID detector decided, from its own log (one JSON line per 10 s window).
+"""Exp 4-6: what the LIVE LUCID detector decided, from its own log (one JSON line per 10 s window).
 
 usage: ss-lucid-live-summary.py <lucid.log> <ATTACK_CIDR> <LEGIT_CIDR> <attack_start_epoch> <attack_end_epoch>
 Prints a short markdown block for summary.md: samples flagged, attacker / legit IPs on the

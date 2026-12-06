@@ -51,7 +51,7 @@ Makefile_old
 *_old
 cluster/.cache/
 
-# Exp 5: skip raw k6 logs of the recordings, long training logs and watch output
+# LUCID: skip raw k6 logs of the recordings, long training logs and watch output
 experiments/lucid-data/**/k6-*.log
 models/lucid/runs/**/training-log.txt
 watch_*

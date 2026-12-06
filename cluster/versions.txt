@@ -1,4 +1,4 @@
-# Testbed versions, recorded 2026-12-03T15:48:58Z
+# Testbed versions, recorded 2026-12-06T10:28:15Z
 kind:       kind v0.33.0 go1.27.0 darwin/arm64
 kubectl:    v1.35.1
 server:     v1.37.0
@@ -6,6 +6,6 @@ helm:       v4.1.3+gc94d381
 docker:     10 CPUs, 11 GB
 
 NAME          	NAMESPACE  	REVISION	UPDATED                             	STATUS  	CHART                       	APP VERSION
-adapter       	monitoring 	1       	2026-12-03 16:48:23.730801 +0100 CET	deployed	prometheus-adapter-5.3.0    	v0.12.0    
-kps           	monitoring 	1       	2026-12-03 16:47:32.480723 +0100 CET	deployed	kube-prometheus-stack-92.3.0	v0.94.1    
-metrics-server	kube-system	1       	2026-12-03 16:47:08.014254 +0100 CET	deployed	metrics-server-3.14.0       	0.9.0      
+adapter       	monitoring 	1       	2026-12-06 11:27:40.783124 +0100 CET	deployed	prometheus-adapter-5.3.0    	v0.12.0    
+kps           	monitoring 	1       	2026-12-06 11:26:45.342648 +0100 CET	deployed	kube-prometheus-stack-92.3.0	v0.94.1    
+metrics-server	kube-system	1       	2026-12-06 11:26:20.119859 +0100 CET	deployed	metrics-server-3.14.0       	0.9.0      

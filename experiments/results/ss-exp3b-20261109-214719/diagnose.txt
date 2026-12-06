@@ -1,0 +1,176 @@
+Run: experiments/results/ss-exp3b-20261109-214719/  (737 s)
+
+== 1. legit requests per endpoint and HTTP status (0 = no answer / timeout) ==
+endpoint  total
+  (no data)
+
+== 2. worst P95 latency per endpoint (k6) ==
+endpoint  worst P95
+  (no data)
+
+== 3. CPU per pod (1000m = 1 CPU; throttled = % of time the CPU limit held it back) ==
+pod                                            avg   peak  throttled
+mysql-0                                       459m  1441m         1%
+event-service-7dbff664cb-dxhpr                221m   741m         9%
+event-service-7dbff664cb-s49gv                252m   642m        13%
+event-service-7dbff664cb-2mt8x                179m   626m         7%
+event-service-7dbff664cb-q5hkb                175m   616m         4%
+gateway-7b5c6dc976-22nkj                      128m   387m         0%
+event-service-7dbff664cb-lp6zh                100m   244m         0%
+user-service-64f5b89c95-lgtbw                  12m    97m         0%
+k6m-ss-attack-flood-20261109-214957-0-sb6tc    12m    19m         0%
+booking-service-85df867fcc-87d26               11m    19m         0%
+k6m-ss-attack-flood-20261109-214957-26-7rbtz   11m    19m         0%
+k6m-ss-attack-flood-20261109-214957-4-jcn8b    11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-14-5nstd   12m    18m         0%
+k6m-ss-attack-flood-20261109-214957-6-ghxhq    11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-15-xzm74   11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-9-2hhmh    11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-23-fdgc9   11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-30-jvq2z   11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-10-v2n5t   11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-13-ln6ld   11m    18m         0%
+k6m-ss-attack-flood-20261109-214957-7-ddx4d    11m    18m         0%
+k6m-ss-users-20261109-214856-3-fjj4f           12m    18m         0%
+k6m-ss-users-20261109-214856-4-cstpd           12m    17m         0%
+k6m-ss-users-20261109-214856-2-q6pd9           12m    17m         0%
+k6m-ss-attack-flood-20261109-214957-27-lfqpp   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-5-wtd2p    11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-24-ctm52   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-17-bl28m   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-20-lf8xj   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-18-hjl77   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-3-sf84g    11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-16-8f8rm   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-19-2r9b8   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-12-2zw9f   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-21-6x754   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-25-td94v   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-8-gf6rb    11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-11-pp8vw   11m    17m         0%
+k6m-ss-attack-flood-20261109-214957-1-t5zcw    10m    17m         0%
+k6m-ss-users-20261109-214856-1-8mgbr           11m    17m         0%
+k6m-ss-users-20261109-214856-0-qj58x           11m    16m         0%
+k6m-ss-attack-flood-20261109-214957-22-mltc6   11m    16m         0%
+k6m-ss-attack-flood-20261109-214957-28-fv2pz   10m    16m         0%
+k6m-ss-attack-flood-20261109-214957-31-h2h4x   10m    16m         0%
+k6m-ss-attack-flood-20261109-214957-29-kxvv2   10m    16m         0%
+k6m-ss-attack-flood-20261109-214957-2-6zscj    10m    16m         0%
+k6m-ss-users-20261109-214730-3-n42cp            6m     6m          -
+k6m-ss-users-20261109-214730-4-v57pf            5m     5m          -
+k6m-ss-users-20261109-214730-2-xnq4j            4m     4m          -
+k6m-ss-users-20261109-214730-0-8kr84            4m     4m          -
+k6m-ss-users-20261109-214730-1-nqjvm            4m     4m          -
+
+== 4. peak memory per pod ==
+pod                                             peak
+mysql-0                                       605 Mi
+event-service-7dbff664cb-q5hkb                371 Mi
+event-service-7dbff664cb-lp6zh                365 Mi
+booking-service-85df867fcc-87d26              361 Mi
+event-service-7dbff664cb-dxhpr                345 Mi
+event-service-7dbff664cb-2mt8x                331 Mi
+event-service-7dbff664cb-s49gv                330 Mi
+gateway-7b5c6dc976-22nkj                       73 Mi
+user-service-64f5b89c95-lgtbw                  71 Mi
+k6m-ss-users-20261109-214856-4-cstpd           37 Mi
+k6m-ss-users-20261109-214856-2-q6pd9           34 Mi
+k6m-ss-attack-flood-20261109-214957-29-kxvv2   31 Mi
+k6m-ss-attack-flood-20261109-214957-19-2r9b8   31 Mi
+k6m-ss-attack-flood-20261109-214957-28-fv2pz   31 Mi
+k6m-ss-attack-flood-20261109-214957-21-6x754   29 Mi
+k6m-ss-attack-flood-20261109-214957-24-ctm52   29 Mi
+k6m-ss-users-20261109-214856-3-fjj4f           29 Mi
+k6m-ss-users-20261109-214856-0-qj58x           29 Mi
+k6m-ss-attack-flood-20261109-214957-1-t5zcw    29 Mi
+k6m-ss-attack-flood-20261109-214957-26-7rbtz   29 Mi
+k6m-ss-attack-flood-20261109-214957-31-h2h4x   28 Mi
+k6m-ss-attack-flood-20261109-214957-22-mltc6   28 Mi
+k6m-ss-attack-flood-20261109-214957-17-bl28m   28 Mi
+k6m-ss-attack-flood-20261109-214957-2-6zscj    28 Mi
+k6m-ss-attack-flood-20261109-214957-10-v2n5t   27 Mi
+k6m-ss-attack-flood-20261109-214957-14-5nstd   27 Mi
+k6m-ss-attack-flood-20261109-214957-8-gf6rb    27 Mi
+k6m-ss-attack-flood-20261109-214957-20-lf8xj   27 Mi
+k6m-ss-attack-flood-20261109-214957-13-ln6ld   27 Mi
+k6m-ss-attack-flood-20261109-214957-15-xzm74   27 Mi
+k6m-ss-attack-flood-20261109-214957-4-jcn8b    27 Mi
+k6m-ss-attack-flood-20261109-214957-12-2zw9f   27 Mi
+k6m-ss-attack-flood-20261109-214957-16-8f8rm   27 Mi
+k6m-ss-attack-flood-20261109-214957-0-sb6tc    27 Mi
+k6m-ss-attack-flood-20261109-214957-25-td94v   27 Mi
+k6m-ss-attack-flood-20261109-214957-11-pp8vw   27 Mi
+k6m-ss-attack-flood-20261109-214957-30-jvq2z   27 Mi
+k6m-ss-attack-flood-20261109-214957-9-2hhmh    27 Mi
+k6m-ss-attack-flood-20261109-214957-27-lfqpp   27 Mi
+k6m-ss-attack-flood-20261109-214957-18-hjl77   26 Mi
+k6m-ss-attack-flood-20261109-214957-6-ghxhq    26 Mi
+k6m-ss-attack-flood-20261109-214957-3-sf84g    26 Mi
+k6m-ss-attack-flood-20261109-214957-5-wtd2p    26 Mi
+k6m-ss-attack-flood-20261109-214957-23-fdgc9   26 Mi
+k6m-ss-attack-flood-20261109-214957-7-ddx4d    26 Mi
+k6m-ss-users-20261109-214856-1-8mgbr           26 Mi
+
+== 5. peak req/s per backend seen by the detector proxy ==
+backend  verdict  peak req/s
+event     attack         800
+event      legit          94
+booking    legit           7
+user       legit           5
+user      attack           0
+booking   attack           0
+other      legit           0
+other     attack           0
+
+== 6. server errors inside the services (exception = Java error type) ==
+pod  uri  status  exception  count
+  (no data)
+
+== 7. database connection pool per pod (pending = requests waiting for a connection) ==
+pod                               pool size  peak active  peak pending  longest wait  timeouts
+booking-service-85df867fcc-87d26         10            1             0         56 ms         0
+event-service-7dbff664cb-2mt8x           10           10             2        190 ms         0
+event-service-7dbff664cb-dxhpr           10            2             0        304 ms         0
+event-service-7dbff664cb-lp6zh           10           10             8         73 ms         0
+event-service-7dbff664cb-q5hkb           10           10             6         91 ms         0
+event-service-7dbff664cb-s49gv           10            1             0         94 ms         0
+
+== 8. JVM garbage collection (gc = collector the JVM chose; heap = max heap size) ==
+pod                                             gc  heap max  total GC pause  longest pause
+event-service-7dbff664cb-q5hkb                Copy      0 Mi           0.9 s          22 ms
+event-service-7dbff664cb-lp6zh                Copy    557 Mi           0.8 s          13 ms
+event-service-7dbff664cb-2mt8x                Copy      0 Mi           0.8 s          32 ms
+event-service-7dbff664cb-dxhpr                Copy      0 Mi           0.6 s          26 ms
+event-service-7dbff664cb-s49gv                Copy      0 Mi           0.5 s          57 ms
+booking-service-85df867fcc-87d26              Copy    557 Mi           0.3 s          55 ms
+booking-service-85df867fcc-87d26  MarkSweepCompact    557 Mi           0.0 s           0 ms
+event-service-7dbff664cb-lp6zh    MarkSweepCompact    557 Mi           0.0 s           0 ms
+event-service-7dbff664cb-q5hkb    MarkSweepCompact      0 Mi           0.0 s         106 ms
+event-service-7dbff664cb-2mt8x    MarkSweepCompact      0 Mi           0.0 s          69 ms
+event-service-7dbff664cb-dxhpr    MarkSweepCompact      0 Mi           0.0 s         106 ms
+event-service-7dbff664cb-s49gv    MarkSweepCompact      0 Mi           0.0 s          76 ms
+
+== 9. readiness changes and restarts per pod (a new pod changes once: not ready -> ready) ==
+pod                               ready changes  restarts
+booking-service-85df867fcc-87d26              0         0
+event-service-7dbff664cb-2mt8x                1         0
+event-service-7dbff664cb-dxhpr                1         0
+event-service-7dbff664cb-lp6zh                0         0
+event-service-7dbff664cb-q5hkb                1         0
+event-service-7dbff664cb-s49gv                1         0
+gateway-7b5c6dc976-22nkj                      0         0
+mysql-0                                       0         0
+user-service-64f5b89c95-lgtbw                 0         0
+
+== 10. requests handled per event-service pod (load balancing; includes ~2000 warm-up requests per pod) ==
+pod                             requests  share
+event-service-7dbff664cb-lp6zh     93090    38%
+event-service-7dbff664cb-q5hkb     63408    26%
+event-service-7dbff664cb-2mt8x     43521    18%
+event-service-7dbff664cb-dxhpr     30087    12%
+event-service-7dbff664cb-s49gv     16726     7%
+
+== 11. the whole Docker VM (all nodes, k6, monitoring and the app share it) ==
+                                    average           worst moment
+CPU busy              22% (~2.2 of 10 CPUs)  56% (~5.6 of 10 CPUs)
+memory free (lowest)         total 10.6 GiB          2.36 GiB free

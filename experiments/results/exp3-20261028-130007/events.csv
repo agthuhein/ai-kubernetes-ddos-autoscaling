@@ -1,6 +1,0 @@
-epoch,event
-1793188901,legit traffic start (RATE=30 DURATION=12m)
-1793188961,attack start (RATE=600 DURATION=5m RAMP=180)
-1793189449,attack finished
-1793189632,legit traffic finished
-1793189642,run end

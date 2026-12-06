@@ -1,4 +1,4 @@
-# Training environment for LUCID (Exp 5): the ORIGINAL LUCID code + its 2021-era libraries.
+# Training environment for LUCID (models for Exp 4-6): the ORIGINAL LUCID code + its 2021-era libraries.
 #   - Ubuntu 24.04 -> tshark 4.2.2, the same as the live sidecar (sidecar/lucid/Dockerfile)
 #   - Python 3.9 + TensorFlow 2.7.1 (see requirements.txt)
 #   - LUCID source pinned to commit 960ef78 (github.com/doriguzzi/lucid-ddos, Apache-2.0)

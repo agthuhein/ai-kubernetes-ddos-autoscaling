@@ -29,17 +29,17 @@
 //	NOISE_FN      chance an attack request is labelled legit (default 0)
 //	TRUST_XFF     "true" to trust a client-sent X-Forwarded-For (default false)
 //	GOMEMLIMIT    (Go runtime) soft memory limit, set below the container limit
-//	RATE_LIMIT_RPS    per-client-IP rate limit in requests/s (0 = off, default)  [Exp 6]
+//	RATE_LIMIT_RPS    per-client-IP rate limit in requests/s (0 = off, default)  [Exp 3]
 //	RATE_LIMIT_BURST  how many requests a client may send at once (default 2 x RPS)
 //
-// Rate limiting (Exp 6) is the classic defence (Nginx limit_req, Cloudflare /
+// Rate limiting (Exp 3) is the classic defence (Nginx limit_req, Cloudflare /
 // AWS WAF rate rules): it does NOT know who is an attacker - it only counts
 // requests per client IP and answers HTTP 429 above the limit. The detector
 // verdict is still recorded, only to measure who was limited:
 //
 //	proxy_ratelimited_total{backend="event",verdict="legit"|"attack"}
 //
-// LUCID (Exp 5): with DETECTOR=lucid the verdict comes from the LUCID sidecar
+// LUCID (Exp 4-6): with DETECTOR=lucid the verdict comes from the LUCID sidecar
 // in the same pod (an AI model that judges traffic behaviour). The proxy asks it
 // for its list of attack IPs every second (GET LUCID_URL). ATTACK_CIDR is then
 // NOT used to decide - only to record the truth, so LUCID's mistakes can be
@@ -47,7 +47,7 @@
 //
 //	proxy_detector_requests_total{backend,verdict,truth}   verdict = LUCID, truth = IP range
 //
-//	DETECTOR        "oracle" (default: ATTACK_CIDR + noise, Exp 3/4) or "lucid" (Exp 5)
+//	DETECTOR        "oracle" (default: verdict = truth from ATTACK_CIDR, optional NOISE) or "lucid" (Exp 4-6)
 //	LUCID_URL       attack-IP list of the sidecar (default http://127.0.0.1:9100/attack-ips)
 //	LUCID_ACTION    what happens to IPs on the list: "block" (403, default) or "limit"
 //	LUCID_LIMIT_RPS with LUCID_ACTION=limit: req/s allowed per listed IP (default 30)
@@ -105,7 +105,7 @@ var (
 	trustXFF    bool
 	noiseFP     float64 // legit wrongly labelled attack (false positive)
 	noiseFN     float64 // attack wrongly labelled legit (false negative)
-	useLucid    bool    // DETECTOR=lucid (Exp 5)
+	useLucid    bool    // DETECTOR=lucid (Exp 4-6)
 )
 
 func env(k, def string) string {
@@ -159,7 +159,7 @@ func verdict(ip net.IP) string {
 	return "legit"
 }
 
-// applyNoise flips the oracle verdict with the configured error rates (Exp 4).
+// applyNoise flips the oracle verdict with the configured error rates (simulated detector; 0 = off, the default).
 func applyNoise(v string) string {
 	if v == "legit" && noiseFP > 0 && rand.Float64() < noiseFP {
 		return "attack"
@@ -170,7 +170,7 @@ func applyNoise(v string) string {
 	return v
 }
 
-// --- LUCID attack-IP list (Exp 5) -------------------------------------------------
+// --- LUCID attack-IP list (Exp 4-6) -------------------------------------------------
 // The sidecar classifies traffic every 10 s window and keeps a list of client IPs
 // it judges to be attackers. The proxy copies that list every second.
 var (
@@ -238,7 +238,7 @@ func (p *bufferPool) Put(b []byte) { p.pool.Put(&b) }
 // under attack, mostly "client gave up") would itself cost CPU and memory.
 var proxyErrors atomic.Int64
 
-// --- per-client-IP rate limiter (token bucket, Exp 6) --------------------------
+// --- per-client-IP rate limiter (token bucket, Exp 3) --------------------------
 // Each client IP has a bucket that refills at `rate` tokens per second up to
 // `burst`. A request takes one token; with no token left it gets HTTP 429.
 type bucket struct {
@@ -308,7 +308,7 @@ func metricsHandler(w http.ResponseWriter, _ *http.Request) {
 	fmt.Fprintln(w, "# HELP proxy_upstream_errors_total Requests the proxy could not forward (client gave up, Nginx unreachable).")
 	fmt.Fprintln(w, "# TYPE proxy_upstream_errors_total counter")
 	fmt.Fprintf(w, "proxy_upstream_errors_total %d\n", proxyErrors.Load())
-	fmt.Fprintln(w, "# HELP proxy_ratelimited_total Requests answered 429 by the per-IP rate limiter (Exp 6), by backend and detector verdict.")
+	fmt.Fprintln(w, "# HELP proxy_ratelimited_total Requests answered 429 by the per-IP rate limiter (Exp 3), by backend and detector verdict.")
 	fmt.Fprintln(w, "# TYPE proxy_ratelimited_total counter")
 	for b, name := range backends {
 		fmt.Fprintf(w, "proxy_ratelimited_total{backend=%q,verdict=\"legit\"} %d\n", name, limited[b][0].Load())
@@ -430,7 +430,7 @@ func main() {
 		}
 		v := 0 // 0 = legit, 1 = attack (detector verdict)
 		if useLucid {
-			if lucidSays(ip) { // Exp 5: LUCID decides, the IP range is only the truth
+			if lucidSays(ip) { // Exp 4-6: LUCID decides, the IP range is only the truth
 				v = 1
 			}
 		} else if applyNoise(verdict(ip)) == "attack" {
@@ -448,7 +448,7 @@ func main() {
 			http.Error(w, "forbidden", http.StatusForbidden)
 			return
 		}
-		// Exp 6: per-IP rate limit (applies to everyone, attacker or not)
+		// Exp 3: per-IP rate limit (applies to everyone, attacker or not)
 		if limiter != nil && !limiter.allow(ip.String()) {
 			limited[b][v].Add(1)
 			http.Error(w, "too many requests", http.StatusTooManyRequests)

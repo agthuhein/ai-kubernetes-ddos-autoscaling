@@ -1,0 +1,6 @@
+experiment: SeatSurge Exp 3a - Rate limit 30 req/s per IP, concentrated flood (1 IP)
+target: event-service pods
+hpa: passed   target: 200 req/s per pod   rate_limit: 30 req/s per IP (burst 60)   block_attack: false
+legit:  ss-users.js 5 pods x (RATE=20 HOLD=720 MAXVU=200) = 100 req/s
+attack: ss-attack-flood.js 1 pod x 800 req/s = 800 req/s (RATE=800 RAMP=180 DURATION=300, starts 60s after legit)
+started: Mon Nov  9 22:54:58 CET 2026

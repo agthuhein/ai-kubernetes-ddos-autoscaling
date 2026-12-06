@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Run a k6 script as MANY small pods at once (Exp 6), so the traffic comes from
+# Run a k6 script as MANY small pods at once (Exp 3-6), so the traffic comes from
 # many different client IPs - like many users, or a botnet.
-# (loadgen/run-k6.sh = one pod / one IP; it is unchanged and still used by Exp 1-4.)
+# (loadgen/run-k6.sh = one pod / one IP; it is unchanged and still used by Exp 1, 2 and the 1-IP attacks.)
 #
 # Usage:
 #   loadgen/run-k6-multi.sh <script> <role> <pods> [KEY=VALUE ...]

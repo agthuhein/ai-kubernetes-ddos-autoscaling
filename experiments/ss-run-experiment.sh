@@ -44,8 +44,8 @@ case "$EXP" in
     TITLE="Exp 1 - Baseline (legit traffic only)"
     HPA=naive; BLOCK=false
     LEGIT_ARGS="BASE=$(( T / 2 )) RATE=$(( T * 3 )) RAMP_UP=120 HOLD=180 RAMP_DOWN=60" ;;
-  exp2|exp3|exp4)
-    die "$EXP on SeatSurge is the next step (attack script). Run exp1 first." ;;
+  exp2|exp3a|exp3b|exp4a|exp4b|exp5a|exp5b|exp6)
+    die "$EXP has its own runner: run make $EXP" ;;
   *)
     die "usage: $0 exp1" ;;
 esac

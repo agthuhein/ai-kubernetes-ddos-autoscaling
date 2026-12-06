@@ -1,5 +1,0 @@
-experiment: Exp 2 - Naive HPA under attack
-hpa: naive   block_attack: false   noise_fp: 0   noise_fn: 0
-legit:  RATE=30 DURATION=12m
-attack: RATE=600 DURATION=5m RAMP=180 (starts 60s after legit)
-started: Wed Oct 28 11:35:52 CET 2026

@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
-# SeatSurge Exp 6 - per-IP RATE LIMITING (the classic defence).
-# (Exp 1: ss-run-experiment.sh, Exp 2-4: ss-run-attack-experiment.sh - unchanged.)
+# SeatSurge Exp 3 - per-IP RATE LIMITING (the classic defence).
+# (Exp 1: ss-run-experiment.sh, Exp 2: ss-run-attack-experiment.sh,
+#  Exp 4-6: ss-run-lucid-experiment.sh.)
 #
-#   experiments/ss-run-ratelimit-experiment.sh exp6a   (make exp6a)  concentrated flood: 1 attacker IP
-#   experiments/ss-run-ratelimit-experiment.sh exp6b   (make exp6b)  distributed flood: many attacker IPs
+#   experiments/ss-run-ratelimit-experiment.sh exp3a   (make exp3a)  concentrated flood: 1 attacker IP
+#   experiments/ss-run-ratelimit-experiment.sh exp3b   (make exp3b)  distributed flood: many attacker IPs
 #
 # The defence: the detector proxy limits every client IP to LIMIT req/s (burst
 # 2 x LIMIT) and answers HTTP 429 above that. It does NOT know who is an
 # attacker. The HPA scales on what passes the limit (= what the app receives).
 #
-# Same timeline and same total traffic as Exp 2-4, so results can be compared:
+# Same timeline and same total traffic as Exp 2, so results can be compared:
 #   legit : LEGIT_PODS pods (IPs), together T/2 = 100 req/s, 12 min
 #   attack: starts at 60 s, 0 -> ATTACK_X*T = 800 req/s over 3 min, holds 2 min
-#     exp6a: from 1 pod (1 IP)          -> 800 req/s from one IP, far above the limit
-#     exp6b: from ATTACK_PODS pods (IPs) -> each IP stays BELOW the limit
+#     exp3a: from 1 pod (1 IP)          -> 800 req/s from one IP, far above the limit
+#     exp3b: from ATTACK_PODS pods (IPs) -> each IP stays BELOW the limit
 #
 # Env: EVENT_TARGET=200  ATTACK_X=4  LIMIT=30 (req/s per IP)  LEGIT_PODS=5
 #      ATTACK_PODS=32  COOLDOWN=480
@@ -41,16 +42,16 @@ LEGIT_TOTAL=$(( T / 2 ))
 LEGIT_PER_POD=$(( LEGIT_TOTAL / LEGIT_PODS ))
 ATTACK_TOTAL=$(( T * ATTACK_X ))
 case "$EXP" in
-  exp6a)
-    TITLE="Exp 6a - Rate limit $LIMIT req/s per IP, concentrated flood (1 IP)"
+  exp3a)
+    TITLE="Exp 3a - Rate limit $LIMIT req/s per IP, concentrated flood (1 IP)"
     ATTACK_DESC="1 pod x $ATTACK_TOTAL req/s"
     ATTACK_PER_POD=$ATTACK_TOTAL ;;
-  exp6b)
-    TITLE="Exp 6b - Rate limit $LIMIT req/s per IP, distributed flood ($ATTACK_PODS IPs)"
+  exp3b)
+    TITLE="Exp 3b - Rate limit $LIMIT req/s per IP, distributed flood ($ATTACK_PODS IPs)"
     ATTACK_PER_POD=$(( ATTACK_TOTAL / ATTACK_PODS ))
     ATTACK_DESC="$ATTACK_PODS pods x $ATTACK_PER_POD req/s"
     [ "$ATTACK_PER_POD" -lt "$LIMIT" ] || die "each attacker IP must stay below the limit ($ATTACK_PER_POD >= $LIMIT): raise ATTACK_PODS" ;;
-  *) die "usage: $0 exp6a|exp6b" ;;
+  *) die "usage: $0 exp3a|exp3b" ;;
 esac
 [ "$LEGIT_PER_POD" -lt "$LIMIT" ] || die "each legit IP must stay below the limit ($LEGIT_PER_POD >= $LIMIT): raise LEGIT_PODS"
 LEGIT_ARGS="RATE=$LEGIT_PER_POD HOLD=720 MAXVU=200"
@@ -152,7 +153,7 @@ event "legit traffic start ($LEGIT_PODS IPs x $LEGIT_PER_POD req/s)"
 K6_DETACH="$OUT/.legit" ./loadgen/run-k6-multi.sh ss-users.js legit-load "$LEGIT_PODS" $LEGIT_ARGS >/dev/null
 sleep "$ATTACK_DELAY"
 event "attack start ($ATTACK_DESC)"
-if [ "$EXP" = exp6a ]; then
+if [ "$EXP" = exp3a ]; then
   # shellcheck disable=SC2086
   K6_DETACH="$OUT/.attack" ./loadgen/run-k6.sh ss-attack-flood.js attack-load $ATTACK_ARGS >/dev/null
 else
@@ -302,7 +303,7 @@ per_pod() { # logfile pattern
   per_pod "$OUT/k6-legit.log" "http_req_failed\.\.\."
   echo '```'
   echo; echo "## Attack (k6)"; echo '```'
-  if [ "$EXP" = exp6a ]; then
+  if [ "$EXP" = exp3a ]; then
     per_pod "$OUT/k6-attack.log" "http_req_duration\.\.\."
     per_pod "$OUT/k6-attack.log" "http_req_failed\.\.\."
     per_pod "$OUT/k6-attack.log" "dropped_iterations"

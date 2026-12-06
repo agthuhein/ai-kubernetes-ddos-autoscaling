@@ -4,9 +4,9 @@
 # gateway pod) into EXTERNAL metrics the HPA can read - one value per backend
 # service; the HPA picks the service with a selector, e.g. backend: event.
 #   seatsurge_total_requests_per_second  - naive: legit + attack  (Exp 1, 2)
-#   seatsurge_legit_requests_per_second  - legit only             (Exp 3, 4, 5)
+#   seatsurge_legit_requests_per_second  - legit only             (Exp 4, 5, 6)
 #   seatsurge_passed_requests_per_second - passed the per-IP rate limit, i.e. all
-#                                          requests minus HTTP 429   (Exp 6)
+#                                          requests minus HTTP 429   (Exp 3)
 #
 # After editing: make adapter-reload  (the adapter reads its rules only at start).
 nodeSelector:

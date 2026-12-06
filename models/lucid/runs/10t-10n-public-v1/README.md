@@ -1,4 +1,4 @@
-# LUCID model 10t-10n-public-v1 (Exp 5, universal model: public data only)
+# LUCID model 10t-10n-public-v1 (Exp 4, universal model: public data only)
 
 One model, trained once, used unchanged in the local lab and in the cloud.
 

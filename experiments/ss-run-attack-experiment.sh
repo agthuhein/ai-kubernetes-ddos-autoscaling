@@ -1,21 +1,19 @@
 #!/usr/bin/env bash
-# SeatSurge ATTACK experiments (Exp 2, 3, 4) - one command per experiment.
-# (Exp 1 has its own runner: experiments/ss-run-experiment.sh - unchanged.)
+# SeatSurge Exp 2 - standard (naive) HPA under an HTTP flood, no defence.
+# (Exp 1: ss-run-experiment.sh, Exp 3: ss-run-ratelimit-experiment.sh,
+#  Exp 4-6: ss-run-lucid-experiment.sh.)
 #
 # Resets the app, configures the detector proxy + HPA, warms up, runs steady
 # legit traffic plus an HTTP flood, records everything, waits for scale-down,
 # and saves the results to experiments/results/ss-<exp>-<timestamp>/.
 #
 # Usage:  experiments/ss-run-attack-experiment.sh exp2            (make exp2)
-#         experiments/ss-run-attack-experiment.sh exp3            (make exp3)
-#         NOISE=0.10 experiments/ss-run-attack-experiment.sh exp4 (make exp4 NOISE=0.10)
 #
 # Env:    EVENT_TARGET=200  HPA target, req/s per event-service pod (as in Exp 1)
 #         ATTACK_X=4        attack peak = ATTACK_X * EVENT_TARGET req/s
-#         NOISE=0.10        Exp 4: detector error rate (false positives AND negatives)
 #         COOLDOWN=480      max seconds to wait for scale-down after the load
 #
-# Timeline (same in Exp 2, 3, 4 so they can be compared):
+# Timeline (the same in Exp 2-5 so they can be compared):
 #   0 s     legit users start: steady T/2 req/s for 12 min (1 pod is enough)
 #   60 s    attack starts: 0 -> ATTACK_X*T req/s over 3 min, holds 2 min
 #   360 s   attack stops; legit continues -> recovery is visible
@@ -31,7 +29,6 @@ cd "$ROOT"
 EXP="${1:-}"
 T="${EVENT_TARGET:-200}"
 ATTACK_X="${ATTACK_X:-4}"
-NOISE="${NOISE:-0.10}"
 COOLDOWN="${COOLDOWN:-480}"
 NS=seatsurge
 DEP=event-service
@@ -43,28 +40,21 @@ die() { printf '\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 # --------------------------------------------------------------------------
 # Experiment definitions
 #   HPA     naive = scale on ALL requests to event-service, legit = legit only
-#   BLOCK   detector proxy drops requests it labels "attack"
-#   NOISE   detector mistakes (Exp 4): legit wrongly blocked / attack let through
+#   BLOCK   detector proxy drops requests it labels "attack" (off in Exp 2)
 # --------------------------------------------------------------------------
 NOISE_FP=0; NOISE_FN=0
 case "$EXP" in
   exp2)
     TITLE="Exp 2 - Naive HPA under attack (no defence)"
     HPA=naive; BLOCK=false ;;
-  exp3)
-    TITLE="Exp 3 - Perfect detector (block attack, scale on legit)"
-    HPA=legit; BLOCK=true ;;
-  exp4)
-    TITLE="Exp 4 - Imperfect detector (error rate $NOISE)"
-    HPA=legit; BLOCK=true; NOISE_FP="$NOISE"; NOISE_FN="$NOISE" ;;
   *)
-    die "usage: $0 exp2|exp3|exp4   (Exp 1: experiments/ss-run-experiment.sh)" ;;
+    die "usage: $0 exp2   (Exp 1: ss-run-experiment.sh, Exp 3: ss-run-ratelimit-experiment.sh, Exp 4-6: ss-run-lucid-experiment.sh)" ;;
 esac
 LEGIT_ARGS="RATE=$(( T / 2 )) HOLD=720"
 ATTACK_ARGS="RATE=$(( T * ATTACK_X )) RAMP=180 DURATION=300"
 ATTACK_DELAY=60
 
-RUN="$EXP"; [ "$EXP" = exp4 ] && RUN="exp4-noise$(awk "BEGIN{printf \"%d\", $NOISE*100}")"
+RUN="$EXP"
 OUT="experiments/results/ss-${RUN}-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
 EVENTS="$OUT/events.csv"; echo "epoch,event" > "$EVENTS"
@@ -241,7 +231,7 @@ LEGIT_REQ_ATT=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"legit\"}[${W
 # "or vector(0)": no matching requests (e.g. no failures) means 0, not "unknown"
 LEGIT_FAIL_ATT=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"legit\",expected_response=\"false\"}[${WIN}s])) or vector(0)" "$TB")
 ATT_SEEN=$(prom_now "sum(increase(proxy_requests_total{namespace=\"$NS\",verdict=\"attack\"}[${WIN}s])) or vector(0)" "$TB")
-# Detector mistakes as the users see them (whole run; matters for Exp 4):
+# Legit requests answered 403 (whole run; 0 expected in Exp 2: nothing is blocked):
 #   legit blocked  = legit requests answered 403 by the proxy (false positives)
 #   attack passed  = attack requests NOT answered 403 (false negatives, or no blocking at all)
 LEGIT_BLOCKED=$(prom_now "sum(increase(k6_http_reqs_total{traffic=\"legit\",status=\"403\"}[$(( T1 - T0 ))s])) or vector(0)" "$T1")

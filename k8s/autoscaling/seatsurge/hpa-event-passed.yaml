@@ -1,4 +1,4 @@
-# HPA for event-service. Exp 6 (rate limiting): scales on the requests that PASS the
+# HPA for event-service. Exp 3 (rate limiting): scales on the requests that PASS the
 # per-IP rate limit = what event-service really receives (total minus HTTP 429).
 #
 # The metric is measured by the detector proxy in the gateway pod and served

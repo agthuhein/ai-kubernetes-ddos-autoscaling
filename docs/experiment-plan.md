@@ -1,63 +1,59 @@
-# Thesis Experiment Plan
+# Thesis Experiment Plan (final)
 
-Copy of the agreed plan (master copy: "ATH - Thesis" project). Last updated 2026-10-27.
+Thesis: *AI-Assisted Security-Aware Autoscaling for Kubernetes Microservices Under DDoS Attacks*.
+Last updated 2026-12-06 (experiments renumbered; see "History" below).
 
-## Thesis focus
-Not AI model training. The goal is to observe how the Kubernetes HPA behaves under attack when traffic is filtered by a detector, compare approaches, and say which is better for real-world use. The AI model is one component of the experiment, not its subject.
+## Research questions
+1. **RQ1:** Can an existing DDoS detection model (LUCID) be adapted to a Kubernetes environment, and how accurate is it there?
+2. **RQ2:** Does AI-assisted autoscaling reduce unnecessary pods compared with the standard HPA?
+3. **RQ3:** What is the effect on legitimate users (latency, errors, SLA violations)?
 
-## Order
-1. **Phase 1: DDoS (HTTP flood)** — current phase.
-2. **Phase 2: YoYo attack** — later. Reuses everything from Phase 1; only the attack pattern changes (on/off bursts).
+## Testbed
+kind on a MacBook Pro M3 Pro: 1 control plane + nodes labelled `testbed/role` = `app`,
+`legit-load`, `attack-load`, `monitoring`. k6 runs inside the cluster, so legit and attack
+traffic come from different pod IP ranges (no NAT); the ranges are only used as the truth for
+counting mistakes. Application: SeatSurge (Spring Boot microservices + MySQL) behind a gateway
+pod with the detector proxy (Go) and Nginx.
 
-## Environment
-kind on a MacBook (Docker Desktop, ≥ 6 CPU / 10 GB). Cluster `thesis`: 1 control-plane + 4 workers labelled `testbed/role`: `app`, `legit-load`, `attack-load`, `monitoring`. k6 runs inside the cluster, so each group comes from its node's own pod range (no SNAT). Ranges are saved to `cluster/testbed-ips.env`. Limitation: all nodes share the Mac's CPU; final runs may be repeated on cloud VMs.
-
-## Target application
-Current: Istio Bookinfo (plain Kubernetes), `k8s/app/bookinfo/bookinfo-thesis.yaml`, namespace `bookinfo`.
-- HPA and sidecar on **productpage** (entry point).
-- Requests/limits on all Deployments; only reviews-v1 (no ratings); details and reviews fixed at 2 replicas.
-Later: own application in `app/thesis-app/`, manifests in `k8s/app/thesis-app/`. Only `app/` and `k8s/app/` depend on the application.
-
-## Filtering design (inside the target pod)
 ```
-client ──► [ proxy sidecar ] ──► [ app ]
-                 │   ▲
-     counts each │   │ verdict per client IP
-       request   │   │ (legit / attack)
-                 ▼   │
-          Prometheus  [ detector: oracle | noisy oracle | LUCID ]
-                 │
-     prometheus-adapter ──► HPA scales on legit_requests_per_second
+client ──► [ detector proxy ] ──► [ Nginx ] ──► event-service (HPA 1-10 pods)
+                │    ▲
+   metrics per  │    │ attack-IP list (Exp 4-6)
+   verdict      ▼    │
+          Prometheus  [ LUCID sidecar: packet capture → 11 features → CNN ]
+                │
+   prometheus-adapter ──► HPA scales on: all requests (Exp 1, 2) |
+                                         requests that pass the rate limit (Exp 3) |
+                                         requests LUCID calls legit (Exp 4-6)
 ```
-Only the detector changes between runs; proxy, metrics and HPA stay the same.
-
-## Detectors
-- **Oracle**: labels by known attacker IP range. Perfect, lab-only upper bound.
-- **Noisy oracle**: oracle with injected false-positive / false-negative rates (5%, 10%, 20%).
-- **LUCID**: real CNN detector (doriguzzi/lucid-ddos). No shipped weights; train once on CSE-CIC-IDS2018 with default scripts. Run with `--predict_live` in the sidecar.
-
-## Strategies compared
-1. Default HPA on CPU (baseline).
-2. Non-AI defense: ingress rate limiting per IP (+ longer scale-down window for YoYo).
-3. HPA on filtered traffic with oracle / noisy oracle / LUCID.
-(Optional: capping strategy — controller lowers maxReplicas on attack.)
 
 ## Scenarios
-Normal load · legitimate flash crowd · constant HTTP flood · flood mixed with real users · (Phase 2) YoYo bursts.
+- **Normal / legitimate surge** (no attack): Exp 1, Exp 6.
+- **DDoS + legit traffic**: Exp 2-5. Legit 100 req/s for 12 min from 5 IPs; HTTP flood from
+  60 s, 0 → 800 req/s over 3 min, held 2 min. **a** = 1 attacker IP, **b** = 32 attacker IPs.
+
+## Experiments
+| Exp | Defence | Command |
+|---|---|---|
+| 1 | none, standard HPA (baseline) | `make exp1` |
+| 2 | none, standard HPA under attack | `make exp2` |
+| 3 | per-IP rate limiting, 30 req/s (today's common defence) | `make exp3a` / `exp3b` |
+| 4 | LUCID, public model (original paper data) | `make exp4a` / `exp4b` |
+| 5 | LUCID, adapted model (public + SeatSurge data): block; variants re-check and limit | `make exp5a` / `exp5b` |
+| 6 | LUCID, adapted model, legitimate surge (false-alarm test) | `make exp6` |
+
+Each experiment is run at least 3 times; results are reported as mean (and spread).
 
 ## Metrics
-Replica count over time · pod-hours (incl. wasted on attack) · p95 latency and error rate for legitimate users · scaling reaction time · oscillation count · sidecar CPU/memory overhead · detection delay.
+- Detection: accuracy, precision, recall (TPR), F1, false-positive rate (offline on test
+  recordings; live as attack/legit requests blocked).
+- Cost: max pods, pod-minutes, CPU/memory.
+- Users: legit P95/P99 latency, legit error rate, SLA violations.
 
-## Phase 1 build order
-1. Testbed basics — `make cluster` (kind, metrics-server, Prometheus/Grafana, Bookinfo, IP check).
-2. Traffic generators — k6 users (normal, flash crowd) and attackers (HTTP flood).
-3. Baseline runs — default CPU HPA under each scenario.
-4. Oracle filtering — proxy sidecar + oracle + HPA on legit request rate (key milestone).
-5. Noisy oracle — several error levels.
-6. LUCID — train once, run live in sidecar.
-7. Non-AI comparison — ingress rate limiting per IP.
-
-## Research questions (draft)
-1. How does the default HPA behave under HTTP flood and YoYo attacks (cost, service quality)?
-2. How much does scaling on AI-filtered traffic improve on default HPA and non-AI defenses?
-3. How does detection accuracy affect HPA behavior, and at what accuracy does AI filtering become worthwhile?
+## History
+Until 2026-12-05 the plan also had two simulated-detector experiments: a "perfect" oracle
+detector (old Exp 3) and the oracle with 5/10/20 % random errors (old Exp 4). They were dropped
+after supervisor feedback: the real LUCID results (Exp 4-6) show how a real detector errs
+(errors come in bursts and lock in), which random noise does not. The rate-limiting experiment
+(old Exp 6) became Exp 3, the LUCID runs (old Exp 5) became Exp 4-6. The old state is kept in
+the Git tag `before-renumber`. A YoYo-attack phase was planned but is out of scope (future work).

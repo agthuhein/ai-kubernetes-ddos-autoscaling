@@ -1,6 +1,6 @@
-// SeatSurge HTTP flood, LOIC-LIKE variant (Exp 5): a NEW TCP connection for every request.
+// SeatSurge HTTP flood, LOIC-LIKE variant (LUCID test recordings test-c/d): a NEW TCP connection for every request.
 // Same requests, rates and safety check as ss-attack-flood.js (which is unchanged and
-// used by Exp 2-6); the only difference is noConnectionReuse: true (no keep-alive),
+// used by Exp 2-5); the only difference is noConnectionReuse: true (no keep-alive),
 // like the LOIC / HOIC tools in the public datasets LUCID was trained on.
 //
 // LAB USE ONLY: this script refuses to run against anything except the

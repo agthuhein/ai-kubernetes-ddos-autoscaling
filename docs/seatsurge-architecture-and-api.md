@@ -27,7 +27,7 @@ Event ticket sales have a natural **legit flash crowd** (fans at sale opening) a
                     ▼  :80
  ┌──────────── gateway pod (ns seatsurge) ────────────┐
  │ detector proxy (Go, :8080)  ──►  Nginx (:8081)      │  edge: detect / block / count (sees real client IP)
- │   sets X-Forwarded-For         • routes /api/*       │  Nginx limit_req = Exp 6 variant
+ │   sets X-Forwarded-For         • routes /api/*       │  Nginx limit_req = Exp 3 variant
  │                                • serves React (/)    │
  └──────────────────────────────────────────────────────┘
         │ /api/events*        │ /api/bookings*      │ /api/auth*, /api/users*
@@ -49,7 +49,7 @@ Placement: all app pods on node `testbed/role=app`; k6 on legit-load / attack-lo
 
 | Component           | Tech                                                  | Responsibility                                                                           | Scaling          |
 | ------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------- |
-| **gateway**         | Nginx (stable) + detector proxy sidecar               | single entry point, routing, static React files, real-IP forwarding, (Exp 6) `limit_req` | fixed 2 replicas |
+| **gateway**         | Nginx (stable) + detector proxy sidecar               | single entry point, routing, static React files, real-IP forwarding, (Exp 3) `limit_req` | fixed 2 replicas |
 | **frontend**        | React + Vite (built to static files, served by Nginx) | browse events, search, login, book                                                       | – (static)       |
 | **event-service**   | Java 21, Spring Boot, Spring Data JPA, MySQL          | events, venues, search, seat availability, seat reservation (internal)                   | **HPA 1–10**     |
 | **booking-service** | Java 21, Spring Boot, Spring Data JPA, MySQL          | create / list / cancel bookings; calls event-service to reserve seats                    | **HPA 1–10**     |
@@ -211,7 +211,7 @@ loadgen/k6/seatsurge/      browse, flashcrowd, http-flood, search-flood, login-f
 4. **M4 booking-service** (+ internal reserve call).
 5. **M5 frontend** (minimal React: list, search, details, login, book).
 6. **M6 HPAs + adapter rules + k6 scenarios** → calibrate each service (capacity per pod) → run experiments.
-   Target: ~1.5–2 weeks; Exp 4 on Bookinfo can run in parallel.
+   Target: ~1.5–2 weeks; Bookinfo runs could continue in parallel.
 
 ## 10. Out of scope (deliberately)
 

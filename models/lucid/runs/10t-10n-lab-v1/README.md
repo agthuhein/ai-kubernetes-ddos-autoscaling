@@ -1,4 +1,4 @@
-# LUCID model 10t-10n-lab-v1 (Exp 5, option B: trained on our own lab traffic)
+# LUCID model 10t-10n-lab-v1 (early test, not used in the experiments: trained on our own lab traffic only)
 
 - Code: original LUCID (doriguzzi/lucid-ddos @ 960ef78), training environment models/lucid/Dockerfile
 - Features: sidecar/lucid/lucid_features.py (tshark 4.2.2), checked identical to LUCID's parser

@@ -1,4 +1,4 @@
-# LUCID sidecar image (Exp 5).
+# LUCID capture image (recording + feature extraction of lab traffic).
 #   Step 1: packet capture for training data (tcpdump).
 #   Later:  live LUCID detector (tshark -> features -> numpy model).
 # Ubuntu 24.04 = tshark 4.2.2, the SAME version used to build the training

@@ -1,7 +1,7 @@
 # LUCID recording: train
 
 ```
-recording: train   (LUCID training / test data, Exp 5 step 1)
+recording: train   (LUCID training / test data)
 proxy: block_attack=false   hpa: naive (target 200 req/s per pod)
 legit:  ss-users.js 5 pods x (RATE=20 HOLD=480 MAXVU=200) = 100 req/s
 attack: ss-attack-flood.js 1 pod (1 IP) x 800 req/s = 800 req/s (RATE=800 RAMP=180 DURATION=300, starts 60s after legit)

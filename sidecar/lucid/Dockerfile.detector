@@ -1,4 +1,4 @@
-# LUCID live detector image (Exp 5): runs in the gateway pod next to the detector proxy.
+# LUCID live detector image (Exp 4-6): runs in the gateway pod next to the detector proxy.
 #   tshark (live capture, full packets) -> 11 LUCID features -> numpy CNN (public model)
 #   -> list of attack IPs on :9100/attack-ips, polled by the proxy (DETECTOR=lucid).
 # Separate from the recording image (Dockerfile = lucid-sidecar:v1), which stays unchanged.
