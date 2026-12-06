@@ -25,7 +25,8 @@ SVC ?= event
         lucid-2018-benign-list lucid-2018-benign-fetch lucid-public-2018-benign lucid-public-train \
         lucid-train-image lucid-train-check lucid-preprocess lucid-train lucid-test \
         lucid-detector-image lucid-lab-test \
-        lucid-adapted-prep lucid-adapted-train lucid-adapted-test lucid-adapted-image
+        lucid-adapted-prep lucid-adapted-train lucid-adapted-test lucid-adapted-image \
+        lucid-bias-audit lucid-clean-prep lucid-clean-train lucid-clean-test lucid-clean-image lucid-clean-audit
 
 help:
 	@echo "DAILY"
@@ -51,6 +52,10 @@ help:
 	@echo "  make lucid-train-image / lucid-train-check / lucid-preprocess / lucid-train / lucid-test  - LUCID original preprocessing + training + test (public model)"
 	@echo "  make lucid-detector-image / lucid-lab-test  - live detector image (public model, Exp 4) / offline test on lab recordings"
 	@echo "  make lucid-adapted-prep / -train / -test / -image  - ADAPTED LUCID (Exp 5, 6): public + own lab data (same method)"
+	@echo "  make lucid-bias-audit  - bias audit of the public + adapted model (features, data, model reliance)"
+	@echo "  make lucid-record SCEN=train-clean / SCEN=train-surge  - CLEAN training data (bias-audited)"
+	@echo "  make lucid-clean-prep / -train / -test / -image / -audit  - CLEAN adapted LUCID; run with LUCID_MODEL=clean"
+	@echo "                        e.g. make exp5a LUCID_MODEL=clean  /  make exp6 LUCID_MODEL=clean"
 	@echo "  make results     - list finished runs"
 	@echo "  make diagnose    - explain the newest run (or RUN=experiments/results/<folder>)"
 	@echo "  make calibrate   - capacity of ONE pod (PROFILE=users for the full traffic mix)"
@@ -132,8 +137,10 @@ RECHECK ?= false
 BLOCK_TTL ?= 30
 ACTION ?= block
 LIMIT_RPS ?= 10
+# LUCID_MODEL=clean (Exp 5, 6): the clean adapted model from the bias audit (lucid-detector:v3)
+LUCID_MODEL ?= adapted
 exp4a exp4b exp5a exp5b exp6:
-	EVENT_TARGET=$(EVENT_TARGET) ATTACK_X=$(ATTACK_X) RECHECK=$(RECHECK) BLOCK_TTL=$(BLOCK_TTL) ACTION=$(ACTION) LIMIT_RPS=$(LIMIT_RPS) ./experiments/ss-run-lucid-experiment.sh $@
+	EVENT_TARGET=$(EVENT_TARGET) ATTACK_X=$(ATTACK_X) LUCID_MODEL=$(LUCID_MODEL) RECHECK=$(RECHECK) BLOCK_TTL=$(BLOCK_TTL) ACTION=$(ACTION) LIMIT_RPS=$(LIMIT_RPS) ./experiments/ss-run-lucid-experiment.sh $@
 
 # --- LUCID: capture image + recording of labelled training/test traffic ----------
 LUCID_IMAGE := lucid-sidecar:v1
@@ -271,6 +278,52 @@ lucid-adapted-image:
 	cp $(ADAPTED_DIR)/weights.npz sidecar/lucid/model-adapted/weights.npz
 	docker build -f sidecar/lucid/Dockerfile.detector --build-arg MODEL_DIR=model-adapted -t lucid-detector:v2 sidecar/lucid
 	kind load docker-image lucid-detector:v2 --name $(CLUSTER)
+
+# --- BIAS AUDIT + CLEAN adapted LUCID (6 Dec 2026) -------------------------------------
+# Audit: which features reveal the environment, which carry the label, what the models rely on.
+lucid-bias-audit:
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/bias_audit.py --root data/lucid --lab IDSLAB \
+	  --model public=$(LUCID_RUN_DIR)/weights.npz --model adapted=$(ADAPTED_DIR)/weights.npz \
+	  --out $(ADAPTED_DIR)/bias-audit.md
+# Clean model: same LUCID method and 11 features, cleaned lab data:
+#   no train-blocked (403 answers labelled "attack"), + legit surge, attack with the legit request mix.
+# Recordings (full packets):  SNAPLEN=65535 make lucid-record SCEN=train-clean
+#                             SNAPLEN=65535 make lucid-record SCEN=train-surge
+CLEAN_RUN := 10t-10n-clean-v1
+CLEAN_DIR := models/lucid/runs/$(CLEAN_RUN)
+CLEAN_H5 := $(CLEAN_DIR)/output/10t-10n-IDS201X-LUCID.h5
+CLEAN_TRAIN ?= $(lastword $(sort $(wildcard experiments/lucid-data/train-clean-*))) $(lastword $(sort $(wildcard experiments/lucid-data/train-surge-*)))
+lucid-clean-prep:
+	@test $(words $(CLEAN_TRAIN)) -eq 2 || { echo "need both recordings: SNAPLEN=65535 make lucid-record SCEN=train-clean  and  SCEN=train-surge"; exit 1; }
+	@mkdir -p $(PREP)/IDSCLEAN $(PREP)/UNB201X-CLEAN
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/build_dataset.py --lucid /opt/lucid \
+	  --out /work/$(PREP)/IDSCLEAN --id IDSCLEAN --train $(CLEAN_TRAIN)
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u /opt/lucid/lucid_dataset_parser.py \
+	  --balance_folder /work/$(PREP)/IDS2017 /work/$(PREP)/IDS2018 /work/$(PREP)/IDSCLEAN --output_folder /work/$(PREP)/UNB201X-CLEAN
+	@ls -l $(PREP)/IDSCLEAN $(PREP)/UNB201X-CLEAN
+lucid-clean-train:
+	@mkdir -p $(CLEAN_DIR)
+	$(LUCID_TRAIN_RUN) -w /work/$(CLEAN_DIR) $(LUCID_TRAIN_IMAGE) python -u /opt/lucid/lucid_cnn.py \
+	  --train /work/$(PREP)/UNB201X-CLEAN 2>&1 | tee $(CLEAN_DIR)/training-log.txt
+lucid-clean-test:
+	for d in UNB201X-CLEAN IDS2017 IDS2018 IDSCLEAN; do \
+	  $(LUCID_TRAIN_RUN) -w /work/$(CLEAN_DIR) $(LUCID_TRAIN_IMAGE) python -u /opt/lucid/lucid_cnn.py \
+	    --predict /work/$(PREP)/$$d --model /work/$(CLEAN_H5) || exit 1; done
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/export_weights.py $(CLEAN_H5) $(CLEAN_DIR)/weights.npz
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/test_public.py $(CLEAN_H5) $(CLEAN_DIR)/weights.npz \
+	  $(PREP)/UNB201X-CLEAN $(PREP)/IDS2017 $(PREP)/IDS2018 $(PREP)/IDSCLEAN --out $(CLEAN_DIR)/test-results.md
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/evaluate.py $(CLEAN_H5) $(CLEAN_DIR)/weights.npz \
+	  data/lucid/lab-full experiments/lucid-data $(LAB_SCENS) --out $(CLEAN_DIR)/lab-results.md
+lucid-clean-audit:
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/bias_audit.py --root data/lucid --lab IDSCLEAN \
+	  --model adapted=$(ADAPTED_DIR)/weights.npz --model clean=$(CLEAN_DIR)/weights.npz \
+	  --out $(CLEAN_DIR)/bias-audit.md
+# live detector image with the clean model (lucid-detector:v3); v1 and v2 stay as they are
+lucid-clean-image:
+	@mkdir -p sidecar/lucid/model-clean
+	cp $(CLEAN_DIR)/weights.npz sidecar/lucid/model-clean/weights.npz
+	docker build -f sidecar/lucid/Dockerfile.detector --build-arg MODEL_DIR=model-clean -t lucid-detector:v3 sidecar/lucid
+	kind load docker-image lucid-detector:v3 --name $(CLUSTER)
 calibrate:
 	./experiments/ss-calibrate.sh $(SVC)
 results:

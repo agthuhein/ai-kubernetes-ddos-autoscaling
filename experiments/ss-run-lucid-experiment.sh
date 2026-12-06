@@ -37,7 +37,10 @@
 #      RECHECK=true  "block, then check again": blocked traffic does not renew a block; after
 #                    BLOCK_TTL the IP is judged again on fresh traffic (results: ...-recheck)
 # The model follows from the experiment: Exp 4 = public, Exp 5 and 6 = adapted.
+#      LUCID_MODEL=clean (Exp 5, 6 only): the CLEAN adapted model (lucid-detector:v3, model
+#                  10t-10n-clean-v1, trained on bias-audited lab data; results: ...-clean)
 # Needs: make lucid-detector-image (Exp 4)  /  make lucid-adapted-image (Exp 5, 6)
+#        /  make lucid-clean-image (LUCID_MODEL=clean)
 # LAB USE ONLY: all traffic stays inside the local kind cluster.
 set -euo pipefail
 
@@ -66,6 +69,14 @@ case "$EXP" in
   *) echo "usage: $0 exp4a|exp4b|exp5a|exp5b|exp6" >&2; exit 1 ;;
 esac
 SUFFIX=""
+LUCID_MODEL="${LUCID_MODEL:-adapted}"
+case "$LUCID_MODEL" in
+  adapted) ;;
+  clean)
+    [ "$MODEL" = adapted ] || { echo "LUCID_MODEL=clean is for Exp 5 and 6 only" >&2; exit 1; }
+    MODEL=clean; IMG=lucid-detector:v3; MODEL_RUN=10t-10n-clean-v1; SUFFIX="-clean" ;;
+  *) echo "LUCID_MODEL must be adapted or clean" >&2; exit 1 ;;
+esac
 [ "$RECHECK" = true ] && SUFFIX="${SUFFIX}-recheck"
 [ "$ACTION" = limit ] && SUFFIX="${SUFFIX}-limit${LIMIT_RPS}"
 if [ "$ACTION" = limit ]; then ACTION_DESC="limit to $LIMIT_RPS req/s per listed IP (429)"; else ACTION_DESC="block (403)"; fi
@@ -133,7 +144,7 @@ log "$TITLE  ->  results in $OUT"
 # --------------------------------------------------------------------------
 APP_NODE=$(kubectl get nodes -l testbed/role=app -o jsonpath='{.items[0].metadata.name}')
 docker exec "$APP_NODE" crictl images 2>/dev/null | grep 'lucid-detector' | grep -q "${IMG#*:}" \
-  || die "LUCID detector image $IMG not in the cluster. Run: make lucid-detector-image (Exp 4) or make lucid-adapted-image (Exp 5, 6)"
+  || die "LUCID detector image $IMG not in the cluster. Run: make lucid-detector-image (Exp 4), make lucid-adapted-image (Exp 5, 6) or make lucid-clean-image (LUCID_MODEL=clean)"
 for i in $(seq 1 36); do
   kubectl get --raw "/apis/external.metrics.k8s.io/v1beta1" 2>/dev/null \
     | grep -q seatsurge_legit_requests_per_second && break

@@ -1,0 +1,2 @@
+Model,Time,Packets,Samples,DDOS%,Accuracy,F1Score,TPR,FPR,TNR,FNR,Source
+IDS201X-LUCID,0.050,60131,8328,0.510,0.9298,0.9328,0.9112,0.0488,0.9512,0.0888,10t-10n-IDS201X-dataset-balanced-test.hdf5

@@ -12,6 +12,11 @@
 #   test-b         distributed flood (32 IPs x 25 req/s), count only        -> offline test, NEW attack shape
 #   test-c         like test-a, but LOIC-like: a NEW connection per request (ss-attack-flood-noreuse.js)
 #   test-d         like test-b, but LOIC-like: a NEW connection per request (ss-attack-flood-noreuse.js)
+#   CLEAN training data (bias audit, 6 Dec 2026; training only, never used for testing):
+#   train-clean    concentrated flood (1 IP) with the SAME REQUEST MIX as the legit users
+#                  (ss-attack-flood-mixed.js), count only, naive HPA -> only flood behaviour differs
+#   train-surge    NO attack: legit surge 100 -> 500 req/s in 60 s, hold 240 s, down in 60 s,
+#                  naive HPA -> "busy but legit" (a different surge than the Exp 6 test: faster, lower)
 #
 # How: a temporary capture container (tcpdump) is attached to the running
 # gateway pod with "kubectl debug". It shares the pod's network, so it sees the
@@ -56,19 +61,30 @@ case "$SCEN" in
   test-b)        SHAPE=distributed;  BLOCK=false; HPA=naive ;;
   test-c)        SHAPE=concentrated; BLOCK=false; HPA=naive ;;
   test-d)        SHAPE=distributed;  BLOCK=false; HPA=naive ;;
-  *) die "usage: $0 train|train-blocked|test-a|test-b|test-c|test-d" ;;
+  train-clean)   SHAPE=concentrated; BLOCK=false; HPA=naive ;;
+  train-surge)   SHAPE=none;         BLOCK=false; HPA=naive ;;
+  *) die "usage: $0 train|train-blocked|test-a|test-b|test-c|test-d|train-clean|train-surge" ;;
 esac
 case "$SCEN" in
   test-c|test-d) ATTACK_SCRIPT=ss-attack-flood-noreuse.js ;;   # LOIC-like: no keep-alive
+  train-clean)   ATTACK_SCRIPT=ss-attack-flood-mixed.js ;;     # same request mix as legit users
+  train-surge)   ATTACK_SCRIPT=none ;;
   *)             ATTACK_SCRIPT=ss-attack-flood.js ;;
 esac
-if [ "$SHAPE" = concentrated ]; then
+if [ "$SHAPE" = none ]; then
+  ATTACK_PER_POD=0; ATTACK_DESC="none"
+elif [ "$SHAPE" = concentrated ]; then
   ATTACK_PER_POD=$ATTACK_TOTAL; ATTACK_DESC="1 pod (1 IP) x $ATTACK_TOTAL req/s"
 else
   ATTACK_PER_POD=$(( ATTACK_TOTAL / ATTACK_PODS )); ATTACK_DESC="$ATTACK_PODS pods (IPs) x $ATTACK_PER_POD req/s"
 fi
 LEGIT_HOLD=480
 LEGIT_ARGS="RATE=$LEGIT_PER_POD HOLD=$LEGIT_HOLD MAXVU=200"
+LEGIT_DESC="$LEGIT_TOTAL req/s"
+if [ "$SHAPE" = none ]; then   # train-surge: 100 -> 500 req/s (T/2 -> 5T/2) from LEGIT_PODS IPs
+  LEGIT_ARGS="BASE=$LEGIT_PER_POD RATE=$(( T * 5 / 2 / LEGIT_PODS )) RAMP_UP=60 HOLD=240 RAMP_DOWN=60 MAXVU=200"
+  LEGIT_DESC="surge $LEGIT_TOTAL -> $(( T * 5 / 2 )) req/s"
+fi
 ATTACK_ARGS="RATE=$ATTACK_PER_POD RAMP=180 DURATION=300"
 ATTACK_DELAY=60
 
@@ -91,8 +107,8 @@ ATTACK_CIDR=$(cidr attack-load); LEGIT_CIDR=$(cidr legit-load); APP_CIDR=$(cidr 
 cat > "$OUT/config.txt" <<CFG
 recording: $SCEN   (LUCID training / test data)
 proxy: block_attack=$BLOCK   hpa: $HPA (target $T req/s per pod)
-legit:  ss-users.js $LEGIT_PODS pods x ($LEGIT_ARGS) = $LEGIT_TOTAL req/s
-attack: $ATTACK_SCRIPT $ATTACK_DESC = $ATTACK_TOTAL req/s ($ATTACK_ARGS, starts ${ATTACK_DELAY}s after legit)
+legit:  ss-users.js $LEGIT_PODS pods x ($LEGIT_ARGS) = $LEGIT_DESC
+attack: $([ "$SHAPE" = none ] && echo "none" || echo "$ATTACK_SCRIPT $ATTACK_DESC = $ATTACK_TOTAL req/s ($ATTACK_ARGS, starts ${ATTACK_DELAY}s after legit)")
 capture: tcpdump on the gateway pod, client <-> proxy port 8080, snaplen $SNAPLEN
 started: $(date)
 CFG
@@ -159,12 +175,22 @@ job_done() {
 save_logs() { kubectl -n loadgen logs -l job-name="$1" --tail=-1 --prefix --max-log-requests=64 > "$2" 2>&1 || true; }
 
 T0=$(date +%s)
-event "legit traffic start ($LEGIT_PODS IPs x $LEGIT_PER_POD req/s)"
+if [ "$SHAPE" = none ]; then
+  event "legit surge start ($LEGIT_PODS IPs - $LEGIT_DESC)"   # no comma: events.csv is comma-separated
+else
+  event "legit traffic start ($LEGIT_PODS IPs x $LEGIT_PER_POD req/s)"
+fi
 # shellcheck disable=SC2086
 K6_DETACH="$OUT/.legit" ./loadgen/run-k6-multi.sh ss-users.js legit-load "$LEGIT_PODS" $LEGIT_ARGS >/dev/null
+if [ "$SHAPE" = none ]; then
+  : # no attack in this recording
+else
 sleep "$ATTACK_DELAY"
 event "attack start ($ATTACK_DESC)"
-if [ "$SHAPE" = concentrated ]; then
+fi
+if [ "$SHAPE" = none ]; then
+  :
+elif [ "$SHAPE" = concentrated ]; then
   # shellcheck disable=SC2086
   K6_DETACH="$OUT/.attack" ./loadgen/run-k6.sh "$ATTACK_SCRIPT" attack-load $ATTACK_ARGS >/dev/null
 else
@@ -172,9 +198,9 @@ else
   K6_DETACH="$OUT/.attack" ./loadgen/run-k6-multi.sh "$ATTACK_SCRIPT" attack-load "$ATTACK_PODS" \
     $ATTACK_ARGS MAXVU=50 >/dev/null
 fi
-LEGIT_JOB=$(cat "$OUT/.legit"); ATTACK_JOB=$(cat "$OUT/.attack")
+LEGIT_JOB=$(cat "$OUT/.legit"); ATTACK_JOB=$(cat "$OUT/.attack" 2>/dev/null || true)
 
-ATTACK_RUNNING=1
+ATTACK_RUNNING=1; [ "$SHAPE" = none ] && ATTACK_RUNNING=0
 while :; do
   if [ "$ATTACK_RUNNING" = 1 ] && job_done "$ATTACK_JOB"; then
     echo; event "attack finished"; save_logs "$ATTACK_JOB" "$OUT/k6-attack.log"; ATTACK_RUNNING=0
