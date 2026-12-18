@@ -50,7 +50,7 @@ case "$EXP" in
     die "usage: $0 exp1" ;;
 esac
 
-OUT="experiments/results/ss-${EXP}-$(date +%Y%m%d-%H%M%S)"
+OUT="experiments/results/ss-${EXP}${RESULT_SUFFIX:-}-$(date +%Y%m%d-%H%M%S)"   # RESULT_SUFFIX=-gke in the cloud
 mkdir -p "$OUT"
 EVENTS="$OUT/events.csv"; echo "epoch,event" > "$EVENTS"
 event() { echo "$(date +%s),$1" >> "$EVENTS"; log "$1"; }

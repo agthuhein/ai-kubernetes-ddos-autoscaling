@@ -46,7 +46,7 @@ CPU_LIMIT=$(kubectl -n "$NS" get deploy "$DEPLOY" \
   -o jsonpath='{.spec.template.spec.containers[0].resources.limits.cpu}')
 echo "  CPU limit of one $DEPLOY pod: ${CPU_LIMIT:-none}"
 
-OUT="experiments/results/calib-$SVC-$(date +%Y%m%d-%H%M%S)"
+OUT="experiments/results/calib-$SVC${RESULT_SUFFIX:-}-$(date +%Y%m%d-%H%M%S)"   # RESULT_SUFFIX=-gke in the cloud
 mkdir -p "$OUT"
 
 # --- 2. start k6 ----------------------------------------------------------------

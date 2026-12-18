@@ -12,6 +12,8 @@
 #
 # Safe to run again: existing secrets and data are kept.
 # Needs the cluster from "make lab" (includes the ddos-proxy image).
+# GKE: IMAGE_PREFIX=<registry>/ (set by "make gke-up") puts our images' registry in
+# front of the image names in the manifests; empty (kind) = manifests unchanged.
 # =============================================================================
 set -euo pipefail
 
@@ -22,6 +24,13 @@ CLUSTER="${CLUSTER:-ai-ddos-lab}"
 NS=seatsurge
 K8S=k8s/app/seatsurge
 SERVICES="event-service user-service booking-service"
+
+IMAGE_PREFIX="${IMAGE_PREFIX:-}"
+# apply a manifest from stdin, with IMAGE_PREFIX in front of our own images
+k_apply() {
+  sed -e "s#image: seatsurge/#image: ${IMAGE_PREFIX}seatsurge/#" -e "s#image: ddos-proxy:#image: ${IMAGE_PREFIX}ddos-proxy:#" \
+    | kubectl apply -f -
+}
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 ok()   { printf '\033[1;32m    %s\033[0m\n' "$*"; }
@@ -135,9 +144,9 @@ deploy() {
   set_service_passwords
 
   step "Services"
-  kubectl apply -f $K8S/20-event-service.yaml >/dev/null
-  kubectl apply -f $K8S/40-user-service.yaml >/dev/null
-  kubectl apply -f $K8S/50-booking-service.yaml >/dev/null
+  k_apply < $K8S/20-event-service.yaml >/dev/null
+  k_apply < $K8S/40-user-service.yaml >/dev/null
+  k_apply < $K8S/50-booking-service.yaml >/dev/null
   kubectl apply -f $K8S/90-podmonitor-event-service.yaml >/dev/null
   kubectl apply -f $K8S/25-headless-services.yaml >/dev/null
   for svc in $SERVICES; do
@@ -154,7 +163,7 @@ deploy() {
   attack_cidr=$(kubectl get node -l testbed/role=attack-load -o jsonpath='{.items[0].spec.podCIDR}')
   ok "attack node range: $attack_cidr"
   # put the real attack range into the manifest, then apply
-  sed "s#0.0.0.0/32#$attack_cidr#" $K8S/30-gateway.yaml | kubectl apply -f - >/dev/null
+  sed "s#0.0.0.0/32#$attack_cidr#" $K8S/30-gateway.yaml | k_apply >/dev/null
   kubectl -n $NS rollout restart deploy/gateway >/dev/null
   kubectl -n $NS rollout status deploy/gateway --timeout=180s
   sleep 10

@@ -27,7 +27,7 @@
 # Labels for training come from the IP ranges (attack-load node = attack). They
 # are saved in labels.env next to the capture. LUCID itself never sees them.
 #
-# Output: experiments/lucid-data/<scenario>-<time>/
+# Output: experiments/lucid-data/<scenario>-<time>/   (GKE: experiments/lucid-data-gke/...)
 #   capture.pcap.gz  labels.env  events.csv  config.txt  capture.log  k6-*.log  summary.md
 #
 # Env: EVENT_TARGET=200  ATTACK_X=4  LEGIT_PODS=5  ATTACK_PODS=32  SNAPLEN=192
@@ -46,7 +46,7 @@ SNAPLEN="${SNAPLEN:-192}"          # bytes kept per packet: all headers + start 
 NS=seatsurge
 DEP=event-service
 GW=gateway
-IMG=lucid-sidecar:v1
+IMG="${IMAGE_PREFIX:-}lucid-sidecar:v1"   # GKE: from Artifact Registry
 CAP="lucid-cap-$(date +%H%M%S)"    # name of the temporary capture container
 
 log() { printf '\n\033[1;34m[%s] %s\033[0m\n' "$(date +%H:%M:%S)" "$*"; }
@@ -88,7 +88,7 @@ fi
 ATTACK_ARGS="RATE=$ATTACK_PER_POD RAMP=180 DURATION=300"
 ATTACK_DELAY=60
 
-OUT="experiments/lucid-data/${SCEN}-$(date +%Y%m%d-%H%M%S)"
+OUT="experiments/lucid-data${RESULT_SUFFIX:-}/${SCEN}-$(date +%Y%m%d-%H%M%S)"   # RESULT_SUFFIX=-gke in the cloud
 mkdir -p "$OUT"
 EVENTS="$OUT/events.csv"; echo "epoch,event" > "$EVENTS"
 event() { echo "$(date +%s),$1" >> "$EVENTS"; log "$1"; }
@@ -99,7 +99,7 @@ event() { echo "$(date +%s),$1" >> "$EVENTS"; log "$1"; }
 kubectl get nodes >/dev/null 2>&1 || die "cluster not reachable. Run: make up"
 kubectl -n $NS get deploy $DEP $GW >/dev/null 2>&1 || die "SeatSurge not deployed. Run: make up"
 APP_NODE=$(kubectl get nodes -l testbed/role=app -o jsonpath='{.items[0].metadata.name}')
-docker exec "$APP_NODE" crictl images 2>/dev/null | grep -q 'lucid-sidecar' \
+[ -n "${IMAGE_PREFIX:-}" ] || docker exec "$APP_NODE" crictl images 2>/dev/null | grep -q 'lucid-sidecar' \
   || die "capture image not in the cluster. Run: make lucid-image"
 cidr() { kubectl get nodes -l "testbed/role=$1" -o jsonpath='{.items[0].spec.podCIDR}'; }
 ATTACK_CIDR=$(cidr attack-load); LEGIT_CIDR=$(cidr legit-load); APP_CIDR=$(cidr app)

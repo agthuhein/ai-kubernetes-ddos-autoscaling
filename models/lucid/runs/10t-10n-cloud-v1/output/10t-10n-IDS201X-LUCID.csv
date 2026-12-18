@@ -1,0 +1,2 @@
+Model,Samples,Accuracy,F1Score,Hyper-parameters,Validation Set
+IDS201X-LUCID,8304,0.9476,0.9444,"{'batch_size': 1024, 'dropout': None, 'kernels': 64, 'learning_rate': 0.1, 'regularization': None}",/work/data/lucid/prep/UNB201X-GKE/10t-10n-IDS201X-dataset-balanced-val.hdf5

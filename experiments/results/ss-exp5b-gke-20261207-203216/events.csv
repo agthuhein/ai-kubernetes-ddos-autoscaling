@@ -1,0 +1,6 @@
+epoch,event
+1796672043,legit traffic start (5 IPs x 20 req/s)
+1796672105,attack start (32 pods x 25 req/s - keep-alive)
+1796672419,attack finished
+1796672771,legit traffic finished
+1796672782,run end

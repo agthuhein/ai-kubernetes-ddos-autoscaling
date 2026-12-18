@@ -75,7 +75,10 @@ case "$LUCID_MODEL" in
   clean)
     [ "$MODEL" = adapted ] || { echo "LUCID_MODEL=clean is for Exp 5 and 6 only" >&2; exit 1; }
     MODEL=clean; IMG=lucid-detector:v3; MODEL_RUN=10t-10n-clean-v1; SUFFIX="-clean" ;;
-  *) echo "LUCID_MODEL must be adapted or clean" >&2; exit 1 ;;
+  cloud)   # same method as adapted, but trained on GKE recordings (lucid-detector:v4; results: ...-cloudmodel)
+    [ "$MODEL" = adapted ] || { echo "LUCID_MODEL=cloud is for Exp 5 and 6 only" >&2; exit 1; }
+    MODEL=cloud; IMG=lucid-detector:v4; MODEL_RUN=10t-10n-cloud-v1; SUFFIX="-cloudmodel" ;;
+  *) echo "LUCID_MODEL must be adapted, clean or cloud" >&2; exit 1 ;;
 esac
 [ "$RECHECK" = true ] && SUFFIX="${SUFFIX}-recheck"
 [ "$ACTION" = limit ] && SUFFIX="${SUFFIX}-limit${LIMIT_RPS}"
@@ -115,7 +118,7 @@ fi
 ATTACK_ARGS="RATE=$ATTACK_PER_POD RAMP=180 DURATION=300"
 ATTACK_DELAY=60
 
-OUT="experiments/results/ss-${EXP}${SUFFIX}-$(date +%Y%m%d-%H%M%S)"
+OUT="experiments/results/ss-${EXP}${SUFFIX}${RESULT_SUFFIX:-}-$(date +%Y%m%d-%H%M%S)"   # RESULT_SUFFIX=-gke in the cloud
 mkdir -p "$OUT"
 EVENTS="$OUT/events.csv"; echo "epoch,event" > "$EVENTS"
 event() { echo "$(date +%s),$1" >> "$EVENTS"; log "$1"; }
@@ -143,7 +146,8 @@ log "$TITLE  ->  results in $OUT"
 # 1. Preflight + reset + LUCID sidecar
 # --------------------------------------------------------------------------
 APP_NODE=$(kubectl get nodes -l testbed/role=app -o jsonpath='{.items[0].metadata.name}')
-docker exec "$APP_NODE" crictl images 2>/dev/null | grep 'lucid-detector' | grep -q "${IMG#*:}" \
+# kind: the image must be loaded into the node. GKE (IMAGE_PREFIX set): pulled from Artifact Registry.
+[ -n "${IMAGE_PREFIX:-}" ] || docker exec "$APP_NODE" crictl images 2>/dev/null | grep 'lucid-detector' | grep -q "${IMG#*:}" \
   || die "LUCID detector image $IMG not in the cluster. Run: make lucid-detector-image (Exp 4), make lucid-adapted-image (Exp 5, 6) or make lucid-clean-image (LUCID_MODEL=clean)"
 for i in $(seq 1 36); do
   kubectl get --raw "/apis/external.metrics.k8s.io/v1beta1" 2>/dev/null \
@@ -164,7 +168,7 @@ kubectl -n loadgen delete jobs -l app=k6 --ignore-not-found >/dev/null 2>&1 || t
 kubectl -n $NS delete hpa $DEP --ignore-not-found >/dev/null
 kubectl -n $NS patch deploy $GW --type=strategic -p "$(cat <<JSON
 {"spec":{"template":{"spec":{"containers":[{
-  "name":"lucid","image":"$IMG","imagePullPolicy":"IfNotPresent",
+  "name":"lucid","image":"${IMAGE_PREFIX:-}$IMG","imagePullPolicy":"IfNotPresent",
   "env":[{"name":"POD_IP","valueFrom":{"fieldRef":{"fieldPath":"status.podIP"}}},
          {"name":"THRESHOLD","value":"$THRESHOLD"},{"name":"IP_RULE","value":"$IP_RULE"},
          {"name":"CONSECUTIVE","value":"$CONSECUTIVE"},{"name":"BLOCK_TTL","value":"$BLOCK_TTL"},

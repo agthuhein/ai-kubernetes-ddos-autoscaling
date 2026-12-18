@@ -58,7 +58,7 @@ LEGIT_ARGS="RATE=$LEGIT_PER_POD HOLD=720 MAXVU=200"
 ATTACK_ARGS="RATE=$ATTACK_PER_POD RAMP=180 DURATION=300"
 ATTACK_DELAY=60
 
-OUT="experiments/results/ss-${EXP}-$(date +%Y%m%d-%H%M%S)"
+OUT="experiments/results/ss-${EXP}${RESULT_SUFFIX:-}-$(date +%Y%m%d-%H%M%S)"   # RESULT_SUFFIX=-gke in the cloud
 mkdir -p "$OUT"
 EVENTS="$OUT/events.csv"; echo "epoch,event" > "$EVENTS"
 event() { echo "$(date +%s),$1" >> "$EVENTS"; log "$1"; }

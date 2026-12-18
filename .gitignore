@@ -53,6 +53,7 @@ cluster/.cache/
 
 # LUCID: skip raw k6 logs of the recordings, long training logs and watch output
 experiments/lucid-data/**/k6-*.log
+experiments/lucid-data-gke/**/k6-*.log
 models/lucid/runs/**/training-log.txt
 watch_*
 # ...but keep the small trained LUCID models (~50 KB each)

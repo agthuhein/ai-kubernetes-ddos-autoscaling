@@ -63,8 +63,15 @@ kubectl -n ipcheck wait --for=condition=Ready pod --all --timeout=180s >/dev/nul
 ok=1
 for who in legit attack; do
   pod_ip=$(kubectl -n ipcheck get pod "curl-$who" -o jsonpath='{.status.podIP}')
-  seen=$(kubectl -n ipcheck exec "curl-$who" -- curl -s http://whoami.ipcheck.svc/ \
-         | awk '/^RemoteAddr:/ {print $2}' | cut -d: -f1)
+  # A new pod's route to a new Service can need a minute on fresh cloud nodes
+  # (GKE: curl exit 7). Try for up to 2 minutes before calling it a failure.
+  seen=""
+  for try in $(seq 1 24); do
+    seen=$(kubectl -n ipcheck exec "curl-$who" -- curl -s --max-time 5 http://whoami.ipcheck.svc/ 2>/dev/null \
+           | awk '/^RemoteAddr:/ {print $2}' | cut -d: -f1) || true
+    [ -n "$seen" ] && break
+    sleep 5
+  done
   if [ "$seen" = "$pod_ip" ]; then res="OK"; else res="MISMATCH"; ok=0; fi
   printf '  %-7s pod IP %-15s app saw %-15s %s\n' "$who" "$pod_ip" "$seen" "$res"
 done

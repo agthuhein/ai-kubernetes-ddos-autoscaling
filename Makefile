@@ -6,6 +6,21 @@
 CLUSTER := ai-ddos-lab
 export KUBECONFIG ?= $(HOME)/.kube/config
 
+# --- Google Cloud (GKE) ----------------------------------------------------------
+# The same experiment commands run on GKE when kubectl points to a GKE cluster
+# (context "gke_<project>_<zone>_<cluster>", set by "make gke-up"): our images
+# then come from Artifact Registry and result folders get the suffix "-gke".
+# With the kind context nothing changes.
+GKE_REGION ?= europe-west4
+GKE_ZONE ?= europe-west4-a
+GKE_CLUSTER ?= ai-ddos-gke
+KCTX := $(shell kubectl config current-context 2>/dev/null)
+ifneq ($(filter gke_%,$(KCTX)),)
+GKE_PROJECT ?= $(word 2,$(subst _, ,$(KCTX)))
+export IMAGE_PREFIX := $(GKE_REGION)-docker.pkg.dev/$(GKE_PROJECT)/thesis/
+export RESULT_SUFFIX := -gke
+endif
+
 # HPA target for event-service (req/s per pod), from calibration with the
 # full traffic mix:  PROFILE=users make calibrate  -> "suggested HPA target"
 EVENT_TARGET ?= 200
@@ -26,7 +41,8 @@ SVC ?= event
         lucid-train-image lucid-train-check lucid-preprocess lucid-train lucid-test \
         lucid-detector-image lucid-lab-test \
         lucid-adapted-prep lucid-adapted-train lucid-adapted-test lucid-adapted-image \
-        lucid-bias-audit lucid-clean-prep lucid-clean-train lucid-clean-test lucid-clean-image lucid-clean-audit
+        lucid-bias-audit lucid-clean-prep lucid-clean-train lucid-clean-test lucid-clean-image lucid-clean-audit \
+        gke-up gke-images gke-deploy gke-down gke-status where
 
 help:
 	@echo "DAILY"
@@ -65,6 +81,13 @@ help:
 	@echo "  make status      - nodes and pods"
 	@echo "  make forward     - gateway -> http://localhost:18080 (Postman: SeatSurge - k8s)"
 	@echo "  make build / make deploy / make down"
+	@echo ""
+	@echo "GOOGLE CLOUD (GKE, costs money while the cluster exists - always end with make gke-down)"
+	@echo "  make gke-up      - GKE cluster + monitoring + images + SeatSurge + test (~20 min)"
+	@echo "  make gke-down    - delete the GKE cluster (end of every cloud session)"
+	@echo "  make gke-status / make where  - GKE nodes / which cluster kubectl talks to"
+	@echo "  then the same commands: make exp1, exp2, exp3a/b, exp4a, exp5a/b, exp6  -> results ss-*-gke-*"
+	@echo "  back to kind: make up (or: kubectl config use-context kind-$(CLUSTER))"
 	@echo ""
 	@echo "TOOLS"
 	@echo "  make grafana     - Grafana on http://localhost:3000"
@@ -324,6 +347,38 @@ lucid-clean-image:
 	cp $(CLEAN_DIR)/weights.npz sidecar/lucid/model-clean/weights.npz
 	docker build -f sidecar/lucid/Dockerfile.detector --build-arg MODEL_DIR=model-clean -t lucid-detector:v3 sidecar/lucid
 	kind load docker-image lucid-detector:v3 --name $(CLUSTER)
+
+# --- LUCID cloud model (10t-10n-cloud-v1): SAME method as the adapted model, but the
+# own recordings come from GKE (experiments/lucid-data-gke/train-* and train-blocked-*).
+# Record on GKE: SNAPLEN=65535 make lucid-record SCEN=train / SCEN=train-blocked
+CLOUD_RUN := 10t-10n-cloud-v1
+CLOUD_DIR := models/lucid/runs/$(CLOUD_RUN)
+CLOUD_H5 := $(CLOUD_DIR)/output/10t-10n-IDS201X-LUCID.h5
+CLOUD_TRAIN ?= $(lastword $(sort $(wildcard experiments/lucid-data-gke/train-2*))) $(lastword $(sort $(wildcard experiments/lucid-data-gke/train-blocked-*)))
+lucid-cloud-prep:
+	@test $(words $(CLOUD_TRAIN)) -eq 2 || { echo "need both GKE recordings: SNAPLEN=65535 make lucid-record SCEN=train  and  SCEN=train-blocked (on GKE)"; exit 1; }
+	@mkdir -p $(PREP)/IDSGKE $(PREP)/UNB201X-GKE
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/build_dataset.py --lucid /opt/lucid \
+	  --out /work/$(PREP)/IDSGKE --id IDSGKE --train $(CLOUD_TRAIN)
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u /opt/lucid/lucid_dataset_parser.py \
+	  --balance_folder /work/$(PREP)/IDS2017 /work/$(PREP)/IDS2018 /work/$(PREP)/IDSGKE --output_folder /work/$(PREP)/UNB201X-GKE
+	@ls -l $(PREP)/IDSGKE $(PREP)/UNB201X-GKE
+lucid-cloud-train:
+	@mkdir -p $(CLOUD_DIR)
+	$(LUCID_TRAIN_RUN) -w /work/$(CLOUD_DIR) $(LUCID_TRAIN_IMAGE) python -u /opt/lucid/lucid_cnn.py \
+	  --train /work/$(PREP)/UNB201X-GKE 2>&1 | tee $(CLOUD_DIR)/training-log.txt
+lucid-cloud-test:
+	for d in UNB201X-GKE IDS2017 IDS2018 IDSGKE IDSLAB; do \
+	  $(LUCID_TRAIN_RUN) -w /work/$(CLOUD_DIR) $(LUCID_TRAIN_IMAGE) python -u /opt/lucid/lucid_cnn.py \
+	    --predict /work/$(PREP)/$$d --model /work/$(CLOUD_H5) || exit 1; done
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/export_weights.py $(CLOUD_H5) $(CLOUD_DIR)/weights.npz
+	$(LUCID_TRAIN_RUN) -w /work $(LUCID_TRAIN_IMAGE) python -u models/lucid/test_public.py $(CLOUD_H5) $(CLOUD_DIR)/weights.npz \
+	  $(PREP)/UNB201X-GKE $(PREP)/IDS2017 $(PREP)/IDS2018 $(PREP)/IDSGKE $(PREP)/IDSLAB --out $(CLOUD_DIR)/test-results.md
+# copies the weights for the v4 image; build + push it with: make gke-images
+lucid-cloud-image:
+	@mkdir -p sidecar/lucid/model-cloud
+	cp $(CLOUD_DIR)/weights.npz sidecar/lucid/model-cloud/weights.npz
+	@echo "weights in sidecar/lucid/model-cloud - now run: make gke-images  (pushes lucid-detector:v4)"
 calibrate:
 	./experiments/ss-calibrate.sh $(SVC)
 results:
@@ -340,3 +395,30 @@ grafana:
 	kubectl -n monitoring port-forward svc/kps-grafana 3000:80
 prometheus:
 	kubectl -n monitoring port-forward svc/kps-prometheus 19090:9090
+
+# --- Google Cloud (GKE) ------------------------------------------------------------
+GKE_ENV = GKE_REGION=$(GKE_REGION) GKE_ZONE=$(GKE_ZONE) GKE_CLUSTER=$(GKE_CLUSTER)
+gke-up:
+	$(GKE_ENV) ./cluster/gke-setup.sh
+	$(GKE_ENV) ./cluster/gke-images.sh
+	$(MAKE) gke-deploy
+gke-images:
+	$(GKE_ENV) ./cluster/gke-images.sh
+gke-deploy:
+	@case "$$(kubectl config current-context)" in gke_*) ;; *) echo "kubectl is not on a GKE cluster - run make gke-up"; exit 1;; esac
+	IMAGE_PREFIX=$(GKE_REGION)-docker.pkg.dev/$$(gcloud config get-value project 2>/dev/null)/thesis/ ./app/scripts/seatsurge.sh deploy
+	@# Cloud calibration (6 Dec 2026): at 2 vCPU MySQL was the bottleneck on GKE (CPU at its
+	@# limit in Exp 1; a cloud vCPU is much slower than an M3 core) -> 4 vCPU in the cloud.
+	kubectl -n seatsurge set resources statefulset/mysql -c mysql --requests=cpu=1,memory=512Mi --limits=cpu=4,memory=1Gi
+	kubectl -n seatsurge rollout status statefulset/mysql --timeout=300s
+	sleep 20
+	./app/scripts/seatsurge.sh test
+gke-down:
+	$(GKE_ENV) ./cluster/gke-teardown.sh
+gke-status:
+	gcloud container clusters list
+	kubectl get nodes -L testbed/role,node.kubernetes.io/instance-type
+where:
+	@echo "kubectl context: $(KCTX)"
+	@echo "image prefix:    $(if $(IMAGE_PREFIX),$(IMAGE_PREFIX),(kind: local images))"
+	@echo "result suffix:   $(if $(RESULT_SUFFIX),$(RESULT_SUFFIX),(none: local results))"

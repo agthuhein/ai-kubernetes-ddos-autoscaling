@@ -55,7 +55,7 @@ ATTACK_ARGS="RATE=$(( T * ATTACK_X )) RAMP=180 DURATION=300"
 ATTACK_DELAY=60
 
 RUN="$EXP"
-OUT="experiments/results/ss-${RUN}-$(date +%Y%m%d-%H%M%S)"
+OUT="experiments/results/ss-${RUN}${RESULT_SUFFIX:-}-$(date +%Y%m%d-%H%M%S)"   # RESULT_SUFFIX=-gke in the cloud
 mkdir -p "$OUT"
 EVENTS="$OUT/events.csv"; echo "epoch,event" > "$EVENTS"
 event() { echo "$(date +%s),$1" >> "$EVENTS"; log "$1"; }
