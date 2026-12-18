@@ -1,7 +1,7 @@
 # Thesis Experiment Plan (final)
 
 Thesis: *AI-Assisted Security-Aware Autoscaling for Kubernetes Microservices Under DDoS Attacks*.
-Last updated 2026-12-06 (experiments renumbered; see "History" below).
+Last updated 2026-12-18: final. Results are in [`results.md`](results.md).
 
 ## Research questions
 1. **RQ1:** Can an existing DDoS detection model (LUCID) be adapted to a Kubernetes environment, and how accurate is it there?
@@ -9,7 +9,7 @@ Last updated 2026-12-06 (experiments renumbered; see "History" below).
 3. **RQ3:** What is the effect on legitimate users (latency, errors, SLA violations)?
 
 ## Testbed
-kind on a MacBook Pro M3 Pro: 1 control plane + nodes labelled `testbed/role` = `app`,
+Two environments, with the same scripts and traffic: **kind** on a MacBook Pro M3 Pro and **GKE** (europe-west4-a). In kind: 1 control plane + nodes labelled `testbed/role` = `app`,
 `legit-load`, `attack-load`, `monitoring`. k6 runs inside the cluster, so legit and attack
 traffic come from different pod IP ranges (no NAT); the ranges are only used as the truth for
 counting mistakes. Application: SeatSurge (Spring Boot microservices + MySQL) behind a gateway
@@ -49,6 +49,20 @@ Each experiment is run at least 3 times; results are reported as mean (and sprea
   recordings; live as attack/legit requests blocked).
 - Cost: max pods, pod-minutes, CPU/memory.
 - Users: legit P95/P99 latency, legit error rate, SLA violations.
+
+## Cloud phase (7–10 Dec 2026)
+- Exp 1–6 were repeated on GKE with the laptop-trained models (3 runs each). The results folders end in `-gke-*`.
+- The HPA target was calibrated again in the cloud and stayed at 200 req/s per pod. MySQL got 4 vCPU.
+- The laptop-adapted LUCID model did not transfer to the cloud (Exp 5a: 21 % of the attack stopped, compared with 100 % locally).
+- LUCID was retrained on GKE recordings: the cloud model, `make exp5a LUCID_MODEL=cloud`.
+  - Exp 5a: 99.8 % stopped, 1 pod, 0 % users hurt. This passed the criterion set before the run.
+  - Exp 5b: 15.8 % stopped. This failed the criterion.
+
+## Status
+All experiments are finished. Success criteria were fixed before each variant was run, and every result is reported, passed or failed. Future work:
+- the distributed flood (features that look across flows or IPs)
+- a layered defence
+- Yo-Yo attacks
 
 ## History
 Until 2026-12-05 the plan also had two simulated-detector experiments: a "perfect" oracle
