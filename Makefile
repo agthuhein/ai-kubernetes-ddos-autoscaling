@@ -1,16 +1,8 @@
-# =============================================================================
-# Thesis lab: Kubernetes HPA under DDoS, on the SeatSurge microservice app.
-# Run "make" or "make help" for the list of commands.
-# Lab use only: all attack traffic stays inside the local kind cluster.
-# =============================================================================
 CLUSTER := ai-ddos-lab
 export KUBECONFIG ?= $(HOME)/.kube/config
 
-# --- Google Cloud (GKE) ----------------------------------------------------------
-# The same experiment commands run on GKE when kubectl points to a GKE cluster
-# (context "gke_<project>_<zone>_<cluster>", set by "make gke-up"): our images
-# then come from Artifact Registry and result folders get the suffix "-gke".
-# With the kind context nothing changes.
+# --- Google Cloud (GKE) ----
+
 GKE_REGION ?= europe-west4
 GKE_ZONE ?= europe-west4-a
 GKE_CLUSTER ?= ai-ddos-gke
@@ -264,11 +256,6 @@ lucid-lab-test:
 	  data/lucid/lab-full experiments/lucid-data $(LAB_SCENS) --out $(LUCID_RUN_DIR)/lab-results.md
 
 # --- ADAPTED LUCID (Exp 5, 6): same paper method, public data + recordings of OUR cluster ---
-# Training recordings (full packets):  SNAPLEN=65535 make lucid-record SCEN=train
-#                                      SNAPLEN=65535 make lucid-record SCEN=train-blocked
-# The lab data is a third dataset ("IDSLAB") next to IDS2017 / IDS2018: LUCID's own preprocessing
-# per dataset, then the equal-share mix (--balance_folder) of all three, then the same grid search.
-# Offline tests use the test-a..d recordings, which are never used for training.
 ADAPTED_RUN := 10t-10n-adapted-v1
 ADAPTED_DIR := models/lucid/runs/$(ADAPTED_RUN)
 ADAPTED_H5 := $(ADAPTED_DIR)/output/10t-10n-IDS201X-LUCID.h5
@@ -309,9 +296,7 @@ lucid-bias-audit:
 	  --model public=$(LUCID_RUN_DIR)/weights.npz --model adapted=$(ADAPTED_DIR)/weights.npz \
 	  --out $(ADAPTED_DIR)/bias-audit.md
 # Clean model: same LUCID method and 11 features, cleaned lab data:
-#   no train-blocked (403 answers labelled "attack"), + legit surge, attack with the legit request mix.
-# Recordings (full packets):  SNAPLEN=65535 make lucid-record SCEN=train-clean
-#                             SNAPLEN=65535 make lucid-record SCEN=train-surge
+SNAPLEN=65535 make lucid-record SCEN=train-surge
 CLEAN_RUN := 10t-10n-clean-v1
 CLEAN_DIR := models/lucid/runs/$(CLEAN_RUN)
 CLEAN_H5 := $(CLEAN_DIR)/output/10t-10n-IDS201X-LUCID.h5

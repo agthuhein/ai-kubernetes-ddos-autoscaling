@@ -1,11 +1,3 @@
-# =============================================================================
-# Headless Services for the gateway (Nginx).
-# clusterIP: None -> the DNS name returns the IPs of all READY pods instead of
-# one virtual IP. Nginx re-reads it every 5 s and balances over every pod, so
-# pods added by the HPA receive traffic right away (see app/gateway/default.conf).
-# The normal Services (event-service, ...) stay unchanged for service-to-service
-# calls such as booking-service -> event-service.
-# =============================================================================
 apiVersion: v1
 kind: Service
 metadata:

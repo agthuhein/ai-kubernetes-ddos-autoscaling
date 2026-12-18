@@ -1,20 +1,3 @@
-#!/usr/bin/env bash
-# =============================================================================
-# SeatSurge - bring the app up in the kind cluster with ONE command.
-#
-#   app/scripts/seatsurge.sh up       build images + deploy everything (+ test)
-#   app/scripts/seatsurge.sh build    build images and load them into kind
-#   app/scripts/seatsurge.sh deploy   deploy / update everything in the cluster
-#   app/scripts/seatsurge.sh test     quick end-to-end test through the gateway
-#   app/scripts/seatsurge.sh status   show pods
-#   app/scripts/seatsurge.sh forward  gateway -> http://localhost:18080 (Postman)
-#   app/scripts/seatsurge.sh down     delete the seatsurge namespace (app + data)
-#
-# Safe to run again: existing secrets and data are kept.
-# Needs the cluster from "make lab" (includes the ddos-proxy image).
-# GKE: IMAGE_PREFIX=<registry>/ (set by "make gke-up") puts our images' registry in
-# front of the image names in the manifests; empty (kind) = manifests unchanged.
-# =============================================================================
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -76,7 +59,6 @@ create_secrets() {
 }
 
 # Run SQL as root inside the MySQL pod (over TCP = the real server, not the
-# temporary one MySQL uses while it runs its first-start scripts).
 mysql_root() {
   kubectl -n $NS exec -i mysql-0 -- sh -c 'mysql -h127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD" --silent "$@"' -- "$@"
 }
@@ -93,9 +75,6 @@ wait_for_mysql() {
   fail "MySQL not ready after 5 minutes (kubectl -n $NS logs mysql-0)"
 }
 
-# ensure_database <db> <table> <sql-file>
-# On a brand-new MySQL the init scripts create every database on first start.
-# On an OLDER MySQL (created before a service existed) we run the script now.
 ensure_database() {
   local db=$1 table=$2 file=$3
   for _ in $(seq 1 24); do      # first start may still be loading the seed data

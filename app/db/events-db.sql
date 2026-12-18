@@ -1,8 +1,5 @@
--- =====================================================================
 -- SeatSurge - event-service database
--- Creates the schema, the tables and dummy data (10 venues, 2000 events).
--- Run:  mysql -uroot -p < app/db/events-db.sql
--- =====================================================================
+
 
 -- 1. Schema + service user (dev password; Kubernetes will use a Secret later)
 DROP DATABASE IF EXISTS events;
@@ -53,7 +50,6 @@ INSERT INTO venue (name, city, capacity) VALUES
   ('Teatro alla Scala',   'Milan',       2000);
 
 -- 4. Dummy data: 2000 events, generated from a number sequence (1..2000).
---    Same result every time -> every experiment starts with identical data.
 SET SESSION cte_max_recursion_depth = 3000;
 
 INSERT INTO event (venue_id, title, artist, category, starts_at,

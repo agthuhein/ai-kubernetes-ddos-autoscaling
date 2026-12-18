@@ -3,7 +3,6 @@ fullnameOverride: kps
 alertmanager:
   enabled: false
 
-# These control-plane components are not reachable for scraping in kind.
 kubeEtcd:
   enabled: false
 kubeControllerManager:

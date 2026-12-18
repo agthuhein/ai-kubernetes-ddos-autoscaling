@@ -23,10 +23,6 @@ ENV_DESC="$*"
 
 kubectl get ns "$NS" >/dev/null 2>&1 || kubectl create ns "$NS" >/dev/null
 
-# Scripts live in two ConfigMaps so the ./lib/common.js import resolves:
-#   /k6            <- top-level scripts
-#   /k6/lib        <- shared library
-# (--from-file on a directory does not recurse, so lib/ is excluded here.)
 kubectl -n "$NS" create configmap k6-scripts \
   --from-file=loadgen/k6/ --dry-run=client -o yaml \
   | kubectl apply -f - >/dev/null
@@ -73,8 +69,6 @@ spec:
           configMap: { name: k6-lib }
 YAML
 
-# Detached mode (used by experiments/run-experiment.sh): write the Job name to
-# the file given in K6_DETACH and return immediately instead of following logs.
 if [ -n "${K6_DETACH:-}" ]; then
   echo "$NAME" > "$K6_DETACH"
   exit 0

@@ -1,12 +1,3 @@
-#!/usr/bin/env bash
-# Build the testbed images for GKE (x86 / linux/amd64) and push them to
-# Artifact Registry. The Mac builds ARM images for kind; GKE e2 machines are
-# x86, so we cross-build with docker buildx. Same Dockerfiles and same tags as
-# kind, only with the registry in front:
-#   <region>-docker.pkg.dev/<project>/thesis/seatsurge/<svc>:v1
-#   .../ddos-proxy:v1   .../lucid-detector:v1 (public model, Exp 4)
-#   .../lucid-detector:v2 (adapted model, Exp 5/6)   .../lucid-detector:v3 (clean model)   .../lucid-detector:v4 (cloud model)
-# Public images (mysql, nginx, grafana/k6, curl) are pulled from Docker Hub as usual.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

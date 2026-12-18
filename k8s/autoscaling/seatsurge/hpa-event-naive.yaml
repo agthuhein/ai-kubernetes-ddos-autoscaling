@@ -1,13 +1,3 @@
-# HPA for event-service. Exp 1, 2: NAIVE - scales on ALL requests to event-service (legit + attack)
-#
-# The metric is measured by the detector proxy in the gateway pod and served
-# by prometheus-adapter as an EXTERNAL metric (selector backend: event).
-# AverageValue = metric / number of pods, i.e. "req/s per pod".
-#
-# __TARGET__ is replaced by the experiment runner with the value from
-# calibration (make ss-calibrate SVC=event -> about 50% of one pod's capacity).
-# Same target and behaviour in every experiment: only the metric differs
-# between the naive and the legit HPA.
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:

@@ -1,19 +1,3 @@
-// SeatSurge calibration: how many requests per second can ONE pod handle?
-//
-// Sends traffic in steps (e.g. 20, 40, 80 ... 400 req/s, 45 s each) and
-// prints one table row per step: achieved req/s, P50/P90/P95/P99, errors.
-// The last step that is still "OK" is the pod's capacity; the HPA target
-// is set to about 50% of it (same rule as the Bookinfo pilot).
-//
-// Run it with:  make calibrate SVC=event   (add PROFILE=users for the full mix)
-//
-// Environment (all optional):
-//   PROFILE  browse | users      browse = event-service reads only,
-//                                users  = the full experiment mix (ss-users.js)
-//   LEVELS   20,40,80,...,400    req/s steps
-//   STEP     45                  seconds per step
-//   WARMUP   30                  seconds of warm-up at the first level (JVM JIT)
-//   P95_LIMIT_MS 250            a step is "OK" only if P95 stays below this
 import http from 'k6/http';
 import { check } from 'k6';
 

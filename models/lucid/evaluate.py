@@ -1,16 +1,3 @@
-"""Offline evaluation of the trained LUCID model on recordings it has never seen.
-
-1. Checks that the numpy detector (sidecar/lucid/lucid_model.py) gives the same
-   scores as TensorFlow (the original Keras model).
-2. Per SAMPLE (one connection in one 10 s window), threshold 0.5 as in LUCID:
-   accuracy, precision, TPR (attack caught), FPR (legit wrongly flagged), F1.
-3. Per CLIENT IP and window, as the proxy will block (majority rule: an IP is
-   flagged when more than half of its connections in that window are flagged):
-   legit IPs wrongly flagged, attack IPs caught, first detection after the attack start.
-
-usage: python evaluate.py <model.h5> <weights.npz> <dataset dir> <recordings dir> <name>... [--out report.md]
-       name = test-a, test-b, ...  (files <tw>t-<n>n-<name>-test.hdf5 / -keys.npz in <dataset dir>)
-"""
 import argparse, glob, os, sys
 import numpy as np
 import h5py

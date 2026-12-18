@@ -1,23 +1,3 @@
-#!/usr/bin/env bash
-# Run a k6 script as MANY small pods at once (Exp 3-6), so the traffic comes from
-# many different client IPs - like many users, or a botnet.
-# (loadgen/run-k6.sh = one pod / one IP; it is unchanged and still used by Exp 1, 2 and the 1-IP attacks.)
-#
-# Usage:
-#   loadgen/run-k6-multi.sh <script> <role> <pods> [KEY=VALUE ...]
-#     <script>  file under loadgen/k6/
-#     <role>    legit-load | attack-load   (which node = which IP range)
-#     <pods>    how many pods (= how many client IPs)
-#     KEY=VALUE k6 env vars; RATE etc. are PER POD
-#
-# Example (32 attacker IPs x 25 req/s = 800 req/s):
-#   loadgen/run-k6-multi.sh ss-attack-flood.js attack-load 32 RATE=25 RAMP=180 DURATION=300 MAXVU=50
-#
-# Each pod is small (64 Mi request, 192 Mi limit; a k6 pod at ~25 req/s uses
-# ~50 Mi). Every pod tags its metrics with instance=<pod name>, otherwise the
-# pods would overwrite each other's series in Prometheus (plus traffic/profile,
-# see TAGS below).
-# K6_DETACH=<file>: write the Job name to <file> and return immediately.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

@@ -1,12 +1,3 @@
-#!/usr/bin/env bash
-# Create the thesis testbed on kind (SeatSurge is deployed afterwards by
-# app/scripts/seatsurge.sh, see "make up").
-#   1. kind cluster (1 control-plane + 4 role workers)
-#   2. metrics-server (needed by the CPU-based HPA)
-#   3. kube-prometheus-stack (Prometheus + Grafana) on the monitoring node
-#   4. prometheus-adapter (req/s metrics for the HPA)
-#   5. record pod IP ranges and tool versions, then run verify.sh
-# Safe to re-run: existing pieces are upgraded in place.
 set -euo pipefail
 
 CLUSTER=ai-ddos-lab

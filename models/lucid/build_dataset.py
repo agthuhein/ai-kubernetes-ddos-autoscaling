@@ -1,17 +1,3 @@
-"""Build LUCID datasets from our recordings (experiments/lucid-data/<name>/).
-
-  --train <rec> ...   recordings to TRAIN on. Features -> LUCID's own preprocessing
-                      (lucid_dataset_parser.py --preprocess_file: balance benign/attack,
-                      split 90 % train / 10 % validation, normalise) -> *-train/-val/-test.hdf5
-  --test <rec> ...    recordings to TEST on (never seen in training). Not balanced:
-                      every sample, as it happens. -> test-<name>.hdf5 + test-<name>-keys.npz
-                      (flow 5-tuple + window per sample, for per-IP evaluation)
-
-Labels come from labels.env of each recording (attacker IP range -> gateway = attack).
-Features come from sidecar/lucid/lucid_features.py (tshark), checked identical to LUCID's parser.
-
-usage: python build_dataset.py --lucid <lucid-src> --out <dir> --train <rec>... --test <rec>... [--tw 10 --n 10]
-"""
 import argparse, ipaddress, os, pickle, subprocess, sys, time
 import numpy as np
 import h5py

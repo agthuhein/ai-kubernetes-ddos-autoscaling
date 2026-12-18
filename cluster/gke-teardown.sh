@@ -1,11 +1,3 @@
-#!/usr/bin/env bash
-# Delete the GKE testbed so it costs nothing between sessions.
-#   1. delete the seatsurge namespace first: this also deletes the MySQL volume
-#      (a Persistent Disk that would otherwise stay and keep costing money)
-#   2. delete the cluster (all nodes and their boot disks)
-#   3. list anything that is still billed (disks, load balancer IPs)
-# The images in Artifact Registry are kept (a few GB, a few cents per month);
-# remove them too with: GKE_DELETE_IMAGES=true make gke-down
 set -euo pipefail
 
 PROJECT="${GKE_PROJECT:-$(gcloud config get-value project 2>/dev/null || true)}"

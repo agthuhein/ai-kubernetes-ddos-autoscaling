@@ -1,11 +1,4 @@
-"""Join several LUCID .data files (pickled lists of flows) into one.
 
-Used for IDS2018: victim capture (attack + a little benign) + other machines of the
-same day (benign), so that LUCID's --preprocess_file sees one IDS2018 dataset, as in
-the paper. Nothing inside the flows is changed.
-
-usage: python3 merge_data.py <out.data> <in.data> [<in.data> ...]
-"""
 import pickle, sys
 
 out, ins = sys.argv[1], sys.argv[2:]

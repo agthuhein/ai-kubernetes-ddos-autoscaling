@@ -1,5 +1,4 @@
 # user-service (Node.js)
-
 apiVersion: v1
 kind: Service
 metadata:

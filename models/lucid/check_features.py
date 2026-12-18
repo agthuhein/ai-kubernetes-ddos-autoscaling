@@ -1,8 +1,3 @@
-"""Check: our tshark extractor (sidecar/lucid/lucid_features.py) gives exactly the
-same samples as LUCID's original pyshark parser (lucid_dataset_parser.process_pcap).
-
-usage: python check_features.py <lucid-src dir> <pcap> <attack_cidr> <gateway_ip> [reference.pkl]
-"""
 import ipaddress, os, pickle, sys, time
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sidecar', 'lucid'))

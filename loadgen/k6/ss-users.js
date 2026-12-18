@@ -1,23 +1,3 @@
-// SeatSurge legitimate users (runs on the legit-load node).
-//
-// Each iteration = one visitor action, so RATE is about "requests per second":
-//   45%  home page        GET /api/events?page=..
-//   30%  event details    GET /api/events/{id}
-//   10%  search           GET /api/events/search?q=..
-//    8%  venues           GET /api/venues
-//    5%  my account       GET /api/users/me  or  GET /api/bookings   (JWT)
-//    2%  buy a ticket     POST /api/bookings, then DELETE it again    (JWT)
-//                         (cancelling keeps the seat count stable between runs)
-// About 85% of requests go to event-service, the rest to user/booking-service.
-// A visitor (VU) logs in once, the first time it needs a token
-// (user1..user1000@seatsurge.test, password from the seed script).
-//
-// Traffic shape (ramping arrival rate):
-//   starts at BASE req/s -> RAMP_UP to RATE -> HOLD -> RAMP_DOWN to BASE
-//   BASE = RATE gives a constant rate.
-//
-// Env: RATE 100, BASE (=RATE), RAMP_UP 0, HOLD 300, RAMP_DOWN 0 (seconds),
-//      MAXVU 1000, BASE_URL http://gateway.seatsurge.svc.cluster.local
 import http from 'k6/http';
 import { check } from 'k6';
 

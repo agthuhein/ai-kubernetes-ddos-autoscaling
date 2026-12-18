@@ -1,22 +1,3 @@
-// SeatSurge HTTP flood with the SAME REQUEST MIX as the legit users (attacker,
-// runs on the attack-load node). Used only to record clean LUCID training data
-// (bias audit, 6 Dec 2026): attack and legit requests then have the same
-// content (same URLs, same page range, same search words, login + JWT,
-// bookings), so a model trained on it cannot tell them apart by packet sizes
-// of different requests - only by flood BEHAVIOUR (rate, timing).
-// ss-attack-flood.js (used by Exp 2-6) is unchanged.
-//
-// LAB USE ONLY: this script refuses to run against anything except the
-// SeatSurge gateway inside the local kind cluster (*.svc.cluster.local).
-//
-// Request mix (copied from ss-users.js):
-//   45% GET /api/events?page=0..19   30% GET /api/events/{id}   10% search (word list)
-//    8% GET /api/venues               5% my account (JWT)         2% book + cancel (JWT)
-// Traffic shape (same as ss-attack-flood.js): 0 -> RATE req/s over RAMP s,
-// hold RATE until DURATION, keep-alive connections.
-//
-// Env: RATE 800, RAMP 180, DURATION 300 (seconds, including the ramp),
-//      MAXVU 1500, BASE_URL http://gateway.seatsurge.svc.cluster.local
 import http from 'k6/http';
 
 const BASE_URL = __ENV.BASE_URL || 'http://gateway.seatsurge.svc.cluster.local';

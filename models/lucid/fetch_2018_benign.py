@@ -1,18 +1,4 @@
-"""Download a random set of NORMAL machines' captures from CSE-CIC-IDS2018 (Wed 21 Feb 2018).
 
-Why: the victim capture (UCAP172.31.69.28) has almost no benign traffic (4,513 samples).
-The LUCID paper balanced each year with "benign flows ... randomly select[ed] from the
-same year" (Sec. IV-B). We do the same: other machines of the same day, picked at random
-with a fixed seed (reproducible), downloaded one by one from the public pcap.zip with
-HTTP range requests (no need for the whole 50 GB zip).
-
-Order: the files are shuffled once with SEED; --n N takes the first N, so --n 20 keeps the
-files of --n 10 and adds 10 more.
-
-usage: python3 fetch_2018_benign.py [--n 10] [--seed 42] [--download]
-       (without --download: only print the chosen files and their total size)
-needs: pip install remotezip   (on the Mac; not part of the experiment images)
-"""
 import argparse, os, random
 
 URL = ("https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/"

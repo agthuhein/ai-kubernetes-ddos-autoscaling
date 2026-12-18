@@ -1,23 +1,3 @@
-// SeatSurge HTTP flood (the attacker, runs on the attack-load node).
-//
-// LAB USE ONLY: this script refuses to run against anything except the
-// SeatSurge gateway inside the local kind cluster (*.svc.cluster.local).
-//
-// What a typical application-layer (layer 7) flood bot does:
-//   - no login, no think time, as many requests as it is told to send
-//   - hits the PUBLIC pages that need the database:
-//       50%  GET /api/events?page=<random>       (event list)
-//       40%  GET /api/events/<random id>         (event details)
-//       10%  GET /api/events/search?q=<random>   (search with random text,
-//                                                 so nothing can be cached)
-//   - keeps connections open (keep-alive), like most modern flood tools
-// Every request is a valid HTTP request - only the volume is malicious.
-//
-// Traffic shape (ramping arrival rate):
-//   0 -> RATE req/s over RAMP seconds, hold RATE until DURATION, then stop.
-//
-// Env: RATE 800, RAMP 180, DURATION 300 (seconds, including the ramp),
-//      MAXVU 1500, BASE_URL http://gateway.seatsurge.svc.cluster.local
 import http from 'k6/http';
 
 const BASE_URL = __ENV.BASE_URL || 'http://gateway.seatsurge.svc.cluster.local';

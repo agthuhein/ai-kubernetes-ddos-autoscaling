@@ -1,7 +1,4 @@
-"""Export the trained LUCID Keras model (.h5) to a small .npz file for the numpy detector.
 
-usage: python export_weights.py <model.h5> <out.npz>
-"""
 import sys
 import numpy as np
 from tensorflow.keras.models import load_model

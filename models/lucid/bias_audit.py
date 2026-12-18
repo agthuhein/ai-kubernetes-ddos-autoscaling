@@ -1,23 +1,3 @@
-"""LUCID bias audit (offline): which of the 11 features reveal the ENVIRONMENT,
-which carry the LABEL, and which features the trained models RELY on.
-
-1. Environment fingerprint: per feature, a classifier sees only that feature
-   (its 10 packet values) and must tell public data (CIC-IDS2017/2018) from
-   SeatSurge lab data. Done separately for benign and for attack samples, so
-   it measures the environment, not the class. Balanced accuracy 0.5 = the
-   feature does not reveal the environment, 1.0 = it fully does.
-2. Label signal inside the lab: per feature, a classifier trained on the lab
-   train (one feature only) must tell attack from legit; tested on the lab
-   recordings test-a..d that were never used for training.
-3. Model reliance: permutation importance. One feature is shuffled across
-   samples (breaks its link to the label, keeps its distribution); the drop in
-   F1 / change in FPR shows how much the model uses it.
-
-Usage (make lucid-bias-audit):
-  python3 models/lucid/bias_audit.py --root data/lucid --lab IDSLAB --out <out.md> \
-      --model public=<weights.npz> --model adapted=<weights.npz> [--model clean=<weights.npz>]
-  --lab: the lab dataset in data/lucid/prep/ whose train/test split is audited (IDSLAB or IDSCLEAN)
-"""
 import argparse
 import os
 import sys

@@ -1,9 +1,3 @@
-# =============================================================================
-# Gateway = detector proxy (edge) + Nginx (routing), in one pod.
-#   Service :80 -> proxy :8080 -> Nginx :8081 (localhost) -> services
-#   proxy metrics :9000 (Prometheus)
-# ConfigMap "gateway-nginx" is created from app/gateway/default.conf (kubectl).
-# =============================================================================
 apiVersion: v1
 kind: Service
 metadata:

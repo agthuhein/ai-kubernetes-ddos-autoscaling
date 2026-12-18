@@ -1,22 +1,3 @@
-#!/usr/bin/env bash
-# Create the thesis testbed on Google Kubernetes Engine (GKE) - the cloud twin
-# of cluster/setup.sh (kind). SeatSurge is deployed afterwards (see "make gke-up").
-#   1. Artifact Registry repository for our images
-#   2. zonal GKE Standard cluster with one node per role (same labels as kind):
-#        monitoring  e2-standard-4 (default pool; also runs kube-system pods)
-#        app         e2-standard-16 (cloud vCPUs are slower than the Mac's cores;
-#                    MySQL gets 4 vCPU here, see make gke-deploy)
-#        legit-load  e2-standard-4
-#        attack-load e2-standard-4
-#      All on-demand (no Spot): if a load node were replaced, its pod IP range
-#      would change and the attacker/legit labels of a run would be wrong.
-#   3. kube-prometheus-stack + prometheus-adapter (same pinned charts and values
-#      as kind). metrics-server is NOT installed: GKE already runs its own.
-#   4. record pod IP ranges and versions, then run verify.sh (client-IP check)
-#
-# Costs money while the cluster exists (~0.8 EUR/hour). Delete it after every
-# session: make gke-down.
-# LAB USE ONLY: all attack traffic stays inside this cluster (*.svc.cluster.local).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

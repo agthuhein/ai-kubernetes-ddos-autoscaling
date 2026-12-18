@@ -1,13 +1,3 @@
-"""Test the public LUCID model on the held-out TEST splits (never used in training),
-like Table VI of the LUCID paper, and check the exported numpy weights.
-
-For every *test.hdf5 in the given folders (UNB201X = mix, IDS2017, IDS2018):
-  - TensorFlow (original Keras model) vs numpy detector (sidecar/lucid/lucid_model.py,
-    used live in the gateway): max score difference + same decisions
-  - ACC, FPR, PPV (precision), TPR (recall), F1 at threshold 0.5 (paper's metrics)
-
-usage: python test_public.py <model.h5> <weights.npz> <folder>... [--out report.md]
-"""
 import argparse, glob, os, sys
 import numpy as np
 import h5py

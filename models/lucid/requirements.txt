@@ -1,5 +1,3 @@
-# Training environment for the ORIGINAL LUCID code (doriguzzi/lucid-ddos @ 960ef78).
-# Python 3.9 (TensorFlow 2.7 does not support newer Python versions).
 tensorflow==2.7.1
 keras==2.7.0
 numpy==1.23.5

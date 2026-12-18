@@ -1,19 +1,4 @@
-"""Extract LUCID samples from the PUBLIC datasets used in the LUCID paper (public model, Exp 4).
 
-Output = the same .data file LUCID's own parser writes in its first step
-(lucid_dataset_parser.py --dataset_type ... --dataset_folder ...): a pickled list of
-(5-tuple, {window_start: packets x 11 array, 'label': 0/1}).
-LUCID's own second step (--preprocess_file / --balance_folder) then balances,
-splits and normalises it - unchanged.
-
-Features: sidecar/lucid/lucid_features.py (tshark), verified identical to LUCID's
-pyshark parser; run inside the lucid-sidecar image so training and live detection
-use the same tshark version.
-Labels: exactly LUCID's own attacker/victim lists (lucid_dataset_parser.py @ 960ef78,
-DOS2017 / DOS2018): a flow is DDoS if it goes between an attacker and a victim IP.
-
-usage: python3 extract_public.py <IDS2017|IDS2018> <out.data> <pcap> [<pcap> ...] [--tw 10 --n 10]
-"""
 import argparse, os, pickle, subprocess, sys, time
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sidecar', 'lucid'))

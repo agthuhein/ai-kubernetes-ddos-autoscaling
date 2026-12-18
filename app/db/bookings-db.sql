@@ -11,9 +11,6 @@ FLUSH PRIVILEGES;
 USE bookings;
 
 -- 2. Table
---    user_id and event_id point to the other services' data. There is NO
---    foreign key: in microservices each service owns its own database, so
---    the link is only by id (checked by calling the other service).
 CREATE TABLE booking (
   id               BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id          BIGINT      NOT NULL,
@@ -31,8 +28,6 @@ CREATE TABLE booking (
 );
 
 -- 3. Dummy data: 500 past bookings by users 1-100 for events 1-2000.
---    Sample history only - the seat counts in the events database are not
---    changed by these rows.
 SET SESSION cte_max_recursion_depth = 1000;
 
 INSERT INTO booking (user_id, event_id, quantity, unit_price_cents, total_cents,

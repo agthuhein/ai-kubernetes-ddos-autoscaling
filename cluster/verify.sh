@@ -1,9 +1,3 @@
-#!/usr/bin/env bash
-# Checks that the testbed is ready for experiments:
-#   1. Client-IP check: an app pod must see the REAL pod IP of the
-#      legit-load and attack-load nodes (the detector proxy relies on this).
-# SeatSurge has its own end-to-end test: make test.
-# The temporary "ipcheck" namespace is deleted at the end to free memory.
 set -euo pipefail
 
 say() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }

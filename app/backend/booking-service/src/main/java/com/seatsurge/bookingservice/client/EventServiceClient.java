@@ -73,10 +73,7 @@ public class EventServiceClient {
     }
   }
 
-  /**
-   * Turn event-service's HTTP error into OUR exception (same meaning for our
-   * client).
-   */
+
   private RuntimeException translate(HttpStatusCodeException e, Long eventId, int quantity) {
     HttpStatus status = HttpStatus.resolve(e.getStatusCode().value());
     if (status == HttpStatus.NOT_FOUND) {

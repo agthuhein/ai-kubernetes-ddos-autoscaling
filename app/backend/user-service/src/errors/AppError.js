@@ -2,7 +2,7 @@ export class AppError extends Error {
   constructor(status, code, message) {
     super(message);
     this.status = status; // HTTP status code
-    this.code = code; // short machine-readable code
+    this.code = code;
   }
 }
 
